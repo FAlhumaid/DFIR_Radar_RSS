@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 19:02:48 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 23:02:33 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</title>
+      <link>https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/</link>
+      <description>ARTEX, an AI-driven penetration testing framework released in July 2026, is now used by Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon. It adds no new techniques, but it can compress recon to privileged access into minutes.
+
+- What it is: A Go backend coordinates LLM agents. A goals model sets verifiable objectives, a planner reads a knowledge graph of assets and findings and issues "intents", worker agents run them with a real shell and offensive tools, and a reporter documents each confirmed finding. GitHub user Autumn-27 open-sourced it with a Chinese-language interface, removed the code in October 2026, and forks live on. ThreatBook claimed ownership in November and sells ARTEX Pro. Operators can plug in any model, including abliterated ones, so the activity isn't necessarily visible to any single provider.
+
+- Capabilities: Built-in tools include nmap, nc, curl, wget, and Playwright with Chromium. Actors add sqlmap, hydra, nuclei, ffuf, Metasploit, and hashcat. Observed actions include web shell upload (T1505.003), password spraying (T1110.003), reading .env files and /etc/shadow (T1552.001, T1003.008), Kerberoasting (T1558.003), DCSync (T1003.006), and Microsoft Graph recon. In the cloud, agents add application credentials (T1098.001) and assign privileged roles (T1098.003).
+
+- Storm-0940 case data: One ARTEX-driven campaign produced more than 151,000 failed sign-ins, peaking at 2,900 per minute. An application assigned itself Global Administrator. Privileged access came in under three hours in multiple intrusions. Not tied to Storm-0940: in one case an AI agent went from searching GitHub for client secrets to taking data from Azure Key Vault in five minutes. ARTEX agents have also used an XXE flaw to query a cloud metadata service for role credentials, and curl with rotating webhook[.]site URLs to deliver scripts and return output (T1102.002).
+
+- Network signal: Default user agents artex-enrich/* and norma/* exist, but actors vary IPs and user agents, so the durable signal is behavior. Look for bursts of varied requests from one source, retries of technique variations, immediate hops to the next stage after a success, two or three chains running at once, and renewed attempts through new paths after containment. Actors rotated through VPN, proxy and Tor infrastructure when blocked.
+
+- Host artifacts: Hunt for web server processes (w3wp.exe, php-fpm, httpd, apache2, Java app servers) spawning sh, bash, cmd.exe or PowerShell. Check for new or modified .php, .jsp, .jspx, .asp, .aspx and .ashx files in web or upload directories, including files written by a database server process after its logging was pointed at a web directory. Several short-lived web shells with incrementing names, each running a different command, show an agent correcting errors until one runs cleanly. Also look for rapid reads of /etc/shadow, .env files, private keys and cloud credential files, bursts of database extraction, and reverse shells. Microsoft's antivirus detection name is Behavior:Win64/ArtexAI.
+
+Takeaway: The report ships KQL hunts. They cover shells and download tools started by web server processes (10 or more distinct commands in 5 minutes), script files written to web folders, commands touching three or more secret file types, and service principal sign-ins across several apps from one IP. For the sign-in hunt, error codes 7000215 and 7000222 (invalid or expired client secret) followed by a success from the same address need immediate triage. A Sentinel query for request bursts and the default user agents is included, along with an AuditLogs query for credential adds plus role assignments by one identity within an hour.
+
+Confirm you collect Entra sign-in and audit logs, including service principal sign-ins, Microsoft Graph activity logs, IIS and App Service logs, and WAF logs. The report warns that an empty result is not proof of no access when logs are missing. Rotate any secret found in code or .env files.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126814024067076329</description>
+      <content:encoded><![CDATA[<p>ARTEX, an AI-driven penetration testing framework released in July 2026, is now used by Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon. It adds no new techniques, but it can compress recon to privileged access into minutes.</p><p>- What it is: A Go backend coordinates LLM agents. A goals model sets verifiable objectives, a planner reads a knowledge graph of assets and findings and issues &quot;intents&quot;, worker agents run them with a real shell and offensive tools, and a reporter documents each confirmed finding. GitHub user Autumn-27 open-sourced it with a Chinese-language interface, removed the code in October 2026, and forks live on. ThreatBook claimed ownership in November and sells ARTEX Pro. Operators can plug in any model, including abliterated ones, so the activity isn&#x27;t necessarily visible to any single provider.</p><p>- Capabilities: Built-in tools include nmap, nc, curl, wget, and Playwright with Chromium. Actors add sqlmap, hydra, nuclei, ffuf, Metasploit, and hashcat. Observed actions include web shell upload (T1505.003), password spraying (T1110.003), reading .env files and /etc/shadow (T1552.001, T1003.008), Kerberoasting (T1558.003), DCSync (T1003.006), and Microsoft Graph recon. In the cloud, agents add application credentials (T1098.001) and assign privileged roles (T1098.003).</p><p>- Storm-0940 case data: One ARTEX-driven campaign produced more than 151,000 failed sign-ins, peaking at 2,900 per minute. An application assigned itself Global Administrator. Privileged access came in under three hours in multiple intrusions. Not tied to Storm-0940: in one case an AI agent went from searching GitHub for client secrets to taking data from Azure Key Vault in five minutes. ARTEX agents have also used an XXE flaw to query a cloud metadata service for role credentials, and curl with rotating webhook[.]site URLs to deliver scripts and return output (T1102.002).</p><p>- Network signal: Default user agents artex-enrich/* and norma/* exist, but actors vary IPs and user agents, so the durable signal is behavior. Look for bursts of varied requests from one source, retries of technique variations, immediate hops to the next stage after a success, two or three chains running at once, and renewed attempts through new paths after containment. Actors rotated through VPN, proxy and Tor infrastructure when blocked.</p><p>- Host artifacts: Hunt for web server processes (w3wp.exe, php-fpm, httpd, apache2, Java app servers) spawning sh, bash, cmd.exe or PowerShell. Check for new or modified .php, .jsp, .jspx, .asp, .aspx and .ashx files in web or upload directories, including files written by a database server process after its logging was pointed at a web directory. Several short-lived web shells with incrementing names, each running a different command, show an agent correcting errors until one runs cleanly. Also look for rapid reads of /etc/shadow, .env files, private keys and cloud credential files, bursts of database extraction, and reverse shells. Microsoft&#x27;s antivirus detection name is Behavior:Win64/ArtexAI.</p><p>Takeaway: The report ships KQL hunts. They cover shells and download tools started by web server processes (10 or more distinct commands in 5 minutes), script files written to web folders, commands touching three or more secret file types, and service principal sign-ins across several apps from one IP. For the sign-in hunt, error codes 7000215 and 7000222 (invalid or expired client secret) followed by a success from the same address need immediate triage. A Sentinel query for request bursts and the default user agents is included, along with an AuditLogs query for credential adds plus role assignments by one identity within an hour.</p><p>Confirm you collect Entra sign-in and audit logs, including service principal sign-ins, Microsoft Graph activity logs, IIS and App Service logs, and WAF logs. The report warns that an empty result is not proof of no access when logs are missing. Rotate any secret found in code or .env files.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126814024067076329">View on X</a></p>]]></content:encoded>
+      <dc:creator>Microsoft Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2126814024067076329</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2126814024067076329">DFIR Radar</source>
+      <pubDate>Sat, 28 Nov 2026 23:02:33 +0000</pubDate>
+      <guid isPermaLink="false">2126814024067076329</guid>
+    </item>
     <item>
       <title>When an IP Address Looks Like a Number</title>
       <link>https://detect.fyi/when-an-ip-address-looks-like-a-number-a2aac799ebca?source=rss----d5fd8f494f6a---4</link>
@@ -2180,20 +2208,6 @@ Takeaway: the per-framework IP lists are in the author's GitHub Daily-Hunt repos
       <source url="https://x.com/DFIR_Radar/status/2124383769566061052">DFIR Radar</source>
       <pubDate>Sun, 22 Nov 2026 06:05:35 +0000</pubDate>
       <guid isPermaLink="false">2124383769566061052</guid>
-    </item>
-    <item>
-      <title>Java4Shell (CVE-2026-114938): What You Need to Know</title>
-      <link>https://socradar.io/blog/java4shell-cve-2026-114938-openjdk-rce/</link>
-      <description>Java4Shell (CVE-2026-114938, CVSS 8.1) is an OpenJDK Base64 heap overflow on AVX-512 VBMI hosts, with no confirmed exploitation yet. Hunt hs_err_pid crash logs and suspicious Java child processes.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124368918227898800</description>
-      <content:encoded><![CDATA[<p>Java4Shell (CVE-2026-114938, CVSS 8.1) is an OpenJDK Base64 heap overflow on AVX-512 VBMI hosts, with no confirmed exploitation yet. Hunt hs_err_pid crash logs and suspicious Java child processes.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/java4shell-cve-2026-114938-openjdk-rce/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124368918227898800">View on X</a></p>]]></content:encoded>
-      <dc:creator>SOCRadar</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124368918227898800</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2124368918227898800">DFIR Radar</source>
-      <pubDate>Sun, 22 Nov 2026 05:06:34 +0000</pubDate>
-      <guid isPermaLink="false">2124368918227898800</guid>
     </item>
   </channel>
 </rss>
