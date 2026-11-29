@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 11:02:29 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 18:02:50 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Caught in 4K: The Rhysida Files</title>
+      <link>https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks</link>
+      <description>CloudSEK found an open directory from a Rhysida ransomware affiliate showing OpenCode, an AI coding agent, running inside a live operation. Mass exploitation mostly failed; leaked credentials, default passwords and one unpatched Metabase flaw gave every confirmed foothold.
+
+- Who and scope: the server held custom C2, Rhysida encryptor builds, loot sorted by victim and operator notes in fluent Russian 🇷🇺. Victims span the US 🇺🇸, Europe, India 🇮🇳, Brazil 🇧🇷 and Indonesia 🇮🇩. Builds carry the .rhysida extension and the CriticalBreachDetected.pdf note, and cover Windows, Linux, ESXi, FreeBSD, macOS and PowerPC. CloudSEK assesses with high confidence that this operator is the most likely route to the Rhysida-listed breach of the Tribunal de Justiça de Minas Gerais, whose court confirmed a file leak. Infrastructure also overlaps with Hunt[.]io's 25 November research, including 194.213.18[.]54 (proxy) and 45.83.182[.]68 (Mythic host).
+
+- Metabase was the winning campaign: CVE-2026-72898 is a stacked SQL injection in the unauthenticated password-reset endpoint. The operator inserted a superuser row into Metabase's session table to get an admin session without credentials, validated it against the current-user endpoint, then queried every connected database through the dataset API. Chisel reverse SOCKS tunnels reached databases behind it. Forged sessions stay valid until Metabase restarts or the session is deleted, so treat the instance and every connected database as exposed. The report has no CVSS score.
+
+- Failed paths: a Confluence pre-auth deserialization scan (CVE-2026-90436) across hundreds of thousands of UK 🇬🇧 hostnames, a PHP-FPM memory corruption exploit, and OWA, ADFS and Entra ID spraying all produced nothing confirmed; the operator also kept Veeam CVE-2024-40711 PoC builds. Inside domains the sequence repeated: SAM and hive dumps, NTDS via IFM and DCSync, DPAPI keys. At a forestry firm a GPO disabled Defender protections, excluded the payload path and planted a hidden boot-triggered SYSTEM scheduled task, raising the GPO version so every host pulled it. At a healthcare victim the encryptor was copied to administrative shares and a task deleted Veeam backups before encryption began.
+
+- C2 and exfil: Athena is the operator's own PowerShell implant, not a Mythic payload. It uses AES-128-CBC tasking, with check-ins shaped like stylesheet, image and JavaScript downloads under an /assets/ path. A second implant accepts any TLS certificate and feeds an SSH loop forwarding files to 5.255.101[.]162. Other nodes: 62.106.66[.]187 (TLS receiver), 84.200.205[.]145 (recon, staging, password cracking), 64.95.13[.]164 (payload C2, AzCopy hosting). Data went by AzCopy into attacker Azure Blob Storage, one container per victim, with signed URLs valid about a month.
+
+- The AI angle: OpenCode supplied continuity alongside recon and tooling. A Russian 🇷🇺 "REENTRY PROMPT" restores target context and constraints in a new session. Agents read task[.]md, facts[.]md and progress[.]md in date-time-target project folders, and an "ops-agent" worked Metabase batches under operator-set rules. Helper scripts inspect the OpenCode desktop process, its session database and saved tool output.
+
+Takeaway: on any Metabase server, review the session table for superuser rows with no matching login and look for password-reset endpoint requests, then audit dataset API queries against connected databases. In Windows domains, check GPOs for Defender disablement, payload-path exclusions and hidden SYSTEM boot tasks, plus scheduled tasks hunting Veeam files. Check egress for AzCopy and Azure Blob signed URLs. The report lists the infrastructure IPs, and the victims it names were notified before publication.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127100988469436544</description>
+      <content:encoded><![CDATA[<p>CloudSEK found an open directory from a Rhysida ransomware affiliate showing OpenCode, an AI coding agent, running inside a live operation. Mass exploitation mostly failed; leaked credentials, default passwords and one unpatched Metabase flaw gave every confirmed foothold.</p><p>- Who and scope: the server held custom C2, Rhysida encryptor builds, loot sorted by victim and operator notes in fluent Russian 🇷🇺. Victims span the US 🇺🇸, Europe, India 🇮🇳, Brazil 🇧🇷 and Indonesia 🇮🇩. Builds carry the .rhysida extension and the CriticalBreachDetected.pdf note, and cover Windows, Linux, ESXi, FreeBSD, macOS and PowerPC. CloudSEK assesses with high confidence that this operator is the most likely route to the Rhysida-listed breach of the Tribunal de Justiça de Minas Gerais, whose court confirmed a file leak. Infrastructure also overlaps with Hunt[.]io&#x27;s 25 November research, including 194.213.18[.]54 (proxy) and 45.83.182[.]68 (Mythic host).</p><p>- Metabase was the winning campaign: CVE-2026-72898 is a stacked SQL injection in the unauthenticated password-reset endpoint. The operator inserted a superuser row into Metabase&#x27;s session table to get an admin session without credentials, validated it against the current-user endpoint, then queried every connected database through the dataset API. Chisel reverse SOCKS tunnels reached databases behind it. Forged sessions stay valid until Metabase restarts or the session is deleted, so treat the instance and every connected database as exposed. The report has no CVSS score.</p><p>- Failed paths: a Confluence pre-auth deserialization scan (CVE-2026-90436) across hundreds of thousands of UK 🇬🇧 hostnames, a PHP-FPM memory corruption exploit, and OWA, ADFS and Entra ID spraying all produced nothing confirmed; the operator also kept Veeam CVE-2024-40711 PoC builds. Inside domains the sequence repeated: SAM and hive dumps, NTDS via IFM and DCSync, DPAPI keys. At a forestry firm a GPO disabled Defender protections, excluded the payload path and planted a hidden boot-triggered SYSTEM scheduled task, raising the GPO version so every host pulled it. At a healthcare victim the encryptor was copied to administrative shares and a task deleted Veeam backups before encryption began.</p><p>- C2 and exfil: Athena is the operator&#x27;s own PowerShell implant, not a Mythic payload. It uses AES-128-CBC tasking, with check-ins shaped like stylesheet, image and JavaScript downloads under an /assets/ path. A second implant accepts any TLS certificate and feeds an SSH loop forwarding files to 5.255.101[.]162. Other nodes: 62.106.66[.]187 (TLS receiver), 84.200.205[.]145 (recon, staging, password cracking), 64.95.13[.]164 (payload C2, AzCopy hosting). Data went by AzCopy into attacker Azure Blob Storage, one container per victim, with signed URLs valid about a month.</p><p>- The AI angle: OpenCode supplied continuity alongside recon and tooling. A Russian 🇷🇺 &quot;REENTRY PROMPT&quot; restores target context and constraints in a new session. Agents read task[.]md, facts[.]md and progress[.]md in date-time-target project folders, and an &quot;ops-agent&quot; worked Metabase batches under operator-set rules. Helper scripts inspect the OpenCode desktop process, its session database and saved tool output.</p><p>Takeaway: on any Metabase server, review the session table for superuser rows with no matching login and look for password-reset endpoint requests, then audit dataset API queries against connected databases. In Windows domains, check GPOs for Defender disablement, payload-path exclusions and hidden SYSTEM boot tasks, plus scheduled tasks hunting Veeam files. Check egress for AzCopy and Azure Blob signed URLs. The report lists the infrastructure IPs, and the victims it names were notified before publication.</p><p>#DFIR_Radar</p><p><a href="https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127100988469436544">View on X</a></p>]]></content:encoded>
+      <dc:creator>CloudSEK</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127100988469436544</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2127100988469436544">DFIR Radar</source>
+      <pubDate>Sun, 29 Nov 2026 18:02:50 +0000</pubDate>
+      <guid isPermaLink="false">2127100988469436544</guid>
+    </item>
     <item>
       <title>NFS2ROOT: 12-Year-Old Linux NFS Flaw Gives Attackers Root</title>
       <link>https://securityaffairs.com/204204/security/nfs2root-12-year-old-linux-nfs-flaw-gives-attackers-root.html</link>
@@ -2208,20 +2234,6 @@ Takeaway: the per-framework IP lists are in the author's GitHub Daily-Hunt repos
       <source url="https://x.com/DFIR_Radar/status/2124413919951474933">DFIR Radar</source>
       <pubDate>Sun, 22 Nov 2026 08:05:23 +0000</pubDate>
       <guid isPermaLink="false">2124413919951474933</guid>
-    </item>
-    <item>
-      <title>Java4Shell (CVE-2026-114938): Who’s Exposed and How to Fix It</title>
-      <link>https://cyble.com/blog/java4shell-cve-2026-114938-bug/</link>
-      <description>Java4Shell (CVE-2026-114938), an AVX-512 Base64 decoder heap overflow in Java, has no reported exploitation yet. Hunt Authorization headers for malformed Base64 ending in =, plus hs_err_pid crash logs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124398864761254008</description>
-      <content:encoded><![CDATA[<p>Java4Shell (CVE-2026-114938), an AVX-512 Base64 decoder heap overflow in Java, has no reported exploitation yet. Hunt Authorization headers for malformed Base64 ending in =, plus hs_err_pid crash logs.</p><p>#DFIR_Radar</p><p><a href="https://cyble.com/blog/java4shell-cve-2026-114938-bug/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124398864761254008">View on X</a></p>]]></content:encoded>
-      <dc:creator>Cyble</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124398864761254008</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2124398864761254008">DFIR Radar</source>
-      <pubDate>Sun, 22 Nov 2026 07:05:34 +0000</pubDate>
-      <guid isPermaLink="false">2124398864761254008</guid>
     </item>
   </channel>
 </rss>
