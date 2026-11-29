@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 23:02:33 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 11:02:29 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NFS2ROOT: 12-Year-Old Linux NFS Flaw Gives Attackers Root</title>
+      <link>https://securityaffairs.com/204204/security/nfs2root-12-year-old-linux-nfs-flaw-gives-attackers-root.html</link>
+      <description>NFS2ROOT, CVE-2026-99362 (CVSS 9.8), is a 12-year-old heap overflow in the Linux kernel NFS server that gives unauthenticated remote attackers root. No account or user click is needed, only network reach to TCP 2049.
+
+- Status: OpenSec's report says it is not aware of exploitation in the wild, but OpenSec demonstrated a working attack and got root before shutting the server down. The CVE and fixes were published November 20. Exposure is not limited to the internet: anyone who can reach nfsd from inside the network can exploit it. File servers, storage devices, build systems and Kubernetes storage nodes commonly run it.
+
+- Root cause: the in-kernel NFS server parses network input before authentication. In NFSv4.1 a client sets the size of its reply cache. An attacker sets it to zero, then sends a crafted request that makes the kernel copy an 80-byte reply into an empty buffer. The result is a heap overflow writing 61 bytes past the allocation, 40 of them attacker-controlled. The bug came from commit 47ee52986472 in March 2014 and first appeared in Linux 3.16, so it persists in later distro and storage appliance kernels.
+
+- Attack chain: using ordinary NFS requests in a specific order, the attacker corrupts memory, leaks 3.8 KB of data, bypasses address randomization and plants a command in reused memory. When the connection closes, the kernel runs that command as root. Preconditions: a vulnerable kernel, nfsd running, NFSv4.1 or 4.2 enabled (the default), and access to TCP 2049.
+
+- Detection angle: the traffic is legitimate NFS, so network tooling may not flag it. The report says nfsd4_check_resp_size warnings appear in system logs on every exploitation attempt, successful or not. Also look for unexpected crashes involving nfsd4_*, svc_* or call_usermodehelper* functions, shells started by kernel worker processes, and bursts of short NFSv4.1 sessions from one IP address.
+
+- Discovery and fix: Jérémy Jean of ANSSI found it and submitted a fix on August 17, 2026 (commits 5d5a72e965c8 and 241848cc774e), which checks that the reply fits and rejects data that cannot. OpenSec independently flagged it with its Antara system on September 21. Fixed kernels: 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1.
+
+Takeaway: scope exposure first. Run uname -r, lsmod | grep -w nfsd, cat /proc/fs/nfsd/versions and ss -ltn 'sport = :2049' on storage, build and Kubernetes nodes. Then search system logs for nfsd4_check_resp_size, since it shows attempts even when they fail. If a host shows it, treat it as a possible compromise and review kernel worker child processes and crash records.
+
+Patch and reboot. On distro kernels, install the update that lists CVE-2026-99362, because vendors may backport fixes without changing version numbers. If you can't patch yet, restrict TCP 2049 to trusted storage networks, covering IPv6 separately from IPv4. Alternatively set vers4.1=n and vers4.2=n under [nfsd] in /etc/nfs.conf and restart nfs-server, which disables pNFS and some NFSv4.2 features. Or stop NFS entirely if unused. These only reduce exposure. Kernel hardening does not remove the overflow.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126995201562440094</description>
+      <content:encoded><![CDATA[<p>NFS2ROOT, CVE-2026-99362 (CVSS 9.8), is a 12-year-old heap overflow in the Linux kernel NFS server that gives unauthenticated remote attackers root. No account or user click is needed, only network reach to TCP 2049.</p><p>- Status: OpenSec&#x27;s report says it is not aware of exploitation in the wild, but OpenSec demonstrated a working attack and got root before shutting the server down. The CVE and fixes were published November 20. Exposure is not limited to the internet: anyone who can reach nfsd from inside the network can exploit it. File servers, storage devices, build systems and Kubernetes storage nodes commonly run it.</p><p>- Root cause: the in-kernel NFS server parses network input before authentication. In NFSv4.1 a client sets the size of its reply cache. An attacker sets it to zero, then sends a crafted request that makes the kernel copy an 80-byte reply into an empty buffer. The result is a heap overflow writing 61 bytes past the allocation, 40 of them attacker-controlled. The bug came from commit 47ee52986472 in March 2014 and first appeared in Linux 3.16, so it persists in later distro and storage appliance kernels.</p><p>- Attack chain: using ordinary NFS requests in a specific order, the attacker corrupts memory, leaks 3.8 KB of data, bypasses address randomization and plants a command in reused memory. When the connection closes, the kernel runs that command as root. Preconditions: a vulnerable kernel, nfsd running, NFSv4.1 or 4.2 enabled (the default), and access to TCP 2049.</p><p>- Detection angle: the traffic is legitimate NFS, so network tooling may not flag it. The report says nfsd4_check_resp_size warnings appear in system logs on every exploitation attempt, successful or not. Also look for unexpected crashes involving nfsd4_*, svc_* or call_usermodehelper* functions, shells started by kernel worker processes, and bursts of short NFSv4.1 sessions from one IP address.</p><p>- Discovery and fix: Jérémy Jean of ANSSI found it and submitted a fix on August 17, 2026 (commits 5d5a72e965c8 and 241848cc774e), which checks that the reply fits and rejects data that cannot. OpenSec independently flagged it with its Antara system on September 21. Fixed kernels: 6.12.117, 6.18.61, 7.3.2 and 7.4-rc1.</p><p>Takeaway: scope exposure first. Run uname -r, lsmod | grep -w nfsd, cat /proc/fs/nfsd/versions and ss -ltn &#x27;sport = :2049&#x27; on storage, build and Kubernetes nodes. Then search system logs for nfsd4_check_resp_size, since it shows attempts even when they fail. If a host shows it, treat it as a possible compromise and review kernel worker child processes and crash records.</p><p>Patch and reboot. On distro kernels, install the update that lists CVE-2026-99362, because vendors may backport fixes without changing version numbers. If you can&#x27;t patch yet, restrict TCP 2049 to trusted storage networks, covering IPv6 separately from IPv4. Alternatively set vers4.1=n and vers4.2=n under [nfsd] in /etc/nfs.conf and restart nfs-server, which disables pNFS and some NFSv4.2 features. Or stop NFS entirely if unused. These only reduce exposure. Kernel hardening does not remove the overflow.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/204204/security/nfs2root-12-year-old-linux-nfs-flaw-gives-attackers-root.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126995201562440094">View on X</a></p>]]></content:encoded>
+      <dc:creator>Security Affairs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2126995201562440094</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2126995201562440094">DFIR Radar</source>
+      <pubDate>Sun, 29 Nov 2026 11:02:29 +0000</pubDate>
+      <guid isPermaLink="false">2126995201562440094</guid>
+    </item>
     <item>
       <title>What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</title>
       <link>https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/</link>
@@ -2194,20 +2222,6 @@ Takeaway: the per-framework IP lists are in the author's GitHub Daily-Hunt repos
       <source url="https://x.com/DFIR_Radar/status/2124398864761254008">DFIR Radar</source>
       <pubDate>Sun, 22 Nov 2026 07:05:34 +0000</pubDate>
       <guid isPermaLink="false">2124398864761254008</guid>
-    </item>
-    <item>
-      <title>China-Linked Hackers Exploit Critical VMware vCenter Zero-Day to Gain Admin Access and Steal Data</title>
-      <link>https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html</link>
-      <description>Chinese 🇨🇳 Armory Castle exploited vCenter zero-day CVE-2026-123890 (CVSS 9.8) with BONESAW for admin access. Hunt vCenter for PUT requests to /rest/appliance/access/ssh and new local administrator accounts.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124383769566061052</description>
-      <content:encoded><![CDATA[<p>Chinese 🇨🇳 Armory Castle exploited vCenter zero-day CVE-2026-123890 (CVSS 9.8) with BONESAW for admin access. Hunt vCenter for PUT requests to /rest/appliance/access/ssh and new local administrator accounts.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124383769566061052">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124383769566061052</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2124383769566061052">DFIR Radar</source>
-      <pubDate>Sun, 22 Nov 2026 06:05:35 +0000</pubDate>
-      <guid isPermaLink="false">2124383769566061052</guid>
     </item>
   </channel>
 </rss>
