@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 20:02:59 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 21:03:02 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Netscaler imaging and mounting</title>
+      <link>https://thinkdfir.com/2026/11/30/netscaler-imaging-and-mounting/</link>
+      <description>ThinkDFIR shares a NetScaler imaging script covering both disks, MD0 and DA0, and a Linux mount script. Autopsy hides partitions on an unmodified DA0, so mount on Linux instead.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127508724374016214</description>
+      <content:encoded><![CDATA[<p>ThinkDFIR shares a NetScaler imaging script covering both disks, MD0 and DA0, and a Linux mount script. Autopsy hides partitions on an unmodified DA0, so mount on Linux instead.</p><p>#DFIR_Radar</p><p><a href="https://thinkdfir.com/2026/11/30/netscaler-imaging-and-mounting/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127508724374016214">View on X</a></p>]]></content:encoded>
+      <dc:creator>ThinkDFIR</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127508724374016214</comments>
+      <category>FORENSICS</category>
+      <source url="https://x.com/DFIR_Radar/status/2127508724374016214">DFIR Radar</source>
+      <pubDate>Mon, 30 Nov 2026 21:03:02 +0000</pubDate>
+      <guid isPermaLink="false">2127508724374016214</guid>
+    </item>
     <item>
       <title>Grand Theft Malware: GTA VI Lure Delivers Rust Infostealer</title>
       <link>https://blog.polyswarm.io/grand-theft-malware-gta-vi-lure-delivers-rust-infostealer</link>
@@ -2276,34 +2290,6 @@ Takeaway: update technician host clients to 26.6.5 or later. If you cannot patch
       <source url="https://x.com/DFIR_Radar/status/2124851093733556438">DFIR Radar</source>
       <pubDate>Mon, 23 Nov 2026 13:02:33 +0000</pubDate>
       <guid isPermaLink="false">2124851093733556438</guid>
-    </item>
-    <item>
-      <title>OXLoader abuses DLL hijacking to distribute different malware families</title>
-      <link>https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families</link>
-      <description>OXLoader is now loading through DLL hijacking, using copyright-complaint ZIPs and fake activators from GitLab to deliver Remcos, OverLord, PureRAT, Lunex Stealer, LOLD, and Hermes. Malwarebytes reports a rise in activity, and the payload changes by campaign.
-
-- Delivery and lures: Elastic first documented OXLoader in June 2026, with Google Ads pushing CASTLESTEALER. Malwarebytes now sees ZIPs posing as brand-IP complaints, reached through emailed PDFs or Google Sites pages, including Evidence_of_Violation.zip. WinWord.exe is renamed with double extensions like evidence_of_violation.docx.exe and sideloads a malicious msvcr100.dll. Some lures use long-named .bat files that pull a ZIP holding the malicious DLL. Fake activators and cracks on GitLab form a third route.
-
-- Hijack chain: Abused hosts include Qt5Widgets.dll, Qt6Core.dll, SDL3.dll, UnityPlayer.dll, ANCUtility.dll, dbghelp.dll, msvcr100.dll, and WindowsCodecs.dll, paired with executables tied to Microsoft apps, Steam, OBS Studio, and PDF or Word readers. In the GitLab case, a legitimate Take-Two Interactive executable loads a trojanized UnityPlayer.dll. manifest.json holds encrypted shellcode that gets injected into another legitimate DLL. Shellcode on disk can also be named Dependencies.manifest or titles.png. Code is obfuscated with opaque predicates, control flow flattening, and mixed Boolean arithmetic. Malwarebytes traced it with the Sogen emulator.
-
-- Evasion checks: The loader fails WNetAddConnection2W and WNetGetResourceParentW on purpose and looks for error 67 and 487 to spot VMs. It wants 3 or more processors and a display refresh rate of at least 20 Hz, read via powershell Get-WmiObject Win32_VideoController. It also checks GetUserGeoID against a list including Russia 🇷🇺, Belarus 🇧🇾, and Kazakhstan 🇰🇿, and the UI language against Russian 🇷🇺 (0x419). If it flags an analysis environment, it shuts the system down via cmd or jumps to an invalid address. Patching the function at 0x1807999c2 bypasses the checks.
-
-- Persistence and staging: Files are copied to C:\ProgramData\{random 7 characters}\ as the renamed executable (fl studio pro.exe in this case), unityplayer.dll, manifest.json, and awindows[.]storage.dll. A cmd /c line builds a reg add command from chained set variables to write an HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce value pointing at that executable. awindows[.]storage.dll keeps its original signature on disk. After LoadLibraryA, its added .text section is overwritten in memory with shellcode decrypted from manifest.json. Other injection DLLs seen: windows.StateRepository.dll, wmp.dll, mshtml.dll, and ieframe.dll.
-
-- Later stages: Donut Loader runs an APLib-compressed PE loader with a .text0 section and four imports, which loads the LOLD downloader in memory. LOLD has a LOLD_ mutex and config in a .mscfg section, decrypted with a custom SplitMix64 XOR. Decrypted strings reference GhostedHollowing and ElevatedGhostedHollowing. The LOLD C2s were offline at analysis time. Related HTTP traffic on ports 8093, 8080, and 8700 is attributed to Hermes, with paths such as /ws/publisher?deviceId=, /api/client/report, /api/modules/pins, and /chunks/p_{RANDOM}/.
-
-IOCs from the report: LOLD C2 217.60.102[.]123 and 91.92.243[.]204. Distribution domains include guestsisfilesjpmp[.]com, wovplaying[.]help, biklonasmain[.]net, videohostinginsort[.]net, and videovisitors[.]com. Distribution URLs include oz-cloud[.]com/oz-cloud.zip. MD5s: trojanized UnityPlayer.dll AC8547F5AF42DC6932367EBCB162FB0E and LOLD payload 5A0B0BAE87A464228398696517FCF6F5. Full IOC list is in the report.
-
-Takeaway: Hunt for new random-named ProgramData folders holding a renamed executable beside a DLL like unityplayer.dll, manifest.json, and awindows[.]storage.dll, then check HKCU RunOnce for a value pointing into that folder. Look for cmd /c lines that build reg add from chained set variables, and for double-extension executables like .docx.exe launched from extracted archives. Check for powershell querying CurrentRefreshRate. The anti-VM and geo checks mean a sandbox may stay quiet, so rely on disk and registry evidence.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124836142809854134</description>
-      <content:encoded><![CDATA[<p>OXLoader is now loading through DLL hijacking, using copyright-complaint ZIPs and fake activators from GitLab to deliver Remcos, OverLord, PureRAT, Lunex Stealer, LOLD, and Hermes. Malwarebytes reports a rise in activity, and the payload changes by campaign.</p><p>- Delivery and lures: Elastic first documented OXLoader in June 2026, with Google Ads pushing CASTLESTEALER. Malwarebytes now sees ZIPs posing as brand-IP complaints, reached through emailed PDFs or Google Sites pages, including Evidence_of_Violation.zip. WinWord.exe is renamed with double extensions like evidence_of_violation.docx.exe and sideloads a malicious msvcr100.dll. Some lures use long-named .bat files that pull a ZIP holding the malicious DLL. Fake activators and cracks on GitLab form a third route.</p><p>- Hijack chain: Abused hosts include Qt5Widgets.dll, Qt6Core.dll, SDL3.dll, UnityPlayer.dll, ANCUtility.dll, dbghelp.dll, msvcr100.dll, and WindowsCodecs.dll, paired with executables tied to Microsoft apps, Steam, OBS Studio, and PDF or Word readers. In the GitLab case, a legitimate Take-Two Interactive executable loads a trojanized UnityPlayer.dll. manifest.json holds encrypted shellcode that gets injected into another legitimate DLL. Shellcode on disk can also be named Dependencies.manifest or titles.png. Code is obfuscated with opaque predicates, control flow flattening, and mixed Boolean arithmetic. Malwarebytes traced it with the Sogen emulator.</p><p>- Evasion checks: The loader fails WNetAddConnection2W and WNetGetResourceParentW on purpose and looks for error 67 and 487 to spot VMs. It wants 3 or more processors and a display refresh rate of at least 20 Hz, read via powershell Get-WmiObject Win32_VideoController. It also checks GetUserGeoID against a list including Russia 🇷🇺, Belarus 🇧🇾, and Kazakhstan 🇰🇿, and the UI language against Russian 🇷🇺 (0x419). If it flags an analysis environment, it shuts the system down via cmd or jumps to an invalid address. Patching the function at 0x1807999c2 bypasses the checks.</p><p>- Persistence and staging: Files are copied to C:\ProgramData\{random 7 characters}\ as the renamed executable (fl studio pro.exe in this case), unityplayer.dll, manifest.json, and awindows[.]storage.dll. A cmd /c line builds a reg add command from chained set variables to write an HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce value pointing at that executable. awindows[.]storage.dll keeps its original signature on disk. After LoadLibraryA, its added .text section is overwritten in memory with shellcode decrypted from manifest.json. Other injection DLLs seen: windows.StateRepository.dll, wmp.dll, mshtml.dll, and ieframe.dll.</p><p>- Later stages: Donut Loader runs an APLib-compressed PE loader with a .text0 section and four imports, which loads the LOLD downloader in memory. LOLD has a LOLD_ mutex and config in a .mscfg section, decrypted with a custom SplitMix64 XOR. Decrypted strings reference GhostedHollowing and ElevatedGhostedHollowing. The LOLD C2s were offline at analysis time. Related HTTP traffic on ports 8093, 8080, and 8700 is attributed to Hermes, with paths such as /ws/publisher?deviceId=, /api/client/report, /api/modules/pins, and /chunks/p_{RANDOM}/.</p><p>IOCs from the report: LOLD C2 217.60.102[.]123 and 91.92.243[.]204. Distribution domains include guestsisfilesjpmp[.]com, wovplaying[.]help, biklonasmain[.]net, videohostinginsort[.]net, and videovisitors[.]com. Distribution URLs include oz-cloud[.]com/oz-cloud.zip. MD5s: trojanized UnityPlayer.dll AC8547F5AF42DC6932367EBCB162FB0E and LOLD payload 5A0B0BAE87A464228398696517FCF6F5. Full IOC list is in the report.</p><p>Takeaway: Hunt for new random-named ProgramData folders holding a renamed executable beside a DLL like unityplayer.dll, manifest.json, and awindows[.]storage.dll, then check HKCU RunOnce for a value pointing into that folder. Look for cmd /c lines that build reg add from chained set variables, and for double-extension executables like .docx.exe launched from extracted archives. Check for powershell querying CurrentRefreshRate. The anti-VM and geo checks mean a sandbox may stay quiet, so rely on disk and registry evidence.</p><p>#DFIR_Radar</p><p><a href="https://www.malwarebytes.com/blog/threat-intel/2026/11/oxloader-abuses-dll-hijacking-to-distribute-different-malware-families">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124836142809854134">View on X</a></p>]]></content:encoded>
-      <dc:creator>Malwarebytes Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124836142809854134</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2124836142809854134">DFIR Radar</source>
-      <pubDate>Mon, 23 Nov 2026 12:03:09 +0000</pubDate>
-      <guid isPermaLink="false">2124836142809854134</guid>
     </item>
   </channel>
 </rss>
