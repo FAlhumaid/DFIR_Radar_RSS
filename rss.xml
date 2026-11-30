@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 18:02:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 05:02:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>月入或达50万元：揭秘GreedyRat僵尸网络利用全球 Android 电视盒子构建的黑产变现体系</title>
+      <link>https://blog.xlab.qianxin.com/greedyrat-large-scale-malicious-resource-monetization-through-the-abuse-of-legitimate-commercial-ecosystems/</link>
+      <description>GreedyRat turns Android TV boxes into proxyjacking nodes, planting 6 to 8 bandwidth-sharing SDKs per device. It also runs a cloud phone farm on real hardware, a first per XLab. Its C2 domain has resolved since Nov 2022.
+
+- Scale and money: XLab's count from one monetization account on Sep 28 showed 450k+ active nodes and 97.9% residential IPs; 660k+ MACs were collected cumulatively via platform APIs. The report rates the botnet at 100k+ daily actives. Top DNS sources are Brazil 🇧🇷 (19.4%), South Africa 🇿🇦 (7.5%) and Colombia 🇨🇴 (6.3%). The US 🇺🇸 is only 4.2% of infections but the top bandwidth earner. One Pawns account made 1.15 BTC in 8 months, and XLab's linear estimate is about 500k RMB a month. Seven wallets hold roughly 3 BTC. The operators also sell proxy and cloud phone services directly and run a box shop, nas-lh[.]com, that preloads the malware.
+
+- Delivery: A95X F3 Air units pulled firmware A95X_F3_AIR_M-9.0.0-202502281521, which contained the daemon12138 sample (XDA Forums report). XLab could not tell whether the vendor server was compromised or the vendor is involved. Four OUIs cover 83.4% of collected MACs: c4:2a:fe, cc:f3:05, 00:1a:79, 68:1d:ef. XLab warns that an OUI is not vendor attribution given ODM/OEM relabeling. Affected models include T95MAX, T95N, MXQ PRO, A95X F3, HK1 RBOX and the hy320 projector.
+
+- Chain and on-device artifacts: A downloader (channels david_v1, huang15T_v1, huang15T_v2) fetches a manifest from s.aibigdatausa[.]com/manifests/ and checks its signature against a hardcoded public key. It then pulls the Go ARM ELF from oss.aibigdatausa[.]com/ray/ray-arm-{channel}. GreedyRat saves itself to /data/adb/prebuilt/binary and requests a HidConfig from /ipfly/api/getHideSh. It drops a loader at /data/adb/prebuilt/main and unpacks each SDK into /data/adb/prebuilt/nc/systemServerN. The loader uses chroot and a mount namespace and, if an AES key is set, decrypts the payload into tmpfs under /app/, then runs it via syscall.Exec. SDK processes show up as systemServerN, with a random 10 to 20 minute restart backoff. Sample MD5s: downloader 45ee3caf8a79f326e2f5f76c0f5281bb, GreedyRat v1199 1db2b8ba7460b55ebea8920d2814b7bf.
+
+- C2 and tasking: MQTT to 38.46.222[.]130:1884 with hardcoded creds mqtt / 2d4c3b504ce79c05. It subscribes to devices/all and devices/&lt;deviceID&gt;, and commands arrive as plaintext JSON "action" fields. There are 24 commands, including cmd, openAdb, port_reverse, installApkNew, cc (DDoS), run-vm and reloadScript. XLab saw tasking from Aug 21 to Oct 20, mostly killall -9 systemServer7;reloadScript.
+
+- Cloud phone: Redroid in Docker (redroid_2025_05_16.tar) and the cellc tooling; XLab could not confirm how the two relate. Instances live in /data/cells/cellXXX with build.simulation.cellXXX.prop spoofing IMEI, MAC, Android ID and GPS (one Xiaomi profile was posted on 4pda). The module drives UI via the accessibility service and JS, polling 127.0.0.1:65532/status. The Docker helper app.apk (MD5 3efc4ac4029f4f97a8ba17ce4f76973f) uses package org.happy12138. XLab also found a Telegram APK that loads xmws.apk from oss.pansy[.]pw, a backdoor with C2 dfa.tg56789[.]com.
+
+Status: on Nov 9, XLab and partners took over aibigdatausa, but the upgrade channel lets the operators push new samples and regain control. XLab says detection of the samples and infrastructure is very low.
+
+Takeaway: On suspect boxes, image the firmware and check /data/adb/prebuilt, systemServerN processes and /data/cells. On the network, hunt for MQTT from TV boxes to 38.46.222[.]130 or the other MQTT C2s, and for DNS to aibigdatausa[.]com and iot.pansy[.]pw. Hashes, C2s, domains, SDK download URLs and the onlinesdk endpoints are in the report's IOC section.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127267121604243816</description>
+      <content:encoded><![CDATA[<p>GreedyRat turns Android TV boxes into proxyjacking nodes, planting 6 to 8 bandwidth-sharing SDKs per device. It also runs a cloud phone farm on real hardware, a first per XLab. Its C2 domain has resolved since Nov 2022.</p><p>- Scale and money: XLab&#x27;s count from one monetization account on Sep 28 showed 450k+ active nodes and 97.9% residential IPs; 660k+ MACs were collected cumulatively via platform APIs. The report rates the botnet at 100k+ daily actives. Top DNS sources are Brazil 🇧🇷 (19.4%), South Africa 🇿🇦 (7.5%) and Colombia 🇨🇴 (6.3%). The US 🇺🇸 is only 4.2% of infections but the top bandwidth earner. One Pawns account made 1.15 BTC in 8 months, and XLab&#x27;s linear estimate is about 500k RMB a month. Seven wallets hold roughly 3 BTC. The operators also sell proxy and cloud phone services directly and run a box shop, nas-lh[.]com, that preloads the malware.</p><p>- Delivery: A95X F3 Air units pulled firmware A95X_F3_AIR_M-9.0.0-202502281521, which contained the daemon12138 sample (XDA Forums report). XLab could not tell whether the vendor server was compromised or the vendor is involved. Four OUIs cover 83.4% of collected MACs: c4:2a:fe, cc:f3:05, 00:1a:79, 68:1d:ef. XLab warns that an OUI is not vendor attribution given ODM/OEM relabeling. Affected models include T95MAX, T95N, MXQ PRO, A95X F3, HK1 RBOX and the hy320 projector.</p><p>- Chain and on-device artifacts: A downloader (channels david_v1, huang15T_v1, huang15T_v2) fetches a manifest from s.aibigdatausa[.]com/manifests/ and checks its signature against a hardcoded public key. It then pulls the Go ARM ELF from oss.aibigdatausa[.]com/ray/ray-arm-{channel}. GreedyRat saves itself to /data/adb/prebuilt/binary and requests a HidConfig from /ipfly/api/getHideSh. It drops a loader at /data/adb/prebuilt/main and unpacks each SDK into /data/adb/prebuilt/nc/systemServerN. The loader uses chroot and a mount namespace and, if an AES key is set, decrypts the payload into tmpfs under /app/, then runs it via syscall.Exec. SDK processes show up as systemServerN, with a random 10 to 20 minute restart backoff. Sample MD5s: downloader 45ee3caf8a79f326e2f5f76c0f5281bb, GreedyRat v1199 1db2b8ba7460b55ebea8920d2814b7bf.</p><p>- C2 and tasking: MQTT to 38.46.222[.]130:1884 with hardcoded creds mqtt / 2d4c3b504ce79c05. It subscribes to devices/all and devices/&lt;deviceID&gt;, and commands arrive as plaintext JSON &quot;action&quot; fields. There are 24 commands, including cmd, openAdb, port_reverse, installApkNew, cc (DDoS), run-vm and reloadScript. XLab saw tasking from Aug 21 to Oct 20, mostly killall -9 systemServer7;reloadScript.</p><p>- Cloud phone: Redroid in Docker (redroid_2025_05_16.tar) and the cellc tooling; XLab could not confirm how the two relate. Instances live in /data/cells/cellXXX with build.simulation.cellXXX.prop spoofing IMEI, MAC, Android ID and GPS (one Xiaomi profile was posted on 4pda). The module drives UI via the accessibility service and JS, polling 127.0.0.1:65532/status. The Docker helper app.apk (MD5 3efc4ac4029f4f97a8ba17ce4f76973f) uses package org.happy12138. XLab also found a Telegram APK that loads xmws.apk from oss.pansy[.]pw, a backdoor with C2 dfa.tg56789[.]com.</p><p>Status: on Nov 9, XLab and partners took over aibigdatausa, but the upgrade channel lets the operators push new samples and regain control. XLab says detection of the samples and infrastructure is very low.</p><p>Takeaway: On suspect boxes, image the firmware and check /data/adb/prebuilt, systemServerN processes and /data/cells. On the network, hunt for MQTT from TV boxes to 38.46.222[.]130 or the other MQTT C2s, and for DNS to aibigdatausa[.]com and iot.pansy[.]pw. Hashes, C2s, domains, SDK download URLs and the onlinesdk endpoints are in the report&#x27;s IOC section.</p><p>#DFIR_Radar</p><p><a href="https://blog.xlab.qianxin.com/greedyrat-large-scale-malicious-resource-monetization-through-the-abuse-of-legitimate-commercial-ecosystems/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127267121604243816">View on X</a></p>]]></content:encoded>
+      <dc:creator>QiAnXin XLab</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127267121604243816</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2127267121604243816">DFIR Radar</source>
+      <pubDate>Mon, 30 Nov 2026 05:02:59 +0000</pubDate>
+      <guid isPermaLink="false">2127267121604243816</guid>
+    </item>
     <item>
       <title>Caught in 4K: The Rhysida Files</title>
       <link>https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks</link>
@@ -2220,20 +2248,6 @@ Takeaway: the per-framework IP lists are in the author's GitHub Daily-Hunt repos
       <source url="https://x.com/DFIR_Radar/status/2124429256075755617">DFIR Radar</source>
       <pubDate>Sun, 22 Nov 2026 09:06:20 +0000</pubDate>
       <guid isPermaLink="false">2124429256075755617</guid>
-    </item>
-    <item>
-      <title>InfoSec News Nuggets: 11/18/2026</title>
-      <link>https://aboutdfir.com/infosec-news-nuggets-11-18-2026/</link>
-      <description>Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ran a stealer via a .pth file; Optimizely CDN scripts also served malware. Hunt site-packages for .pth files and rotate credentials.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124413919951474933</description>
-      <content:encoded><![CDATA[<p>Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ran a stealer via a .pth file; Optimizely CDN scripts also served malware. Hunt site-packages for .pth files and rotate credentials.</p><p>#DFIR_Radar</p><p><a href="https://aboutdfir.com/infosec-news-nuggets-11-18-2026/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124413919951474933">View on X</a></p>]]></content:encoded>
-      <dc:creator>AboutDFIR</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124413919951474933</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2124413919951474933">DFIR Radar</source>
-      <pubDate>Sun, 22 Nov 2026 08:05:23 +0000</pubDate>
-      <guid isPermaLink="false">2124413919951474933</guid>
     </item>
   </channel>
 </rss>
