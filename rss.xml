@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 21:03:02 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 22:02:26 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>composer2shell: The PHP Package Manager can get you Hacked (CVSS 8.8)</title>
+      <link>https://orca.security/resources/research/composer2shell-the-php-package-manager-can-get-you-hacked-cvss-8-8/</link>
+      <description>Composer flaw GHSA-374h-4mh9-7rpm (CVSS 8.8, CVE pending) runs attacker code on any command, even composer show. Hunt fork pull requests for vendor-dir values containing ${` and update to 2.11.3.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127523672650924457</description>
+      <content:encoded><![CDATA[<p>Composer flaw GHSA-374h-4mh9-7rpm (CVSS 8.8, CVE pending) runs attacker code on any command, even composer show. Hunt fork pull requests for vendor-dir values containing ${` and update to 2.11.3.</p><p>#DFIR_Radar</p><p><a href="https://orca.security/resources/research/composer2shell-the-php-package-manager-can-get-you-hacked-cvss-8-8/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127523672650924457">View on X</a></p>]]></content:encoded>
+      <dc:creator>Orca Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127523672650924457</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2127523672650924457">DFIR Radar</source>
+      <pubDate>Mon, 30 Nov 2026 22:02:26 +0000</pubDate>
+      <guid isPermaLink="false">2127523672650924457</guid>
+    </item>
     <item>
       <title>Netscaler imaging and mounting</title>
       <link>https://thinkdfir.com/2026/11/30/netscaler-imaging-and-mounting/</link>
@@ -2264,32 +2278,6 @@ Takeaway: block device code flow in Entra ID Conditional Access (Conditions &gt;
       <source url="https://x.com/DFIR_Radar/status/2124866776228061220">DFIR Radar</source>
       <pubDate>Mon, 23 Nov 2026 14:04:52 +0000</pubDate>
       <guid isPermaLink="false">2124866776228061220</guid>
-    </item>
-    <item>
-      <title>Hackers Exploit Critical ScreenConnect Flaw to Hijack MSP Technician PCs Without Warning</title>
-      <link>https://thehackernews.com/2026/11/hackers-exploit-critical-screenconnect.html</link>
-      <description>Attackers are exploiting CVE-2026-84869 (CVSS 9.9) in ConnectWise ScreenConnect: a guest can push and run a file on an MSP technician's host with no prompt. Fixed in client 26.6.5.
-
-- The flaw: a guest in a session can transfer a file to the technician's host and get the technician's own client to execute it. The technician sees no prompt and only has to join the session. That can be an attacker-controlled machine or a real customer session where the attacker slipped in as an extra guest. A technician workstation typically holds RMM consoles, saved credentials, and access to every customer, which is why it is the target.
-
-- Observed chain (Huntress, Nov 12, 2026): a guest-pushed batch file, update_224ac089.bat, decoded a Base64 Telegram bot token and chat ID and registered the infection. It then pulled WindowsUpdate.msi from masterdarky[.]com and started a rogue ScreenConnect client pointed at the attacker's relay. Total time was about 9 seconds.
-
-- Scale and spray: between Oct 20 and Nov 16, 2026, Huntress saw at least 688,000 guest run-file requests for update.bat or update_&lt;8 hex&gt;.bat against 42 ScreenConnect servers from 29 IP addresses. Requests were repeated and came from guests with blank session names or default-looking Windows hostnames. This is blind spraying, not tailored targeting.
-
-- Canary and targeted cases: a guest at 91.224.92[.]167 pushed a harmless marker.txt two seconds after a technician joined, apparently to confirm the exploit worked before sending the real payload. In an October 2026 targeted attack on an MSP, the attacker joined three real technician-created sessions as a guest and had the client run a file that dropped Sync.bat into the technician's Windows Startup folder for persistence.
-
-- Related but separate activity: this is distinct from the SCKit wave, where an authentication flaw in a third-party extension gave access to partner ScreenConnect environments. Separately, as of Nov 13, Huntress saw 2,408 unauthorized guest sessions enrolled since Nov 3 across at least 118 self-hosted servers belonging to 109 protected organizations. Nearly all came from one IONOS-hosted IP, 74.208.158[.]106, through a scripted emulator using relay addresses taken from public Access installers. Guest machine names are exchange-themed, like BITMEX-BOT, KUCOIN-SRV, and LAPTOP-BINANCE. No file transfers or command execution followed, so these look like bait to get technicians to connect.
-
-Takeaway: update technician host clients to 26.6.5 or later. If you cannot patch yet, remove the TransferFiles permission from roles and session groups. Then hunt. In your ScreenConnect server's session and guest activity, look for run-file requests for update.bat or update_&lt;8 hex&gt;.bat, blank or default Windows guest names, and files pushed seconds after a technician joins. On technician workstations, check the Startup folder for Sync.bat, look for WindowsUpdate.msi, and look for a ScreenConnect client pointing at a relay you do not recognize. Also check for traffic to masterdarky[.]com and Telegram bot calls. If you find a hit, isolate the workstation and rotate every credential reachable from it.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2124851093733556438</description>
-      <content:encoded><![CDATA[<p>Attackers are exploiting CVE-2026-84869 (CVSS 9.9) in ConnectWise ScreenConnect: a guest can push and run a file on an MSP technician&#x27;s host with no prompt. Fixed in client 26.6.5.</p><p>- The flaw: a guest in a session can transfer a file to the technician&#x27;s host and get the technician&#x27;s own client to execute it. The technician sees no prompt and only has to join the session. That can be an attacker-controlled machine or a real customer session where the attacker slipped in as an extra guest. A technician workstation typically holds RMM consoles, saved credentials, and access to every customer, which is why it is the target.</p><p>- Observed chain (Huntress, Nov 12, 2026): a guest-pushed batch file, update_224ac089.bat, decoded a Base64 Telegram bot token and chat ID and registered the infection. It then pulled WindowsUpdate.msi from masterdarky[.]com and started a rogue ScreenConnect client pointed at the attacker&#x27;s relay. Total time was about 9 seconds.</p><p>- Scale and spray: between Oct 20 and Nov 16, 2026, Huntress saw at least 688,000 guest run-file requests for update.bat or update_&lt;8 hex&gt;.bat against 42 ScreenConnect servers from 29 IP addresses. Requests were repeated and came from guests with blank session names or default-looking Windows hostnames. This is blind spraying, not tailored targeting.</p><p>- Canary and targeted cases: a guest at 91.224.92[.]167 pushed a harmless marker.txt two seconds after a technician joined, apparently to confirm the exploit worked before sending the real payload. In an October 2026 targeted attack on an MSP, the attacker joined three real technician-created sessions as a guest and had the client run a file that dropped Sync.bat into the technician&#x27;s Windows Startup folder for persistence.</p><p>- Related but separate activity: this is distinct from the SCKit wave, where an authentication flaw in a third-party extension gave access to partner ScreenConnect environments. Separately, as of Nov 13, Huntress saw 2,408 unauthorized guest sessions enrolled since Nov 3 across at least 118 self-hosted servers belonging to 109 protected organizations. Nearly all came from one IONOS-hosted IP, 74.208.158[.]106, through a scripted emulator using relay addresses taken from public Access installers. Guest machine names are exchange-themed, like BITMEX-BOT, KUCOIN-SRV, and LAPTOP-BINANCE. No file transfers or command execution followed, so these look like bait to get technicians to connect.</p><p>Takeaway: update technician host clients to 26.6.5 or later. If you cannot patch yet, remove the TransferFiles permission from roles and session groups. Then hunt. In your ScreenConnect server&#x27;s session and guest activity, look for run-file requests for update.bat or update_&lt;8 hex&gt;.bat, blank or default Windows guest names, and files pushed seconds after a technician joins. On technician workstations, check the Startup folder for Sync.bat, look for WindowsUpdate.msi, and look for a ScreenConnect client pointing at a relay you do not recognize. Also check for traffic to masterdarky[.]com and Telegram bot calls. If you find a hit, isolate the workstation and rotate every credential reachable from it.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/11/hackers-exploit-critical-screenconnect.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2124851093733556438">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2124851093733556438</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2124851093733556438">DFIR Radar</source>
-      <pubDate>Mon, 23 Nov 2026 13:02:33 +0000</pubDate>
-      <guid isPermaLink="false">2124851093733556438</guid>
     </item>
   </channel>
 </rss>
