@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 15:03:43 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:03:34 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Active exploitation of Mitel MiCollab AWV vulnerabilities</title>
+      <link>https://fieldeffect.com/blog/active-exploitation-micollab</link>
+      <description>Mitel MiCollab AWV flaws were exploited before the Nov 16 patch. At one victim, an unauthenticated attacker reached root in 30 minutes and a domain controller in 32 using the LDAP credentials stored on the server.
+
+- Five AWV flaws are now in CISA KEV (added Nov 25, 2026): CVE-2026-133324 (CVSS 5.3) auth bypass, CVE-2026-133311 (5.9) unauthorized access, CVE-2026-133275 (5.3) arbitrary file upload, CVE-2026-133303 (9.0; NVD 9.8) XML injection leading to command execution, and CVE-2026-133323 (10.0; NVD 9.8) blind command injection. Chained, they give unauthenticated remote command execution over HTTPS. Mitel advisory MISA-2026-0012 shipped Nov 16. Affected: MiCollab 10.3 (10.3.0.18) and earlier with AWV reachable, including behind MBG.
+
+- Accenture's incident timeline: AWV auth bypassed on the first request, two files uploaded at 9 minutes, commands run through a web shell at /pictures/*/shell.asp at 12 minutes, root at 30. At 32 minutes the actor used the LDAP connector credentials to authenticate to a domain controller, filtered its requests out of local MiCollab logs, Kerberoasted service accounts, and collected credentials from file shares. About 20 hours later, databases were dumped and exfiltrated from backup and business application servers.
+
+- Exploitation predates disclosure. Web shell activity on a victim server appeared before 23:00 UTC on Nov 15. A second organization's MiCollab server has held a persistent HTTPS channel to the same actor infrastructure since Nov 9. Disposable infrastructure, multiple victims, and pre-disclosure use point to a prepared data-theft extortion campaign. The actor's server also talked to two commercial AI services during the intrusion, which researchers assess with moderate confidence supported parts of the activity.
+
+- Why it hurts: MiCollab sits at the edge but holds a directory credential, so root on the phone server becomes a valid domain identity. These Linux-based servers are often run by telephony teams or partners and can sit outside patch cycles, EDR, and central logging. Blast radius depends on connector account privileges, segmentation to backup and database segments, and other stored credentials such as SIP trunk creds.
+
+- Evidence caveat: the actor altered local MiCollab logs, and exploit traffic passed through the internet-facing reverse proxy. Clean local logs or a perimeter proxy are not proof of a clean server. Patching also does not remove web shells, staged tooling, or stolen credentials.
+
+Takeaway: treat any MiCollab server exposed before Nov 16 as a candidate for compromise, and preserve evidence before rebuilding or reimaging. Pull web server, reverse proxy, MBG, firewall, and WAF logs for requests to /awcuser/cgi-bin/, new files under /pictures/, and script files like shell.asp. On the host side, look for command execution, unexpected file creation, persistent outbound HTTPS, short bursts of data transfer, and connections to IP-echo services or Cloudflare Tunnel infrastructure. In AD, hunt for the LDAP connector account authenticating outside normal LDAP operations, connections to multiple domain controllers, and bursts of RC4 Kerberos service ticket requests. If compromise is confirmed, rotate the connector, privileged domain, SIP trunk, service, and file share credentials.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127795747684860210</description>
+      <content:encoded><![CDATA[<p>Mitel MiCollab AWV flaws were exploited before the Nov 16 patch. At one victim, an unauthenticated attacker reached root in 30 minutes and a domain controller in 32 using the LDAP credentials stored on the server.</p><p>- Five AWV flaws are now in CISA KEV (added Nov 25, 2026): CVE-2026-133324 (CVSS 5.3) auth bypass, CVE-2026-133311 (5.9) unauthorized access, CVE-2026-133275 (5.3) arbitrary file upload, CVE-2026-133303 (9.0; NVD 9.8) XML injection leading to command execution, and CVE-2026-133323 (10.0; NVD 9.8) blind command injection. Chained, they give unauthenticated remote command execution over HTTPS. Mitel advisory MISA-2026-0012 shipped Nov 16. Affected: MiCollab 10.3 (10.3.0.18) and earlier with AWV reachable, including behind MBG.</p><p>- Accenture&#x27;s incident timeline: AWV auth bypassed on the first request, two files uploaded at 9 minutes, commands run through a web shell at /pictures/*/shell.asp at 12 minutes, root at 30. At 32 minutes the actor used the LDAP connector credentials to authenticate to a domain controller, filtered its requests out of local MiCollab logs, Kerberoasted service accounts, and collected credentials from file shares. About 20 hours later, databases were dumped and exfiltrated from backup and business application servers.</p><p>- Exploitation predates disclosure. Web shell activity on a victim server appeared before 23:00 UTC on Nov 15. A second organization&#x27;s MiCollab server has held a persistent HTTPS channel to the same actor infrastructure since Nov 9. Disposable infrastructure, multiple victims, and pre-disclosure use point to a prepared data-theft extortion campaign. The actor&#x27;s server also talked to two commercial AI services during the intrusion, which researchers assess with moderate confidence supported parts of the activity.</p><p>- Why it hurts: MiCollab sits at the edge but holds a directory credential, so root on the phone server becomes a valid domain identity. These Linux-based servers are often run by telephony teams or partners and can sit outside patch cycles, EDR, and central logging. Blast radius depends on connector account privileges, segmentation to backup and database segments, and other stored credentials such as SIP trunk creds.</p><p>- Evidence caveat: the actor altered local MiCollab logs, and exploit traffic passed through the internet-facing reverse proxy. Clean local logs or a perimeter proxy are not proof of a clean server. Patching also does not remove web shells, staged tooling, or stolen credentials.</p><p>Takeaway: treat any MiCollab server exposed before Nov 16 as a candidate for compromise, and preserve evidence before rebuilding or reimaging. Pull web server, reverse proxy, MBG, firewall, and WAF logs for requests to /awcuser/cgi-bin/, new files under /pictures/, and script files like shell.asp. On the host side, look for command execution, unexpected file creation, persistent outbound HTTPS, short bursts of data transfer, and connections to IP-echo services or Cloudflare Tunnel infrastructure. In AD, hunt for the LDAP connector account authenticating outside normal LDAP operations, connections to multiple domain controllers, and bursts of RC4 Kerberos service ticket requests. If compromise is confirmed, rotate the connector, privileged domain, SIP trunk, service, and file share credentials.</p><p>#DFIR_Radar</p><p><a href="https://fieldeffect.com/blog/active-exploitation-micollab">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127795747684860210">View on X</a></p>]]></content:encoded>
+      <dc:creator>Field Effect</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127795747684860210</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2127795747684860210">DFIR Radar</source>
+      <pubDate>Tue, 01 Dec 2026 16:03:34 +0000</pubDate>
+      <guid isPermaLink="false">2127795747684860210</guid>
+    </item>
     <item>
       <title>UltraMob: Italian Spyware That Got Onto Apple’s App Store</title>
       <link>https://securityaffairs.com/204381/malware/ultramob-italian-spyware-that-got-onto-apples-app-store.html</link>
@@ -2244,20 +2270,6 @@ Takeaway: if you run a honeypot or keep full packet captures, group by source an
       <source url="https://x.com/DFIR_Radar/status/2125062592922112378">DFIR Radar</source>
       <pubDate>Tue, 24 Nov 2026 03:02:59 +0000</pubDate>
       <guid isPermaLink="false">2125062592922112378</guid>
-    </item>
-    <item>
-      <title>Elastic ships 143 detection rules for AI agents and LLM platforms</title>
-      <link>https://www.elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp</link>
-      <description>Elastic 9.6 will ship 143 AI detection rules for hijacked coding agents, malicious MCP servers, and LLMjacking. Hunt agents launched with --dangerously-skip-permissions and unexpected writes to .cursor/mcp.json.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125048101769548244</description>
-      <content:encoded><![CDATA[<p>Elastic 9.6 will ship 143 AI detection rules for hijacked coding agents, malicious MCP servers, and LLMjacking. Hunt agents launched with --dangerously-skip-permissions and unexpected writes to .cursor/mcp.json.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125048101769548244">View on X</a></p>]]></content:encoded>
-      <dc:creator>Elastic Security Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125048101769548244</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2125048101769548244">DFIR Radar</source>
-      <pubDate>Tue, 24 Nov 2026 02:05:24 +0000</pubDate>
-      <guid isPermaLink="false">2125048101769548244</guid>
     </item>
   </channel>
 </rss>
