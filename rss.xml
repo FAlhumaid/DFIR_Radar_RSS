@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 16:03:34 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 17:03:23 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys</title>
+      <link>https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html</link>
+      <description>Docker Sandboxes CVE-2026-136998 (CVSS 8.2, no attacks reported) lets an updated third-party kit redirect approved API keys. Review credentials.yaml for third-party kit bindings, rotate keys, upgrade to 0.55.0.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127810801889083772</description>
+      <content:encoded><![CDATA[<p>Docker Sandboxes CVE-2026-136998 (CVSS 8.2, no attacks reported) lets an updated third-party kit redirect approved API keys. Review credentials.yaml for third-party kit bindings, rotate keys, upgrade to 0.55.0.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127810801889083772">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127810801889083772</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2127810801889083772">DFIR Radar</source>
+      <pubDate>Tue, 01 Dec 2026 17:03:23 +0000</pubDate>
+      <guid isPermaLink="false">2127810801889083772</guid>
+    </item>
     <item>
       <title>Active exploitation of Mitel MiCollab AWV vulnerabilities</title>
       <link>https://fieldeffect.com/blog/active-exploitation-micollab</link>
@@ -2242,34 +2256,6 @@ Takeaway: a successful login proves little here, so hunt for what the identity d
       <source url="https://x.com/DFIR_Radar/status/2125078736793948597">DFIR Radar</source>
       <pubDate>Tue, 24 Nov 2026 04:07:08 +0000</pubDate>
       <guid isPermaLink="false">2125078736793948597</guid>
-    </item>
-    <item>
-      <title>Scanning from Subnet 109.160.32.0/24, (Mon, Nov 23rd)</title>
-      <link>https://isc.sans.edu/diary/rss/33550</link>
-      <description>159 IPs in a Romania 🇷🇴 based hosting /24 (109.160.32[.]0/24) hit DShield sensors since 5 Sept, mostly SSH. 152 logged in and ran one uname command; 69 sent a first packet with a TTL above 230.
-
-SANS ISC's Guy Bruneau traced a steady scanning and SSH login campaign from a subnet assigned to BANATSYNC SRL (AS198364) in Timisoara, Romania 🇷🇴. It was still ongoing at the time of writing. Two separate DShield sensors saw it regularly, one with 127 unique IPs and the other with 134.
-
-- Behavior on the honeypot: of 159 IPs, 152 logged in over SSH using standard usernames such as root, ubuntu and admin. Every session ran a single command, uname -s -v -n -r -m, then disconnected immediately. That is host fingerprinting with no follow-on activity in the sessions. Ports targeted included TCP/22, TCP/2222 and TCP/2323, and the actors sometimes succeeded only after multiple attempts.
-
-- The TTL oddity: firewall logs showed TTLs mostly between 45 and 52, with a second cluster between 232 and 243. Packet captures tied that cluster to 69 IPs using a static IPID of 54321. For those hosts, the first packet of each burst carried a high TTL (230+), and every packet after it used a normal Linux-range TTL.
-
-- Worked example: for 109.160.32[.]146 on 13 Nov 2026, tshark showed the initial SYN at TTL 239. After the sensor's SYN-ACK, the source's reset (0x0004) carried TTL 50, and everything that followed stayed at 50. The inbound pattern was SYN, SYN-ACK, RST across the 69 IPs. The report's references point to ZMap's source, but it does not spell out the cause, so treat it as an observed fingerprint, not a confirmed tool.
-
-- Infrastructure picture: Shodan checks on a sample showed SSH as the only exposed service, running OpenSSH 10.2p1 on Ubuntu 26.04 LTS (for example 109.160.32[.]34 and 109.160.32[.]200) or OpenSSH 9.6p1 on Ubuntu 24.04 LTS (109.160.32[.]141, 109.160.32[.]147, 109.160.32[.]150). Others, such as 109.160.32[.]12, 109.160.32[.]66, 109.160.32[.]80 and 109.160.32[.]88, had nothing open. VirusTotal pages for four sampled IPs describe the same SSH brute-force and run-a-command-then-disconnect behavior.
-
-- Why it matters: IP reputation and TTL baselines alone would have split this single actor set into two populations. Mixed TTLs inside one flow look like noise unless you compare packet one against the rest of the session.
-
-Takeaway: if you run a honeypot or keep full packet captures, group by source and compare TTL of the first packet against later packets, then pivot on IPID 54321. In cowrie data, search for the single-command uname -s -v -n -r -m session followed by an instant disconnect from the same /24. The report includes the Kibana DSL queries, the ES|QL queries (CIDR match on 109.160.32[.]0/24 and network.ttl &gt;= 230), and the tshark command with the fields used to verify low and high TTL.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125062592922112378</description>
-      <content:encoded><![CDATA[<p>159 IPs in a Romania 🇷🇴 based hosting /24 (109.160.32[.]0/24) hit DShield sensors since 5 Sept, mostly SSH. 152 logged in and ran one uname command; 69 sent a first packet with a TTL above 230.</p><p>SANS ISC&#x27;s Guy Bruneau traced a steady scanning and SSH login campaign from a subnet assigned to BANATSYNC SRL (AS198364) in Timisoara, Romania 🇷🇴. It was still ongoing at the time of writing. Two separate DShield sensors saw it regularly, one with 127 unique IPs and the other with 134.</p><p>- Behavior on the honeypot: of 159 IPs, 152 logged in over SSH using standard usernames such as root, ubuntu and admin. Every session ran a single command, uname -s -v -n -r -m, then disconnected immediately. That is host fingerprinting with no follow-on activity in the sessions. Ports targeted included TCP/22, TCP/2222 and TCP/2323, and the actors sometimes succeeded only after multiple attempts.</p><p>- The TTL oddity: firewall logs showed TTLs mostly between 45 and 52, with a second cluster between 232 and 243. Packet captures tied that cluster to 69 IPs using a static IPID of 54321. For those hosts, the first packet of each burst carried a high TTL (230+), and every packet after it used a normal Linux-range TTL.</p><p>- Worked example: for 109.160.32[.]146 on 13 Nov 2026, tshark showed the initial SYN at TTL 239. After the sensor&#x27;s SYN-ACK, the source&#x27;s reset (0x0004) carried TTL 50, and everything that followed stayed at 50. The inbound pattern was SYN, SYN-ACK, RST across the 69 IPs. The report&#x27;s references point to ZMap&#x27;s source, but it does not spell out the cause, so treat it as an observed fingerprint, not a confirmed tool.</p><p>- Infrastructure picture: Shodan checks on a sample showed SSH as the only exposed service, running OpenSSH 10.2p1 on Ubuntu 26.04 LTS (for example 109.160.32[.]34 and 109.160.32[.]200) or OpenSSH 9.6p1 on Ubuntu 24.04 LTS (109.160.32[.]141, 109.160.32[.]147, 109.160.32[.]150). Others, such as 109.160.32[.]12, 109.160.32[.]66, 109.160.32[.]80 and 109.160.32[.]88, had nothing open. VirusTotal pages for four sampled IPs describe the same SSH brute-force and run-a-command-then-disconnect behavior.</p><p>- Why it matters: IP reputation and TTL baselines alone would have split this single actor set into two populations. Mixed TTLs inside one flow look like noise unless you compare packet one against the rest of the session.</p><p>Takeaway: if you run a honeypot or keep full packet captures, group by source and compare TTL of the first packet against later packets, then pivot on IPID 54321. In cowrie data, search for the single-command uname -s -v -n -r -m session followed by an instant disconnect from the same /24. The report includes the Kibana DSL queries, the ES|QL queries (CIDR match on 109.160.32[.]0/24 and network.ttl &gt;= 230), and the tshark command with the fields used to verify low and high TTL.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33550">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125062592922112378">View on X</a></p>]]></content:encoded>
-      <dc:creator>SANS ISC</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125062592922112378</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2125062592922112378">DFIR Radar</source>
-      <pubDate>Tue, 24 Nov 2026 03:02:59 +0000</pubDate>
-      <guid isPermaLink="false">2125062592922112378</guid>
     </item>
   </channel>
 </rss>
