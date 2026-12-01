@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 18:02:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 20:04:05 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>TCLBanker: Inside a Sophisticated Banking Trojan Targeting Brazilian Financial Institutions</title>
+      <link>https://flashpoint.io/blog/tclbanker-inside-a-sophisticated-banking-trojan/</link>
+      <description>TCLBanker, a banking trojan aimed at Brazilian 🇧🇷 financial institutions and their customers, sideloads through a legitimate Logitech LogiAI app and can manipulate live banking sessions with full-screen overlays.
+
+- Discovery and loader: Elastic Security Labs first found TCLBanker on May 6, 2026. It pairs a native C/C++ loader with a heavily obfuscated C# payload. A malicious DLL named screen_retriever_plugin.dll is packaged alongside the legitimate LogiAI installer, so execution rides on trusted software. The loader checks that the DLL was loaded by its intended host process name.
+
+- Evasion tied to decryption: The loader tries to unhook NTDLL.DLL and interfere with ETW. It checks for debuggers, hardware breakpoints, timing anomalies, hypervisor signatures, low-resource systems, and analysis-style usernames. It also verifies a Brazilian 🇧🇷 configuration with Portuguese 🇵🇹 language settings. Instead of exiting when a check fails, it feeds the results into key derivation, so a failed check yields a wrong key and the final payload never decrypts. The payload is protected with a newer .NET Reactor, and Flashpoint built a custom deobfuscator from a modified NETReactorSlayer. A watchdog keeps checking for debugging, API hooks, patched-function changes, reverse-engineering tools, and tampering with its own code.
+
+- Persistence and C2: The payload repeats geographic checks (regional settings, time zone, locale identifier, keyboard language), then creates a hidden scheduled task named RuntimeOptimizeService that fires at user logon. It registers the infection with C2 and checks for updates, so operators can push new versions to victims.
+
+- Overlay fraud: The malware watches browser sessions for a hardcoded list of 57 URLs covering financial institutions, payment services, and cryptocurrency platforms. On a match it opens a WebSocket to C2 and pulls a custom overlay. WPF draws borderless full-screen overlays across multiple monitors, and operators can change logos, colors, warnings, instructions, and button text remotely. Overlays can also hide activity in legitimate apps, which could enable transfers or login changes while the victim stays authenticated. Because this happens at the desktop level, controls that only watch the browser may miss it.
+
+- Extra capability and outlook: Operators can run Windows shell commands with no visible window and read back the output. A keyboard hook captures keystrokes when activated, so exposure goes beyond banking credentials. The report warns of possible expansion beyond Brazil 🇧🇷, as with Grandoreiro, which grew to 41 countries. Watch for changes to the geo checks, URL list, and C2.
+
+Takeaway: Hunt endpoints for a scheduled task named RuntimeOptimizeService with a logon trigger, and for screen_retriever_plugin.dll sitting beside a Logitech LogiAI installer. Also look for WebSocket connections that appear when a targeted banking site is opened, and for full-screen WPF windows spanning multiple monitors. When detonating samples, a payload that never decrypts may mean your sandbox tripped a check, so use a realistic Brazilian 🇧🇷 Portuguese-configured host. Fraud teams should add endpoint visibility, not just browser-level detection.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127856277934002517</description>
+      <content:encoded><![CDATA[<p>TCLBanker, a banking trojan aimed at Brazilian 🇧🇷 financial institutions and their customers, sideloads through a legitimate Logitech LogiAI app and can manipulate live banking sessions with full-screen overlays.</p><p>- Discovery and loader: Elastic Security Labs first found TCLBanker on May 6, 2026. It pairs a native C/C++ loader with a heavily obfuscated C# payload. A malicious DLL named screen_retriever_plugin.dll is packaged alongside the legitimate LogiAI installer, so execution rides on trusted software. The loader checks that the DLL was loaded by its intended host process name.</p><p>- Evasion tied to decryption: The loader tries to unhook NTDLL.DLL and interfere with ETW. It checks for debuggers, hardware breakpoints, timing anomalies, hypervisor signatures, low-resource systems, and analysis-style usernames. It also verifies a Brazilian 🇧🇷 configuration with Portuguese 🇵🇹 language settings. Instead of exiting when a check fails, it feeds the results into key derivation, so a failed check yields a wrong key and the final payload never decrypts. The payload is protected with a newer .NET Reactor, and Flashpoint built a custom deobfuscator from a modified NETReactorSlayer. A watchdog keeps checking for debugging, API hooks, patched-function changes, reverse-engineering tools, and tampering with its own code.</p><p>- Persistence and C2: The payload repeats geographic checks (regional settings, time zone, locale identifier, keyboard language), then creates a hidden scheduled task named RuntimeOptimizeService that fires at user logon. It registers the infection with C2 and checks for updates, so operators can push new versions to victims.</p><p>- Overlay fraud: The malware watches browser sessions for a hardcoded list of 57 URLs covering financial institutions, payment services, and cryptocurrency platforms. On a match it opens a WebSocket to C2 and pulls a custom overlay. WPF draws borderless full-screen overlays across multiple monitors, and operators can change logos, colors, warnings, instructions, and button text remotely. Overlays can also hide activity in legitimate apps, which could enable transfers or login changes while the victim stays authenticated. Because this happens at the desktop level, controls that only watch the browser may miss it.</p><p>- Extra capability and outlook: Operators can run Windows shell commands with no visible window and read back the output. A keyboard hook captures keystrokes when activated, so exposure goes beyond banking credentials. The report warns of possible expansion beyond Brazil 🇧🇷, as with Grandoreiro, which grew to 41 countries. Watch for changes to the geo checks, URL list, and C2.</p><p>Takeaway: Hunt endpoints for a scheduled task named RuntimeOptimizeService with a logon trigger, and for screen_retriever_plugin.dll sitting beside a Logitech LogiAI installer. Also look for WebSocket connections that appear when a targeted banking site is opened, and for full-screen WPF windows spanning multiple monitors. When detonating samples, a payload that never decrypts may mean your sandbox tripped a check, so use a realistic Brazilian 🇧🇷 Portuguese-configured host. Fraud teams should add endpoint visibility, not just browser-level detection.</p><p>#DFIR_Radar</p><p><a href="https://flashpoint.io/blog/tclbanker-inside-a-sophisticated-banking-trojan/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127856277934002517">View on X</a></p>]]></content:encoded>
+      <dc:creator>Flashpoint Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127856277934002517</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2127856277934002517">DFIR Radar</source>
+      <pubDate>Tue, 01 Dec 2026 20:04:05 +0000</pubDate>
+      <guid isPermaLink="false">2127856277934002517</guid>
+    </item>
     <item>
       <title>SPN Validation</title>
       <link>https://trustedsec.com/blog/spn-validation</link>
@@ -2232,20 +2258,6 @@ Takeaway: ARTEX leaks its task numbering onto victims, so hunt for local account
       <source url="https://x.com/DFIR_Radar/status/2125108669314675099">DFIR Radar</source>
       <pubDate>Tue, 24 Nov 2026 06:06:04 +0000</pubDate>
       <guid isPermaLink="false">2125108669314675099</guid>
-    </item>
-    <item>
-      <title>Implementing an Alert Suppression Function in Microsoft Sentinel</title>
-      <link>https://detect.fyi/implementing-an-alert-suppression-function-in-microsoft-sentinel-3fc7c9a2a401?source=rss----d5fd8f494f6a---4</link>
-      <description>Detect FYI details a Sentinel KQL function that decodes SecurityAlert ExtendedProperties.Query (Base64, zlib) to suppress repeat alerts per entity. Align rule lookback with the suppression window.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125093479034614106</description>
-      <content:encoded><![CDATA[<p>Detect FYI details a Sentinel KQL function that decodes SecurityAlert ExtendedProperties.Query (Base64, zlib) to suppress repeat alerts per entity. Align rule lookback with the suppression window.</p><p>#DFIR_Radar</p><p><a href="https://detect.fyi/implementing-an-alert-suppression-function-in-microsoft-sentinel-3fc7c9a2a401?source=rss----d5fd8f494f6a---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125093479034614106">View on X</a></p>]]></content:encoded>
-      <dc:creator>Detect FYI</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125093479034614106</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2125093479034614106">DFIR Radar</source>
-      <pubDate>Tue, 24 Nov 2026 05:05:43 +0000</pubDate>
-      <guid isPermaLink="false">2125093479034614106</guid>
     </item>
   </channel>
 </rss>
