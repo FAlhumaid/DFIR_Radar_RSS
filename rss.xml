@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 02:03:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 03:02:47 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cacti 4HTTP2SHELL Zero-Day: Unauthenticated RCE in Cacti 1.2.31 Exploited in the Wild</title>
+      <link>https://orca.security/resources/research/cacti-4http2shell-zero-day-unauthenticated-rce/</link>
+      <description>Cacti 1.2.31 4HTTP2SHELL SQLi (CVSS 8.8) is exploited in the wild, giving unauthenticated RCE when guest is enabled. Check poller_item.arg1 for unexpected commands, and disable the guest account.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127961644407967874</description>
+      <content:encoded><![CDATA[<p>Cacti 1.2.31 4HTTP2SHELL SQLi (CVSS 8.8) is exploited in the wild, giving unauthenticated RCE when guest is enabled. Check poller_item.arg1 for unexpected commands, and disable the guest account.</p><p>#DFIR_Radar</p><p><a href="https://orca.security/resources/research/cacti-4http2shell-zero-day-unauthenticated-rce/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127961644407967874">View on X</a></p>]]></content:encoded>
+      <dc:creator>Orca Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2127961644407967874</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2127961644407967874">DFIR Radar</source>
+      <pubDate>Wed, 02 Dec 2026 03:02:47 +0000</pubDate>
+      <guid isPermaLink="false">2127961644407967874</guid>
+    </item>
     <item>
       <title>PavokwiLoader</title>
       <link>https://research.openanalysis.net/pavokwiloader/hvnc/rat/stealer/loader/2026/12/01/pavokwiloader.html</link>
@@ -2244,34 +2258,6 @@ Takeaway: hunt behavior first. Look for AutoIt3.exe running from %TEMP% or any p
       <source url="https://x.com/DFIR_Radar/status/2125168242004025534">DFIR Radar</source>
       <pubDate>Tue, 24 Nov 2026 10:02:48 +0000</pubDate>
       <guid isPermaLink="false">2125168242004025534</guid>
-    </item>
-    <item>
-      <title>Patching vCenter Zero-Day Is Only Step One</title>
-      <link>https://cyble.com/blog/cve-2026-123890-vcenter-zero-day-patching/</link>
-      <description>CVE-2026-123890 (CVSS 9.8) is an authentication bypass in vCenter's VMware Directory Service, exploited as a zero-day since early September 2026 by suspected China-nexus group ARMORY CASTLE. Patching closes the door, but the stolen SAML signing key and AD data keep working.
-
-- The flaw: CWE-288 in an RPC interface on TCP 2012. SRP login generates timestamp-based predictable identifiers, letting an attacker recover the session key and become administrator[@]vsphere.local with no password. From there they can copy data.mdb, which holds SSO accounts and the private key that signs SAML tokens. Fixed Nov. 19 in VMSA-2026-0009 and added to CISA KEV Nov. 20, with a Nov. 23 deadline for U.S. 🇺🇸 federal agencies. No workaround. It is a different bug from CVE-2026-59309, and Mandiant saw it used against a vCenter already patched for the July flaw. Fixed builds: 9.1.1.0200, 9.0.2.0200, 8.0 U3m, VCF 5.2.5. vCenter 7.0 has no public fix, so restrict port 2012. Skip the GitHub "PoC" from Nov. 20, it describes the wrong advisory. Rapid7 has opened a Metasploit module.
-
-- Attack chain: the group (formerly UNC5221) entered via a BeyondTrust Remote Support zero-day, CVE-2026-102764, then scanned internally for ports 443, 2012, 5480 and 9080. It staged on Linux appliances with no EDR, dropped two web shells and got root by setting SUID on /bin/env using gdb. BONESAW (custom Go tool) exploited port 2012, created an SSO admin, copied the directory database and extracted the signing key. SAWSNAKE then forged SAML tokens, a Golden SAML that bypasses passwords and MFA.
-
-- Pivot to hosts and domain: the group enabled SSH through the appliance management API, stole vCenter's master encryption key and PostgreSQL password, then disabled SSH again. It logged into ESXi as vpxuser and root, added its own SSH key, and used a Python tool to pull NTDS.dit and registry hives straight out of a VM disk. Data left via the original support appliance. Persistence: BEARBONES (modified Dropbear with a hardcoded password) and LAZYBONES (commands via Slack).
-
-- Hunt network and vCenter, back to early September: connections to vCenter TCP 2012 from anything but documented management hosts, internal scans for the ports above, servers calling the Slack API, SSH banner SSH-2.0-pulsesecure_23345 often on high ports, and traffic to the 11 suspected obfuscation IPs in GTIG's report, such as 103.147.251[.]5 and 176.9.89[.]66. In vCenter, look for SSO accounts starting with sps- in vsphere.local, unexpected Administrators members, a PUT to /rest/appliance/access/ssh (SSH toggled on then off), and reads of the master key or PostgreSQL password files.
-
-- Hunt hosts and appliances: ESXi logins as vpxuser or root, unexplained SSH sessions, new root authorized_keys entries, hidden .a directories on VMFS, and vmfs-pydist.tar.gz or vmfs_browser.py. On Linux appliances check /tmp/123 (BONESAW), /tmp/sss (SAWSNAKE), /tmp/dbr (BEARBONES), /tmp/123.key, /tmp/gdb_file, /usr/bin/vmtoolscs as a systemd service restarting every 50 minutes, web shells ActiveSer.jsp and u.jsp, and SUID on /bin/env.
-
-- Why patching isn't enough: the stolen signing key mints valid admin logins on a patched vCenter until the STS signing certificate is replaced. Also rotate: SSO and local accounts, solution-user certificates and integration tokens, ESXi root passwords and SSH keys. If a domain controller's disk sat on a reached host, assume all domain hashes are gone and reset privileged and service accounts plus krbtgt twice, with replication time between. Rebuild confirmed-compromised vCenter and appliances rather than cleaning them.
-
-Takeaway: ARMORY CASTLE deletes its tools after use, so missing files prove nothing. Look for the account, API call and network evidence above. After replacing the STS certificate, confirm sessions made with the old key fail. YARA rules for BONESAW, SAWSNAKE, BEARBONES, LAZYBONES and both web shells are in GTIG's report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125153174839279651</description>
-      <content:encoded><![CDATA[<p>CVE-2026-123890 (CVSS 9.8) is an authentication bypass in vCenter&#x27;s VMware Directory Service, exploited as a zero-day since early September 2026 by suspected China-nexus group ARMORY CASTLE. Patching closes the door, but the stolen SAML signing key and AD data keep working.</p><p>- The flaw: CWE-288 in an RPC interface on TCP 2012. SRP login generates timestamp-based predictable identifiers, letting an attacker recover the session key and become administrator[@]vsphere.local with no password. From there they can copy data.mdb, which holds SSO accounts and the private key that signs SAML tokens. Fixed Nov. 19 in VMSA-2026-0009 and added to CISA KEV Nov. 20, with a Nov. 23 deadline for U.S. 🇺🇸 federal agencies. No workaround. It is a different bug from CVE-2026-59309, and Mandiant saw it used against a vCenter already patched for the July flaw. Fixed builds: 9.1.1.0200, 9.0.2.0200, 8.0 U3m, VCF 5.2.5. vCenter 7.0 has no public fix, so restrict port 2012. Skip the GitHub &quot;PoC&quot; from Nov. 20, it describes the wrong advisory. Rapid7 has opened a Metasploit module.</p><p>- Attack chain: the group (formerly UNC5221) entered via a BeyondTrust Remote Support zero-day, CVE-2026-102764, then scanned internally for ports 443, 2012, 5480 and 9080. It staged on Linux appliances with no EDR, dropped two web shells and got root by setting SUID on /bin/env using gdb. BONESAW (custom Go tool) exploited port 2012, created an SSO admin, copied the directory database and extracted the signing key. SAWSNAKE then forged SAML tokens, a Golden SAML that bypasses passwords and MFA.</p><p>- Pivot to hosts and domain: the group enabled SSH through the appliance management API, stole vCenter&#x27;s master encryption key and PostgreSQL password, then disabled SSH again. It logged into ESXi as vpxuser and root, added its own SSH key, and used a Python tool to pull NTDS.dit and registry hives straight out of a VM disk. Data left via the original support appliance. Persistence: BEARBONES (modified Dropbear with a hardcoded password) and LAZYBONES (commands via Slack).</p><p>- Hunt network and vCenter, back to early September: connections to vCenter TCP 2012 from anything but documented management hosts, internal scans for the ports above, servers calling the Slack API, SSH banner SSH-2.0-pulsesecure_23345 often on high ports, and traffic to the 11 suspected obfuscation IPs in GTIG&#x27;s report, such as 103.147.251[.]5 and 176.9.89[.]66. In vCenter, look for SSO accounts starting with sps- in vsphere.local, unexpected Administrators members, a PUT to /rest/appliance/access/ssh (SSH toggled on then off), and reads of the master key or PostgreSQL password files.</p><p>- Hunt hosts and appliances: ESXi logins as vpxuser or root, unexplained SSH sessions, new root authorized_keys entries, hidden .a directories on VMFS, and vmfs-pydist.tar.gz or vmfs_browser.py. On Linux appliances check /tmp/123 (BONESAW), /tmp/sss (SAWSNAKE), /tmp/dbr (BEARBONES), /tmp/123.key, /tmp/gdb_file, /usr/bin/vmtoolscs as a systemd service restarting every 50 minutes, web shells ActiveSer.jsp and u.jsp, and SUID on /bin/env.</p><p>- Why patching isn&#x27;t enough: the stolen signing key mints valid admin logins on a patched vCenter until the STS signing certificate is replaced. Also rotate: SSO and local accounts, solution-user certificates and integration tokens, ESXi root passwords and SSH keys. If a domain controller&#x27;s disk sat on a reached host, assume all domain hashes are gone and reset privileged and service accounts plus krbtgt twice, with replication time between. Rebuild confirmed-compromised vCenter and appliances rather than cleaning them.</p><p>Takeaway: ARMORY CASTLE deletes its tools after use, so missing files prove nothing. Look for the account, API call and network evidence above. After replacing the STS certificate, confirm sessions made with the old key fail. YARA rules for BONESAW, SAWSNAKE, BEARBONES, LAZYBONES and both web shells are in GTIG&#x27;s report.</p><p>#DFIR_Radar</p><p><a href="https://cyble.com/blog/cve-2026-123890-vcenter-zero-day-patching/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125153174839279651">View on X</a></p>]]></content:encoded>
-      <dc:creator>Cyble</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125153174839279651</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2125153174839279651">DFIR Radar</source>
-      <pubDate>Tue, 24 Nov 2026 09:02:55 +0000</pubDate>
-      <guid isPermaLink="false">2125153174839279651</guid>
     </item>
   </channel>
 </rss>
