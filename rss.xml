@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 20:04:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:02:36 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>DevGating PyPI Malware Hides Until it Reaches Developers</title>
+      <link>https://www.infosecurity-magazine.com/news/devgating-pypi-malware-devs/</link>
+      <description>DevGating: a PyPI campaign encrypts its payload with a key taken from a module already loaded in the victim's running Python process. Sandboxes importing the package alone never see the malicious behavior, but a real developer project usually triggers it.
+
+- Campaign scope: Island's research, published December 2, says the activity has run since September 25 in four waves of eight packages, four of them previously unreported. The packages were working Python utilities, one of them a mail parser. As of November 16 each had at most a few hundred downloads. The operator pushed an updated version of one package on December 1 with new features and the malicious chain intact. Island does not know who installed the latest pair or whether any ran with the triggering module loaded.
+
+- Split chain: each wave divided the harmful code between two packages published from separate accounts, so neither showed the full chain when reviewed alone. Package-level code review, functional testing and single-package scanning all see only half the story.
+
+- The gate: the payload is encrypted, and the key is a module name pulled from the victim's running Python process. A sandbox importing the package in isolation never has that module loaded, so it sees nothing. Island says environment-keyed malware is not new, but it had not seen the key drawn from code the victim already loaded. It counted eight evasion layers, aimed at code review, functional testing, sandboxing, endpoint scanning and domain reputation.
+
+- Persistence and reach: once triggered, the chain plants a Python startup hook that survives uninstalling the package. On Linux it can run Python from memory. It fetches later code from a developer web service the operator can edit at will, which also undercuts domain reputation checks. The current payload is a harmless placeholder, but an earlier wave delivered a remote access trojan. The hook can reach later processes that use the same Python installation, including CI jobs and other services with access to source code and cloud secrets.
+
+- Still live: Island researcher Ofek Ronen told Infosecurity on December 2 that the packages remain on PyPI. Island reported all the ones still listed the day before and had not heard back.
+
+DFIR angle: removing the package does not remove the compromise. If a host or CI runner installed any suspect utility, treat the Python installation itself as tainted. The report advises looking for unexpected Python startup files and interpreters launched from memory. Check every environment that shares that Python installation, not just the project that pulled the package. Assume cloud secrets and source access reachable from those processes may be exposed, and scope rotation accordingly.
+
+Takeaway: review new packages together with the dependencies they pull in, and treat bundled pickle files and compiled modules in small utilities as code. When you test a suspect package, run it with common libraries already loaded, because a clean result in isolation proves less than it seems. On hosts and runners, baseline Python startup files, flag new ones, and hunt for Python interpreters running from memory.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128233388595380649</description>
+      <content:encoded><![CDATA[<p>DevGating: a PyPI campaign encrypts its payload with a key taken from a module already loaded in the victim&#x27;s running Python process. Sandboxes importing the package alone never see the malicious behavior, but a real developer project usually triggers it.</p><p>- Campaign scope: Island&#x27;s research, published December 2, says the activity has run since September 25 in four waves of eight packages, four of them previously unreported. The packages were working Python utilities, one of them a mail parser. As of November 16 each had at most a few hundred downloads. The operator pushed an updated version of one package on December 1 with new features and the malicious chain intact. Island does not know who installed the latest pair or whether any ran with the triggering module loaded.</p><p>- Split chain: each wave divided the harmful code between two packages published from separate accounts, so neither showed the full chain when reviewed alone. Package-level code review, functional testing and single-package scanning all see only half the story.</p><p>- The gate: the payload is encrypted, and the key is a module name pulled from the victim&#x27;s running Python process. A sandbox importing the package in isolation never has that module loaded, so it sees nothing. Island says environment-keyed malware is not new, but it had not seen the key drawn from code the victim already loaded. It counted eight evasion layers, aimed at code review, functional testing, sandboxing, endpoint scanning and domain reputation.</p><p>- Persistence and reach: once triggered, the chain plants a Python startup hook that survives uninstalling the package. On Linux it can run Python from memory. It fetches later code from a developer web service the operator can edit at will, which also undercuts domain reputation checks. The current payload is a harmless placeholder, but an earlier wave delivered a remote access trojan. The hook can reach later processes that use the same Python installation, including CI jobs and other services with access to source code and cloud secrets.</p><p>- Still live: Island researcher Ofek Ronen told Infosecurity on December 2 that the packages remain on PyPI. Island reported all the ones still listed the day before and had not heard back.</p><p>DFIR angle: removing the package does not remove the compromise. If a host or CI runner installed any suspect utility, treat the Python installation itself as tainted. The report advises looking for unexpected Python startup files and interpreters launched from memory. Check every environment that shares that Python installation, not just the project that pulled the package. Assume cloud secrets and source access reachable from those processes may be exposed, and scope rotation accordingly.</p><p>Takeaway: review new packages together with the dependencies they pull in, and treat bundled pickle files and compiled modules in small utilities as code. When you test a suspect package, run it with common libraries already loaded, because a clean result in isolation proves less than it seems. On hosts and runners, baseline Python startup files, flag new ones, and hunt for Python interpreters running from memory.</p><p>#DFIR_Radar</p><p><a href="https://www.infosecurity-magazine.com/news/devgating-pypi-malware-devs/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128233388595380649">View on X</a></p>]]></content:encoded>
+      <dc:creator>InfoSecurity Magazine</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128233388595380649</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2128233388595380649">DFIR Radar</source>
+      <pubDate>Wed, 02 Dec 2026 21:02:36 +0000</pubDate>
+      <guid isPermaLink="false">2128233388595380649</guid>
+    </item>
     <item>
       <title>94% noise and 20 silent rules: What our first automated detection tuning run found</title>
       <link>https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows</link>
@@ -2247,20 +2275,6 @@ Takeaway: Treat a reported IT call as an identity incident. For each affected us
       <source url="https://x.com/DFIR_Radar/status/2125426217985642591">DFIR Radar</source>
       <pubDate>Wed, 25 Nov 2026 03:07:54 +0000</pubDate>
       <guid isPermaLink="false">2125426217985642591</guid>
-    </item>
-    <item>
-      <title>A Buffet of ClickFix: Lures, Infrastructure &amp; Payloads</title>
-      <link>https://www.huntress.com/blog/tradecraft-tuesday-clickfix-lures-and-infrastructure</link>
-      <description>Huntress traced a ClickFix chain from an Amazon business search to a RAT and infostealer using the Windows finger utility. Hunt for browser-launched cmd.exe or PowerShell, especially encoded commands.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125411376860459127</description>
-      <content:encoded><![CDATA[<p>Huntress traced a ClickFix chain from an Amazon business search to a RAT and infostealer using the Windows finger utility. Hunt for browser-launched cmd.exe or PowerShell, especially encoded commands.</p><p>#DFIR_Radar</p><p><a href="https://www.huntress.com/blog/tradecraft-tuesday-clickfix-lures-and-infrastructure">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125411376860459127">View on X</a></p>]]></content:encoded>
-      <dc:creator>Huntress</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125411376860459127</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2125411376860459127">DFIR Radar</source>
-      <pubDate>Wed, 25 Nov 2026 02:08:55 +0000</pubDate>
-      <guid isPermaLink="false">2125411376860459127</guid>
     </item>
   </channel>
 </rss>
