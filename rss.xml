@@ -5,8 +5,32 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 20:03:02 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 21:03:17 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Attackers Are Adapting ClickFix Into Longer Attack Chains</title>
+      <link>https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/</link>
+      <description>ClickFix is becoming the first step of full intrusions, not just an infostealer drop. Huntress tracked chains that reached domain controllers, hid executables in PNG pixels, and staged payloads in the browser cache before the victim pasted anything.
+
+- Delivery: Malvertising is a major route. One user searched Bing for Westlaw, clicked a paid ad, passed through a couple of redirects including a typosquatted domain, and landed on a fake Westlaw page with ClickFix instructions. Searches for LinkedIn or real estate led to a threat actor site, including a spoofed LinkedIn page. Compromised legitimate sites work too. A dental practice site's Manage Consent pop-up was part of the lure, and clicking Accept or anywhere on the page raised a fake Cloudflare "Verify that you are human" check. Pasted PowerShell now prints colored terminal messages, and the dental site's command drew a full fake Cloudflare Security Challenge window with progress bars turning green.
+
+- Lateral movement: In an early September incident, one ClickFix-infected machine led to a domain controller. The attacker mapped Active Directory with built-in Windows tools, opened a reverse SSH tunnel to attacker infrastructure, and used WinRM to reach the primary DC. There they created a new user and tried to add it to the local administrators group. Earlier cases spread too: a February incident reached a Windows server and two DCs, and a May incident reached 11 hosts before it was stopped.
+
+- RAT and persistence: In two incidents, an MSI package installed DuskDesk, a Node.js-based RAT whose name echoes the legitimate RMM tool RustDesk. A Run key kept it alive across reboots, and the host connected to a remote IP. Separately, a steganography chain unpacked a ZIP from the pasted command, then a script pulled PNG files carrying full executables in their pixel data. It rebuilt them on disk, ran them, and set a scheduled task plus a Run key for persistence and remote access.
+
+- Browser cache staging: On the dental site, page load saved a 17,635-byte file into the browser cache before any command ran. The browser-specific ClickFix command searched the cache for a file of exactly that size, copied it to the Temp folder as a batch file, and executed it, launching several second-stage payloads. The staged cache entry is evidence that predates the paste.
+
+DFIR takeaway: Hunt the sequence, not the hash, since payloads and filenames keep changing. Early signs are a browser- or user-launched process spawning cmd.exe, PowerShell, or Windows Terminal, plus encoded PowerShell and execution-policy bypasses. Later signs are new scheduled tasks, new Run keys, and unexpected SSH connections from workstations. On a suspected ClickFix host, preserve the browser cache and Temp folder to catch staged files and dropped batch scripts. Check for WinRM use, new accounts, and local admin group changes on domain controllers. Application control for untrusted executables and a firm rule against pasting commands into Run, terminal, or PowerShell at a web page's request cut the chain at the start.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128595952072069573</description>
+      <content:encoded><![CDATA[<p>ClickFix is becoming the first step of full intrusions, not just an infostealer drop. Huntress tracked chains that reached domain controllers, hid executables in PNG pixels, and staged payloads in the browser cache before the victim pasted anything.</p><p>- Delivery: Malvertising is a major route. One user searched Bing for Westlaw, clicked a paid ad, passed through a couple of redirects including a typosquatted domain, and landed on a fake Westlaw page with ClickFix instructions. Searches for LinkedIn or real estate led to a threat actor site, including a spoofed LinkedIn page. Compromised legitimate sites work too. A dental practice site&#x27;s Manage Consent pop-up was part of the lure, and clicking Accept or anywhere on the page raised a fake Cloudflare &quot;Verify that you are human&quot; check. Pasted PowerShell now prints colored terminal messages, and the dental site&#x27;s command drew a full fake Cloudflare Security Challenge window with progress bars turning green.</p><p>- Lateral movement: In an early September incident, one ClickFix-infected machine led to a domain controller. The attacker mapped Active Directory with built-in Windows tools, opened a reverse SSH tunnel to attacker infrastructure, and used WinRM to reach the primary DC. There they created a new user and tried to add it to the local administrators group. Earlier cases spread too: a February incident reached a Windows server and two DCs, and a May incident reached 11 hosts before it was stopped.</p><p>- RAT and persistence: In two incidents, an MSI package installed DuskDesk, a Node.js-based RAT whose name echoes the legitimate RMM tool RustDesk. A Run key kept it alive across reboots, and the host connected to a remote IP. Separately, a steganography chain unpacked a ZIP from the pasted command, then a script pulled PNG files carrying full executables in their pixel data. It rebuilt them on disk, ran them, and set a scheduled task plus a Run key for persistence and remote access.</p><p>- Browser cache staging: On the dental site, page load saved a 17,635-byte file into the browser cache before any command ran. The browser-specific ClickFix command searched the cache for a file of exactly that size, copied it to the Temp folder as a batch file, and executed it, launching several second-stage payloads. The staged cache entry is evidence that predates the paste.</p><p>DFIR takeaway: Hunt the sequence, not the hash, since payloads and filenames keep changing. Early signs are a browser- or user-launched process spawning cmd.exe, PowerShell, or Windows Terminal, plus encoded PowerShell and execution-policy bypasses. Later signs are new scheduled tasks, new Run keys, and unexpected SSH connections from workstations. On a suspected ClickFix host, preserve the browser cache and Temp folder to catch staged files and dropped batch scripts. Check for WinRM use, new accounts, and local admin group changes on domain controllers. Application control for untrusted executables and a firm rule against pasting commands into Run, terminal, or PowerShell at a web page&#x27;s request cut the chain at the start.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/how-attackers-are-adapting-clickfix-into-longer-attack-chains/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128595952072069573">View on X</a></p>]]></content:encoded>
+      <dc:creator>Bleeping Computer</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128595952072069573</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2128595952072069573">DFIR Radar</source>
+      <pubDate>Thu, 03 Dec 2026 21:03:17 +0000</pubDate>
+      <guid isPermaLink="false">2128595952072069573</guid>
+    </item>
     <item>
       <title>Threat actors exploit Veeam Service Provider Console vulnerabilities</title>
       <link>https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities</link>
@@ -2325,20 +2349,6 @@ Takeaway: hunt for cron entries that relaunch a script every few minutes to keep
       <source url="https://x.com/DFIR_Radar/status/2125924992667824193">DFIR Radar</source>
       <pubDate>Thu, 26 Nov 2026 12:09:51 +0000</pubDate>
       <guid isPermaLink="false">2125924992667824193</guid>
-    </item>
-    <item>
-      <title>Athar: a standard for service fingerprints</title>
-      <link>https://cyb3rops.medium.com/athar-a-standard-for-service-fingerprints-448abd5d5b2a?source=rss-2fdc032a69b3------2</link>
-      <description>Florian Roth's Athar, a Sigma-style standard, converts one service fingerprint into Shodan, Censys, FOFA queries and Nuclei templates. Hunt ARTEX rebrands by the title Autonomous Penetration Testing Console.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125909679955959999</description>
-      <content:encoded><![CDATA[<p>Florian Roth&#x27;s Athar, a Sigma-style standard, converts one service fingerprint into Shodan, Censys, FOFA queries and Nuclei templates. Hunt ARTEX rebrands by the title Autonomous Penetration Testing Console.</p><p>#DFIR_Radar</p><p><a href="https://cyb3rops.medium.com/athar-a-standard-for-service-fingerprints-448abd5d5b2a?source=rss-2fdc032a69b3------2">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125909679955959999">View on X</a></p>]]></content:encoded>
-      <dc:creator>Florian Roth</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125909679955959999</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2125909679955959999">DFIR Radar</source>
-      <pubDate>Thu, 26 Nov 2026 11:09:00 +0000</pubDate>
-      <guid isPermaLink="false">2125909679955959999</guid>
     </item>
   </channel>
 </rss>
