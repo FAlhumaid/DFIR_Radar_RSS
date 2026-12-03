@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 03:02:10 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 04:02:38 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor</title>
+      <link>https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/</link>
+      <description>Tampered Q-Dir and DesktopOK installers from SoftwareOK's official download and update channel drop DeviceSync, a Python RAT, and on some hosts a second native backdoor. Microsoft has not attributed it to a named actor, and the upstream modification mechanism is unconfirmed.
+
+- Delivery: the installer launches the genuine utility as cover, then a setup component pulls the legitimate 7zr.exe plus a .7z with a 64-bit Python 3.9 runtime and agent scripts from an IP-based location, with mail.c1a2[.]top as fallback. Microsoft saw execution after a package-manager update to Q-Dir 12.83.0 and an old Q-Dir updater fetching the bad build. The same binary appeared as Q-Dir_Installer_x64.exe, Q-Dir.exe, and Q-Dir_Autoupdate.exe, so match by hash and check the signature of the file that actually runs. The publisher signature on the embedded utility does not vouch for the outer installer (T1195.002).
+
+- Python RAT: staged under C:\ProgramData\Microsoft\DeviceSync\b2, started as python.exe with py_client_b2_dll.py, or pythonw.exe with py_client_dsv2.py in the later dsv2 package. It identifies as VmBaseTool 5.17.6 and talks to 8.210.69[.]51 over ws:// on TCP 9876 (9092 with a /ws path also seen). Messages are AES-GCM but there is no TLS. Handlers include terminal.exec (cmd.exe), plugin.exec (Python source fed to a child interpreter), screen.shot, file read/write, relay, and MinIO transfers. Both variants listen locally on 127.0.0.1:3660 as a health check, so confirm the process ran from the DeviceSync directory.
+
+- Persistence: a current-user Run value named DeviceSyncUpdate_b2 and a scheduled task \UPnp\MicrosoftEdge_dcntel relaunch the bundled interpreter at sign-in (T1547.001, T1053.005). Closing or reinstalling Q-Dir or DesktopOK does nothing to remove it.
+
+- Operator activity: the bundled Python runtime spawned cmd.exe for ver, whoami /groups, and ipconfig /all, then checked for ToDesk. A PowerShell task searched site-packages for ollama, vllm, langchain, llama_index, and mlflow. That is software inventory, and the report does not establish theft of models or data.
+
+- Stage 3 native backdoor: PowerShell launched C:\Temp\winhost.exe (8.210.203[.]136:443). A separate payload, C:\Users\Public\backgroundTask.exe, connected to 47.239.64[.]37 on 7006/7007 and 8.210.20[.]147:443. backgroundTaskHost.exe was also created on disk. Both launchers run an embedded payload in-process. The parent holds the C2 connection and spawns short-lived KKKD.PluginHost children, passing modules and results over a named pipe (T1559). Worker args included master#plugin-1009. plugin-1001 launched cmd.exe, which ran curl.exe and nslookup.exe for public IP discovery and used the marker __KKKD_PUBIP__.
+
+Defender detections the report lists include Trojan:Python/VmBaseTool.MA!MTB and Trojan:Win64/GlassWorm.DB!MTB.
+
+Takeaway: scope in three passes. First, hash every Q-Dir and DesktopOK copy across deployment shares, package caches, synced folders, and portable copies. Second, hunt python.exe/pythonw.exe running from \DeviceSync\b2\py39, the Run value and task above, and children of that interpreter running cmd.exe or PowerShell. Third, treat the native backdoor as a separate investigation: look for KKKD.PluginHost.* with --plugin-host and --pipe arguments, and network connections from winhost.exe or backgroundTask.exe. Preserve the installer hash, process lineage, task definition, Run-value data, and process-attributed connections before cleanup. Before releasing containment, confirm both backdoors and their startup entries are gone. IOCs, SHA-256 hashes for the trojanized utilities and payloads, and hunting queries are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128339097601134853</description>
+      <content:encoded><![CDATA[<p>Tampered Q-Dir and DesktopOK installers from SoftwareOK&#x27;s official download and update channel drop DeviceSync, a Python RAT, and on some hosts a second native backdoor. Microsoft has not attributed it to a named actor, and the upstream modification mechanism is unconfirmed.</p><p>- Delivery: the installer launches the genuine utility as cover, then a setup component pulls the legitimate 7zr.exe plus a .7z with a 64-bit Python 3.9 runtime and agent scripts from an IP-based location, with mail.c1a2[.]top as fallback. Microsoft saw execution after a package-manager update to Q-Dir 12.83.0 and an old Q-Dir updater fetching the bad build. The same binary appeared as Q-Dir_Installer_x64.exe, Q-Dir.exe, and Q-Dir_Autoupdate.exe, so match by hash and check the signature of the file that actually runs. The publisher signature on the embedded utility does not vouch for the outer installer (T1195.002).</p><p>- Python RAT: staged under C:\ProgramData\Microsoft\DeviceSync\b2, started as python.exe with py_client_b2_dll.py, or pythonw.exe with py_client_dsv2.py in the later dsv2 package. It identifies as VmBaseTool 5.17.6 and talks to 8.210.69[.]51 over ws:// on TCP 9876 (9092 with a /ws path also seen). Messages are AES-GCM but there is no TLS. Handlers include terminal.exec (cmd.exe), plugin.exec (Python source fed to a child interpreter), screen.shot, file read/write, relay, and MinIO transfers. Both variants listen locally on 127.0.0.1:3660 as a health check, so confirm the process ran from the DeviceSync directory.</p><p>- Persistence: a current-user Run value named DeviceSyncUpdate_b2 and a scheduled task \UPnp\MicrosoftEdge_dcntel relaunch the bundled interpreter at sign-in (T1547.001, T1053.005). Closing or reinstalling Q-Dir or DesktopOK does nothing to remove it.</p><p>- Operator activity: the bundled Python runtime spawned cmd.exe for ver, whoami /groups, and ipconfig /all, then checked for ToDesk. A PowerShell task searched site-packages for ollama, vllm, langchain, llama_index, and mlflow. That is software inventory, and the report does not establish theft of models or data.</p><p>- Stage 3 native backdoor: PowerShell launched C:\Temp\winhost.exe (8.210.203[.]136:443). A separate payload, C:\Users\Public\backgroundTask.exe, connected to 47.239.64[.]37 on 7006/7007 and 8.210.20[.]147:443. backgroundTaskHost.exe was also created on disk. Both launchers run an embedded payload in-process. The parent holds the C2 connection and spawns short-lived KKKD.PluginHost children, passing modules and results over a named pipe (T1559). Worker args included master#plugin-1009. plugin-1001 launched cmd.exe, which ran curl.exe and nslookup.exe for public IP discovery and used the marker __KKKD_PUBIP__.</p><p>Defender detections the report lists include Trojan:Python/VmBaseTool.MA!MTB and Trojan:Win64/GlassWorm.DB!MTB.</p><p>Takeaway: scope in three passes. First, hash every Q-Dir and DesktopOK copy across deployment shares, package caches, synced folders, and portable copies. Second, hunt python.exe/pythonw.exe running from \DeviceSync\b2\py39, the Run value and task above, and children of that interpreter running cmd.exe or PowerShell. Third, treat the native backdoor as a separate investigation: look for KKKD.PluginHost.* with --plugin-host and --pipe arguments, and network connections from winhost.exe or backgroundTask.exe. Preserve the installer hash, process lineage, task definition, Run-value data, and process-attributed connections before cleanup. Before releasing containment, confirm both backdoors and their startup entries are gone. IOCs, SHA-256 hashes for the trojanized utilities and payloads, and hunting queries are in the report.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128339097601134853">View on X</a></p>]]></content:encoded>
+      <dc:creator>Microsoft Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128339097601134853</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2128339097601134853">DFIR Radar</source>
+      <pubDate>Thu, 03 Dec 2026 04:02:38 +0000</pubDate>
+      <guid isPermaLink="false">2128339097601134853</guid>
+    </item>
     <item>
       <title>Recent Trends and Tactics of Agentic AI Attacks</title>
       <link>https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/</link>
@@ -2261,20 +2289,6 @@ Practitioner takeaway: on suspect Linux or IoT hosts, check the three init files
       <source url="https://x.com/DFIR_Radar/status/2125545698745528754">DFIR Radar</source>
       <pubDate>Wed, 25 Nov 2026 11:02:40 +0000</pubDate>
       <guid isPermaLink="false">2125545698745528754</guid>
-    </item>
-    <item>
-      <title>Hackers Compromise 24 Check Point Management Servers in Suspected AI-Driven Attack Campaign</title>
-      <link>https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html</link>
-      <description>GreyNoise tracks GT13, a suspected AI-driven actor abusing patched CVE-2026-16232 against Check Point Security Management servers to steal firewall databases. Hunt for rogue certificates and unloaded policies.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125517375927677096</description>
-      <content:encoded><![CDATA[<p>GreyNoise tracks GT13, a suspected AI-driven actor abusing patched CVE-2026-16232 against Check Point Security Management servers to steal firewall databases. Hunt for rogue certificates and unloaded policies.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125517375927677096">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125517375927677096</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2125517375927677096">DFIR Radar</source>
-      <pubDate>Wed, 25 Nov 2026 09:10:08 +0000</pubDate>
-      <guid isPermaLink="false">2125517375927677096</guid>
     </item>
   </channel>
 </rss>
