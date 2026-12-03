@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 09:03:13 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:03:11 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Threat Hunting for Typosquatting and Masquerading Using Damerau-Levenshtein Distance</title>
+      <link>https://detect.fyi/threat-hunting-for-typosquatting-and-masquerading-using-damerau-levenshtein-distance-74ed228d210f?source=rss----d5fd8f494f6a---4</link>
+      <description>Detect FYI shows how to hunt typosquatted domains and masqueraded filenames in KQL with a modified unrestricted Damerau-Levenshtein function. It scores edit distance between observed names and a watchlist, and keeps device, path, and account context.
+
+- The behavior: adversaries register domains that differ from trusted ones by a character or two, or name malicious files after core Windows binaries. The report's examples are micros0ft[.]com, gooogle[.]com, pay-pal[.]com, facebok[.]com and linkdein[.]com on the domain side, and scvhost.exe, explrer.exe, winlogonn.exe, powershel.exe and servcies.exe on the file side. Swapped letters like scvhost and servcies are where Damerau variants beat plain Levenshtein.
+
+- The modified function: the unrestricted Damerau-Levenshtein KQL function now takes two extra columns, CtxColumnC and CtxColumnD. Values are collected with make_set() for each unique WordA and WordB pair and returned next to the Distance. One result row therefore carries every device, path, or account tied to that name pair, which is what you need to scope a hit.
+
+- Masquerading hunt: query DeviceProcessEvents for the last 7 days where ActionType is ProcessCreated. Expand a watchlist (svchost.exe, powershell.exe, notepad.exe), lowercase FileName, and compare the two, keeping DeviceName and FolderPath as context. To cut noise, exclude FolderPath values containing System32 or Program Files before invoking the function, which also shrinks the number of word pairs to score. Then keep Distance &lt;= 2 and Distance != 0, so exact matches drop out.
+
+- Typosquatting hunt: query DeviceNetworkEvents for ConnectionSuccess with a non-empty RemoteUrl, parse the host, and build the SLD and TLD from the last two labels. Compare against microsoft[.]com, google[.]com, apple[.]com, amazon[.]com, amazonaws[.]com, facebook[.]com and adobe[.]com, keeping DeviceName and InitiatingProcessAccountName as context. Filtering to Distance == 1 surfaces the likely impersonators and tells you which host and which user made the connection.
+
+- Limits: this method is not particularly effective against homoglyph attacks. Swap a Latin a for a Cyrillic а and the string looks identical to an analyst, but the distance comes out large. The report shows this with a svchost.exe variant where 3 characters were replaced. Distance is also not a verdict, since ordinary typos and legitimate naming variations will match. Treat it as an initial filter and add execution path, device, account, and prevalence.
+
+Takeaway: run the process hunt with the System32 and Program Files exclusions, then pivot each hit on FolderPath, DeviceName, and how many hosts show the same name. For the domain hunt, follow Distance == 1 results to the DeviceName and InitiatingProcessAccountName that made the connection. The full KQL function and both hunt queries are in the report. Because homoglyphs slip past edit distance, run a separate check for them rather than assuming a clean result means a clean environment.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128429831385911455</description>
+      <content:encoded><![CDATA[<p>Detect FYI shows how to hunt typosquatted domains and masqueraded filenames in KQL with a modified unrestricted Damerau-Levenshtein function. It scores edit distance between observed names and a watchlist, and keeps device, path, and account context.</p><p>- The behavior: adversaries register domains that differ from trusted ones by a character or two, or name malicious files after core Windows binaries. The report&#x27;s examples are micros0ft[.]com, gooogle[.]com, pay-pal[.]com, facebok[.]com and linkdein[.]com on the domain side, and scvhost.exe, explrer.exe, winlogonn.exe, powershel.exe and servcies.exe on the file side. Swapped letters like scvhost and servcies are where Damerau variants beat plain Levenshtein.</p><p>- The modified function: the unrestricted Damerau-Levenshtein KQL function now takes two extra columns, CtxColumnC and CtxColumnD. Values are collected with make_set() for each unique WordA and WordB pair and returned next to the Distance. One result row therefore carries every device, path, or account tied to that name pair, which is what you need to scope a hit.</p><p>- Masquerading hunt: query DeviceProcessEvents for the last 7 days where ActionType is ProcessCreated. Expand a watchlist (svchost.exe, powershell.exe, notepad.exe), lowercase FileName, and compare the two, keeping DeviceName and FolderPath as context. To cut noise, exclude FolderPath values containing System32 or Program Files before invoking the function, which also shrinks the number of word pairs to score. Then keep Distance &lt;= 2 and Distance != 0, so exact matches drop out.</p><p>- Typosquatting hunt: query DeviceNetworkEvents for ConnectionSuccess with a non-empty RemoteUrl, parse the host, and build the SLD and TLD from the last two labels. Compare against microsoft[.]com, google[.]com, apple[.]com, amazon[.]com, amazonaws[.]com, facebook[.]com and adobe[.]com, keeping DeviceName and InitiatingProcessAccountName as context. Filtering to Distance == 1 surfaces the likely impersonators and tells you which host and which user made the connection.</p><p>- Limits: this method is not particularly effective against homoglyph attacks. Swap a Latin a for a Cyrillic а and the string looks identical to an analyst, but the distance comes out large. The report shows this with a svchost.exe variant where 3 characters were replaced. Distance is also not a verdict, since ordinary typos and legitimate naming variations will match. Treat it as an initial filter and add execution path, device, account, and prevalence.</p><p>Takeaway: run the process hunt with the System32 and Program Files exclusions, then pivot each hit on FolderPath, DeviceName, and how many hosts show the same name. For the domain hunt, follow Distance == 1 results to the DeviceName and InitiatingProcessAccountName that made the connection. The full KQL function and both hunt queries are in the report. Because homoglyphs slip past edit distance, run a separate check for them rather than assuming a clean result means a clean environment.</p><p>#DFIR_Radar</p><p><a href="https://detect.fyi/threat-hunting-for-typosquatting-and-masquerading-using-damerau-levenshtein-distance-74ed228d210f?source=rss----d5fd8f494f6a---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128429831385911455">View on X</a></p>]]></content:encoded>
+      <dc:creator>Detect FYI</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128429831385911455</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2128429831385911455">DFIR Radar</source>
+      <pubDate>Thu, 03 Dec 2026 10:03:11 +0000</pubDate>
+      <guid isPermaLink="false">2128429831385911455</guid>
+    </item>
     <item>
       <title>Fake Card-Service Apps: How a GitHub- and Firebase-Controlled Android Trojan Targets Indian Bank Customers</title>
       <link>https://www.cloudsek.com/blog/fake-card-service-android-apps-target-indian-bank-customers</link>
@@ -2271,20 +2297,6 @@ Takeaway: treat any report of a user entering a code from an untrusted site as a
       <source url="https://x.com/DFIR_Radar/status/2125666588091449847">DFIR Radar</source>
       <pubDate>Wed, 25 Nov 2026 19:03:02 +0000</pubDate>
       <guid isPermaLink="false">2125666588091449847</guid>
-    </item>
-    <item>
-      <title>What Are LLM Supply Chain Attacks (OWASP LLM04): Techniques, Examples, and Defenses</title>
-      <link>https://www.picussecurity.com/resource/blog/what-are-llm-supply-chain-attacks-owasp-llm04-techniques-examples-and-defenses</link>
-      <description>Fake Hugging Face repo Open-OSS/privacy-filter impersonated OpenAI's model, hit about 244,000 downloads, and its loader[.]py ran a Windows infostealer. Check which hosts pulled it and review loader[.]py execution.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2125653020125843895</description>
-      <content:encoded><![CDATA[<p>Fake Hugging Face repo Open-OSS/privacy-filter impersonated OpenAI&#x27;s model, hit about 244,000 downloads, and its loader[.]py ran a Windows infostealer. Check which hosts pulled it and review loader[.]py execution.</p><p>#DFIR_Radar</p><p><a href="https://www.picussecurity.com/resource/blog/what-are-llm-supply-chain-attacks-owasp-llm04-techniques-examples-and-defenses">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2125653020125843895">View on X</a></p>]]></content:encoded>
-      <dc:creator>Picus Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2125653020125843895</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2125653020125843895">DFIR Radar</source>
-      <pubDate>Wed, 25 Nov 2026 18:09:08 +0000</pubDate>
-      <guid isPermaLink="false">2125653020125843895</guid>
     </item>
   </channel>
 </rss>
