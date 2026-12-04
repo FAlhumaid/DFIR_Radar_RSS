@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 03:02:31 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 04:03:21 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CJDoor: A Backdoor Abusing cjdns</title>
+      <link>https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html</link>
+      <description>JPCERT/CC dissected CJDoor, a 64-bit MIPS Linux backdoor found in open directories on servers distributing UAT-7810 malware. It never beacons out. It listens on a random UDP port and joins the attacker's encrypted cjdns mesh as a node.
+
+- Context: Cisco Talos (July 2026) tied UAT-7810 to building and expanding the LapDogs ORB network, with LONGLEASH, DOGLEASH, and JARLEASH in the toolset. Infected devices were seen mainly in the United States 🇺🇸 and Southeast Asia, plus Japan 🇯🇵, South Korea 🇰🇷, Hong Kong, and Taiwan 🇹🇼. Two of the distribution servers had open directory listings. Only three files there were 64-bit MIPS: CJDoor (netd), Rekoobe (t), and a TUN/TAP kernel module (tun.ko), which suggests they may be meant for use together on the same device. SHA256 values are in Appendix A of the report. CJDoor netd: 597ed061ac707ed539f7a30d5edca5149bfe50f4dcb736e34fec29e4f139f702
+
+- Setup flow: running CJDoor with --init and an http URL generates a cjdns key pair, picks a random listening port, and profiles the host (system info, interface names, IPs, MACs, iptables and TUN availability). Results go to sys.dat and netd.dat, and the contents are sent as query parameters in a plain HTTP GET to an IP, port, and path. Domains and HTTPS are not supported. Then --conf netd.dat starts it. It reads the config, deletes sys.dat, netd.dat, and its own executable, and waits for the operator to peer in. Each implant has its own key pair and node identity.
+
+- Host artifacts: CJDoor checks /dev/net/tun, /dev/tun, and /tmp/tun, and if none works it runs mknod ./tun c 10 200. It then configures a TUN interface named pp1000, sets disable_ipv6 to 0, and runs iptables -t nat -L -n. It can also launch /tmp/ud -s -l 0.0.0.0:55555 -r 127.0.0.1:&lt;port&gt;, which looks like a port forwarder, and ./ts -g -i 10.0.0.1 -n 255.0.0.0 -R 1080:127.0.0.1:10800, which looks like a SOCKS-style tunnel. The report did not recover those two binaries.
+
+- Crypto and protocol tells: the config files use XSalsa20 with a key from SHA-256 of bytes 31 73 37 13 00 00 00 00 and an all-zero 24-byte nonce. Peer traffic uses standard cjdns CryptoAuth. The code is based on cjdns v20 (latest is v22), but responses carry an extra 16-byte prefix at offsets 0 to 15 that standard cjdns lacks. Custom control traffic uses Control_Header.type 0x1F with lnkq (query) and lnkr (response) markers, and parameters are Bencode.
+
+- Capability: the LinkCommandSender module adds 14 commands, including runCommand (executes via sh -c) and rs (reverse shell), plus peering and tunnel controls like connTo, backlink, and allowConnection. Another 24 commands were added to existing cjdns modules. Companion Rekoobe listens on 7896/TCP, masquerades as sh, and supports file transfer, a PTY shell, and command execution.
+
+Takeaway: the report says content-based network detection may be hard, since the port is random and the traffic is encrypted. Hunt on the host instead. On MIPS routers and embedded Linux, look for a pp1000 interface, a ./tun character device (10,200), ud and ts binaries, an unexpected UDP listener with no matching binary on disk, and a process named sh listening on 7896/TCP. Because CJDoor deletes its own files, preserve volatile state first. If you have network captures, look for the --init GET to a bare IP, and use the fixed XSalsa20 key and nonce to decrypt any recovered netd.dat or sys.dat. The full tables of commands and ELF paths are in the report appendices. Scope and real-world use remain unclear.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128701662734774758</description>
+      <content:encoded><![CDATA[<p>JPCERT/CC dissected CJDoor, a 64-bit MIPS Linux backdoor found in open directories on servers distributing UAT-7810 malware. It never beacons out. It listens on a random UDP port and joins the attacker&#x27;s encrypted cjdns mesh as a node.</p><p>- Context: Cisco Talos (July 2026) tied UAT-7810 to building and expanding the LapDogs ORB network, with LONGLEASH, DOGLEASH, and JARLEASH in the toolset. Infected devices were seen mainly in the United States 🇺🇸 and Southeast Asia, plus Japan 🇯🇵, South Korea 🇰🇷, Hong Kong, and Taiwan 🇹🇼. Two of the distribution servers had open directory listings. Only three files there were 64-bit MIPS: CJDoor (netd), Rekoobe (t), and a TUN/TAP kernel module (tun.ko), which suggests they may be meant for use together on the same device. SHA256 values are in Appendix A of the report. CJDoor netd: 597ed061ac707ed539f7a30d5edca5149bfe50f4dcb736e34fec29e4f139f702</p><p>- Setup flow: running CJDoor with --init and an http URL generates a cjdns key pair, picks a random listening port, and profiles the host (system info, interface names, IPs, MACs, iptables and TUN availability). Results go to sys.dat and netd.dat, and the contents are sent as query parameters in a plain HTTP GET to an IP, port, and path. Domains and HTTPS are not supported. Then --conf netd.dat starts it. It reads the config, deletes sys.dat, netd.dat, and its own executable, and waits for the operator to peer in. Each implant has its own key pair and node identity.</p><p>- Host artifacts: CJDoor checks /dev/net/tun, /dev/tun, and /tmp/tun, and if none works it runs mknod ./tun c 10 200. It then configures a TUN interface named pp1000, sets disable_ipv6 to 0, and runs iptables -t nat -L -n. It can also launch /tmp/ud -s -l 0.0.0.0:55555 -r 127.0.0.1:&lt;port&gt;, which looks like a port forwarder, and ./ts -g -i 10.0.0.1 -n 255.0.0.0 -R 1080:127.0.0.1:10800, which looks like a SOCKS-style tunnel. The report did not recover those two binaries.</p><p>- Crypto and protocol tells: the config files use XSalsa20 with a key from SHA-256 of bytes 31 73 37 13 00 00 00 00 and an all-zero 24-byte nonce. Peer traffic uses standard cjdns CryptoAuth. The code is based on cjdns v20 (latest is v22), but responses carry an extra 16-byte prefix at offsets 0 to 15 that standard cjdns lacks. Custom control traffic uses Control_Header.type 0x1F with lnkq (query) and lnkr (response) markers, and parameters are Bencode.</p><p>- Capability: the LinkCommandSender module adds 14 commands, including runCommand (executes via sh -c) and rs (reverse shell), plus peering and tunnel controls like connTo, backlink, and allowConnection. Another 24 commands were added to existing cjdns modules. Companion Rekoobe listens on 7896/TCP, masquerades as sh, and supports file transfer, a PTY shell, and command execution.</p><p>Takeaway: the report says content-based network detection may be hard, since the port is random and the traffic is encrypted. Hunt on the host instead. On MIPS routers and embedded Linux, look for a pp1000 interface, a ./tun character device (10,200), ud and ts binaries, an unexpected UDP listener with no matching binary on disk, and a process named sh listening on 7896/TCP. Because CJDoor deletes its own files, preserve volatile state first. If you have network captures, look for the --init GET to a bare IP, and use the fixed XSalsa20 key and nonce to decrypt any recovered netd.dat or sys.dat. The full tables of commands and ELF paths are in the report appendices. Scope and real-world use remain unclear.</p><p>#DFIR_Radar</p><p><a href="https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128701662734774758">View on X</a></p>]]></content:encoded>
+      <dc:creator>JPCERT/CC Eyes</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128701662734774758</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2128701662734774758">DFIR Radar</source>
+      <pubDate>Fri, 04 Dec 2026 04:03:21 +0000</pubDate>
+      <guid isPermaLink="false">2128701662734774758</guid>
+    </item>
     <item>
       <title>Defending against ARTEX and agentic attack frameworks without tool-specific signatures by Matthew Silver</title>
       <link>https://www.vectra.ai/blog/defending-against-artex-and-agentic-attack-frameworks</link>
@@ -2333,20 +2359,6 @@ DFIR takeaway: if Q-Dir or DesktopOK was installed or updated recently, hash the
       <source url="https://x.com/DFIR_Radar/status/2126060779422044289">DFIR Radar</source>
       <pubDate>Thu, 26 Nov 2026 21:09:25 +0000</pubDate>
       <guid isPermaLink="false">2126060779422044289</guid>
-    </item>
-    <item>
-      <title>Remus malware steals Gmail messages via fake Google Sheets extension</title>
-      <link>https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/</link>
-      <description>Remus infostealer's Gmail "zero-day" is a fake Google Sheets Chrome extension that survives password resets. Check chrome://extensions for rogue add-ons and unexpected Developer Mode.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126045759724253468</description>
-      <content:encoded><![CDATA[<p>Remus infostealer&#x27;s Gmail &quot;zero-day&quot; is a fake Google Sheets Chrome extension that survives password resets. Check chrome://extensions for rogue add-ons and unexpected Developer Mode.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126045759724253468">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2126045759724253468</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2126045759724253468">DFIR Radar</source>
-      <pubDate>Thu, 26 Nov 2026 20:09:44 +0000</pubDate>
-      <guid isPermaLink="false">2126045759724253468</guid>
     </item>
   </channel>
 </rss>
