@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 12:02:49 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 13:03:04 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Attacks on Türkiye: breaking JanaWare and unmasking the SoupDealer developer</title>
+      <link>https://www.vmray.com/attacks-on-turkiye-breaking-janaware-and-unmasking-the-soupdealer-developer/</link>
+      <description>JanaWare, the Java ransomware hitting Türkiye, ships as part of one kit with the SoupDealer backdoor. In one October 2026 case the backdoor sat up to 25 days before encryption, and that wait is the hunting window.
+
+- Kit and attribution: Both ransomware builds (May 2025 and June 2026) are SoupDealer backdoor builds. SoupDealer derives from Adwind. Each build shares its C2 login password with a sample from a public report, e.g. 04d3978c339e5601d4eb7411946b691c746a6438 in the June 2026 build. VMRay Labs judges it very likely, with moderate confidence, that one developer or a build service using that developer's code made the builds. Twelve builds from December 2023 to September 2026 share a UTC+7 build clock. The hardware identifier FD6FADEAE941B539 appears in every June to September 2026 build and is assessed as a developer test machine.
+
+- Attack chain: Phishing delivers a JAR named as a price quote (FIYAT TEKLIFI), attached or behind a Google Drive link. The builds check they are in Türkiye first. The 2025 build asks ip-api[.]com, and the JANAWALL build (a September 2026 backdoor build) asks freeipapi[.]com then ipinfo[.]io from java.exe or javaw.exe, before any Tor or C2 contact. Persistence is a value under HKCU\Software\Microsoft\Windows\CurrentVersion\Run running javaw.exe -jar, and the June 2026 and JANAWALL builds rewrite it every 60 to 180 seconds. JANAWALL starts its own tor.exe hidden through WMI from PowerShell. C2 domains include multimediaidentity[.]art, gocebekuslar[.]store and playstr.duckdns[.]org.
+
+- Defenses that stay off: Elevated backdoor builds use PowerShell to set ConsentPromptBehaviorAdmin to 0 under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System, likely in the 2026 builds. They also run Set-MpPreference -ExclusionPath to exclude drive roots such as C:\ from Defender. Both changes survive removal of the backdoor. A UAC prompt for Java that keeps reappearing is a tell. Some builds delete shadow copies. JANAWALL also steals browser, e-mail and Wi-Fi passwords and carries a clipper.
+
+- Destruction: Files below a size limit are encrypted. Most files above it are destroyed, and no key brings them back. The limit is 50 to 150 MiB in the 2025 build and 60 to 90 MiB in the June 2026 build, set by processor count. The June 2026 build also destroys 22 backup and disk image types at any size, on every drive including mapped network drives. Notes are _BENI_OKU_&lt;random&gt;.txt (June 2026) or _&lt;hex&gt;.TXT (2025), demanding 300 USD. A forced restart (shutdown.exe -r -f -t 30) follows, behind a fake Turkish 🇹🇷 Windows Update message.
+
+- Recovery: The key lives in the Java process memory only while the ransomware runs. In the June 2026 build the process ends about half a second after the restart message. Keep the device running and offline, suspend java.exe and javaw.exe, and dump each. Preserve pagefile.sys, any hibernation file and crash dumps. Do not restart: a new start makes a new key. Files from the 2025 build can be decrypted after the attack through a weakness VMRay found in its encryption.
+
+Takeaway: Hunt the dwell window, not the encryption. Look for Java processes doing IP geolocation lookups, javaw.exe -jar Run values, a Java process writing a randomly named file to %TEMP% and launching it with javaw -jar, and the two defense changes above on every host. IOCs (hashes, domains, onion services, qTox IDs, 22 clipper wallet addresses) and six YARA rules are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128837486390513820</description>
+      <content:encoded><![CDATA[<p>JanaWare, the Java ransomware hitting Türkiye, ships as part of one kit with the SoupDealer backdoor. In one October 2026 case the backdoor sat up to 25 days before encryption, and that wait is the hunting window.</p><p>- Kit and attribution: Both ransomware builds (May 2025 and June 2026) are SoupDealer backdoor builds. SoupDealer derives from Adwind. Each build shares its C2 login password with a sample from a public report, e.g. 04d3978c339e5601d4eb7411946b691c746a6438 in the June 2026 build. VMRay Labs judges it very likely, with moderate confidence, that one developer or a build service using that developer&#x27;s code made the builds. Twelve builds from December 2023 to September 2026 share a UTC+7 build clock. The hardware identifier FD6FADEAE941B539 appears in every June to September 2026 build and is assessed as a developer test machine.</p><p>- Attack chain: Phishing delivers a JAR named as a price quote (FIYAT TEKLIFI), attached or behind a Google Drive link. The builds check they are in Türkiye first. The 2025 build asks ip-api[.]com, and the JANAWALL build (a September 2026 backdoor build) asks freeipapi[.]com then ipinfo[.]io from java.exe or javaw.exe, before any Tor or C2 contact. Persistence is a value under HKCU\Software\Microsoft\Windows\CurrentVersion\Run running javaw.exe -jar, and the June 2026 and JANAWALL builds rewrite it every 60 to 180 seconds. JANAWALL starts its own tor.exe hidden through WMI from PowerShell. C2 domains include multimediaidentity[.]art, gocebekuslar[.]store and playstr.duckdns[.]org.</p><p>- Defenses that stay off: Elevated backdoor builds use PowerShell to set ConsentPromptBehaviorAdmin to 0 under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System, likely in the 2026 builds. They also run Set-MpPreference -ExclusionPath to exclude drive roots such as C:\ from Defender. Both changes survive removal of the backdoor. A UAC prompt for Java that keeps reappearing is a tell. Some builds delete shadow copies. JANAWALL also steals browser, e-mail and Wi-Fi passwords and carries a clipper.</p><p>- Destruction: Files below a size limit are encrypted. Most files above it are destroyed, and no key brings them back. The limit is 50 to 150 MiB in the 2025 build and 60 to 90 MiB in the June 2026 build, set by processor count. The June 2026 build also destroys 22 backup and disk image types at any size, on every drive including mapped network drives. Notes are _BENI_OKU_&lt;random&gt;.txt (June 2026) or _&lt;hex&gt;.TXT (2025), demanding 300 USD. A forced restart (shutdown.exe -r -f -t 30) follows, behind a fake Turkish 🇹🇷 Windows Update message.</p><p>- Recovery: The key lives in the Java process memory only while the ransomware runs. In the June 2026 build the process ends about half a second after the restart message. Keep the device running and offline, suspend java.exe and javaw.exe, and dump each. Preserve pagefile.sys, any hibernation file and crash dumps. Do not restart: a new start makes a new key. Files from the 2025 build can be decrypted after the attack through a weakness VMRay found in its encryption.</p><p>Takeaway: Hunt the dwell window, not the encryption. Look for Java processes doing IP geolocation lookups, javaw.exe -jar Run values, a Java process writing a randomly named file to %TEMP% and launching it with javaw -jar, and the two defense changes above on every host. IOCs (hashes, domains, onion services, qTox IDs, 22 clipper wallet addresses) and six YARA rules are in the report.</p><p>#DFIR_Radar</p><p><a href="https://www.vmray.com/attacks-on-turkiye-breaking-janaware-and-unmasking-the-soupdealer-developer/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128837486390513820">View on X</a></p>]]></content:encoded>
+      <dc:creator>VMRay</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128837486390513820</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2128837486390513820">DFIR Radar</source>
+      <pubDate>Fri, 04 Dec 2026 13:03:04 +0000</pubDate>
+      <guid isPermaLink="false">2128837486390513820</guid>
+    </item>
     <item>
       <title>13,231 mail servers queued: inside a botnet's Zimbra module for CVE-2026-73570</title>
       <link>https://huntback.io/blog/zimbra-cve-2026-73570-botnet-kit-13231-mail-servers</link>
@@ -2329,20 +2355,6 @@ Takeaway: scope for installs of Setup Assistant by ETPS Ltd and for Electron app
       <source url="https://x.com/DFIR_Radar/status/2126316272900047165">DFIR Radar</source>
       <pubDate>Fri, 27 Nov 2026 14:04:40 +0000</pubDate>
       <guid isPermaLink="false">2126316272900047165</guid>
-    </item>
-    <item>
-      <title>iOS Forensic Toolkit 10.14: app data extraction for iOS 27 and the iPhone 18 range</title>
-      <link>https://blog.elcomsoft.com/2026/11/ios-forensic-toolkit-10-14-app-data-extraction-for-ios-27-and-the-iphone-18-range/</link>
-      <description>iOS Forensic Toolkit 10.14 pulls partial app data from iOS 27.0 to 27.2.1 with the passcode, but container metadata plists are missing. Hash the original .tar and log regenerated files.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126302407088865292</description>
-      <content:encoded><![CDATA[<p>iOS Forensic Toolkit 10.14 pulls partial app data from iOS 27.0 to 27.2.1 with the passcode, but container metadata plists are missing. Hash the original .tar and log regenerated files.</p><p>#DFIR_Radar</p><p><a href="https://blog.elcomsoft.com/2026/11/ios-forensic-toolkit-10-14-app-data-extraction-for-ios-27-and-the-iphone-18-range/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126302407088865292">View on X</a></p>]]></content:encoded>
-      <dc:creator>ElcomSoft Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2126302407088865292</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2126302407088865292">DFIR Radar</source>
-      <pubDate>Fri, 27 Nov 2026 13:09:34 +0000</pubDate>
-      <guid isPermaLink="false">2126302407088865292</guid>
     </item>
   </channel>
 </rss>
