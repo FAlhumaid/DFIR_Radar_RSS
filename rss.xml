@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 07:02:48 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:03:15 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Apple Biome Forensics: Analyzing Biome Artifacts</title>
+      <link>https://belkasoft.com/biome-forensics-analysis</link>
+      <description>Apple Biome streams can keep notification text, App Intent messages, and note content after the source app has deleted them. Belkasoft's report, third in its Biome series, explains what each stream captures, how exact its timestamps are, and where retention runs out.
+
+- Judge timestamp precision before you cite it. Apple's plist at /System/Library/PrivateFrameworks/CoreDuet.framework/com.apple.coreduet.systemevents.plist describes streams by knowledgeC-style names. TimestampPrecisionInSeconds defaults to 60, which is why app install times round to the minute. /app/inFocus uses 1 second and /keybag/isLocked uses 4. Default rate limits are 20 events per 60 seconds, and 30 for /app/inFocus. Those limits are untested publicly, so a missing record does not prove nothing happened.
+
+- Deleted-content survivors. AppIntent records (Call, Conversation, Note, SMS) can hold message content, contacts, calls, and location sharing, even after deletion in the source app. Notification keeps the sender bundle ID and text, but the timestamp may not match when it appeared and content can be incomplete. NotesContent can keep a copy of note title and text after deletion, so compare against creation and modification times in NoteStore.sqlite. App install records expose removed apps, with about 28 days retention and possible traces in the tombstone folder. UserActivityMetadata can show open content, such as a record titled "Inbox - Gmail", and URLs and page titles sit in unnamed fields.
+
+- Context streams build the timeline. Wi-Fi records keep SSIDs with connect and disconnect times, even for forgotten networks. NowPlaying can show the output device, and with CarPlay records can place media in a vehicle. TextInputSession gives start time, duration, and bundle ID, never typed text. Also noted: DoNotDisturbWhileDriving, Backlight, Hardware Reliability, battery level, Messages[.]Read, _DKEvent.Keybag.IsLocked, App.InFocus, AppLaunch, the Siri streams, and AirplaneMode, which is context, not proof of intent.
+
+- Map devices with Biome/sync/sync.db. The DevicePeer table lists devices sharing the Apple ID, and the GUIDs name the subfolders under remote. A GUID is not a serial number, so use device type, OS build, and version in the same row. SyncSessionLog and SyncMessageLog are worth reviewing, and the WAL can hold deleted devices. Airplane mode matters when you compare a stream with its synced copy, since records could not reach other devices until connectivity returned.
+
+- Safari behavior from iOS 16 testing, which may differ on other versions. Individually deleted entries were not removed right away, so URLs stay recoverable. A full history clear overwrote records with zeroed bytes, and the tombstone held no URLs. Private browsing was never written, and open tabs may leave traces in Safari databases outside Biome. SafariPageView stores titles and page text, a good keyword target. Beyond that, ApplePay[.]Security.Features has tables such as AppOpeningsRawMatView, AppInstallationMatView, CarPlayMatView, and PluginRawMatView (per North Loop Consulting, iOS 26.5). IntelligencePlatform.Entity and WalletPaymentsCommerce.Internal are also worth a look. Schemas are not public.
+
+Takeaway: collect a full file system extraction early. Biome is absent from iTunes-style backups and most streams hold only about 28 days. Examine both local and remote folders, and remember many header timestamps reflect write time, not event time. Corroborate with payload timestamps, source app databases, and knowledgeC.db, and validate key findings on test data from the same iOS version before reporting.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128762038734278985</description>
+      <content:encoded><![CDATA[<p>Apple Biome streams can keep notification text, App Intent messages, and note content after the source app has deleted them. Belkasoft&#x27;s report, third in its Biome series, explains what each stream captures, how exact its timestamps are, and where retention runs out.</p><p>- Judge timestamp precision before you cite it. Apple&#x27;s plist at /System/Library/PrivateFrameworks/CoreDuet.framework/com.apple.coreduet.systemevents.plist describes streams by knowledgeC-style names. TimestampPrecisionInSeconds defaults to 60, which is why app install times round to the minute. /app/inFocus uses 1 second and /keybag/isLocked uses 4. Default rate limits are 20 events per 60 seconds, and 30 for /app/inFocus. Those limits are untested publicly, so a missing record does not prove nothing happened.</p><p>- Deleted-content survivors. AppIntent records (Call, Conversation, Note, SMS) can hold message content, contacts, calls, and location sharing, even after deletion in the source app. Notification keeps the sender bundle ID and text, but the timestamp may not match when it appeared and content can be incomplete. NotesContent can keep a copy of note title and text after deletion, so compare against creation and modification times in NoteStore.sqlite. App install records expose removed apps, with about 28 days retention and possible traces in the tombstone folder. UserActivityMetadata can show open content, such as a record titled &quot;Inbox - Gmail&quot;, and URLs and page titles sit in unnamed fields.</p><p>- Context streams build the timeline. Wi-Fi records keep SSIDs with connect and disconnect times, even for forgotten networks. NowPlaying can show the output device, and with CarPlay records can place media in a vehicle. TextInputSession gives start time, duration, and bundle ID, never typed text. Also noted: DoNotDisturbWhileDriving, Backlight, Hardware Reliability, battery level, Messages[.]Read, _DKEvent.Keybag.IsLocked, App.InFocus, AppLaunch, the Siri streams, and AirplaneMode, which is context, not proof of intent.</p><p>- Map devices with Biome/sync/sync.db. The DevicePeer table lists devices sharing the Apple ID, and the GUIDs name the subfolders under remote. A GUID is not a serial number, so use device type, OS build, and version in the same row. SyncSessionLog and SyncMessageLog are worth reviewing, and the WAL can hold deleted devices. Airplane mode matters when you compare a stream with its synced copy, since records could not reach other devices until connectivity returned.</p><p>- Safari behavior from iOS 16 testing, which may differ on other versions. Individually deleted entries were not removed right away, so URLs stay recoverable. A full history clear overwrote records with zeroed bytes, and the tombstone held no URLs. Private browsing was never written, and open tabs may leave traces in Safari databases outside Biome. SafariPageView stores titles and page text, a good keyword target. Beyond that, ApplePay[.]Security.Features has tables such as AppOpeningsRawMatView, AppInstallationMatView, CarPlayMatView, and PluginRawMatView (per North Loop Consulting, iOS 26.5). IntelligencePlatform.Entity and WalletPaymentsCommerce.Internal are also worth a look. Schemas are not public.</p><p>Takeaway: collect a full file system extraction early. Biome is absent from iTunes-style backups and most streams hold only about 28 days. Examine both local and remote folders, and remember many header timestamps reflect write time, not event time. Corroborate with payload timestamps, source app databases, and knowledgeC.db, and validate key findings on test data from the same iOS version before reporting.</p><p>#DFIR_Radar</p><p><a href="https://belkasoft.com/biome-forensics-analysis">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128762038734278985">View on X</a></p>]]></content:encoded>
+      <dc:creator>Belkasoft</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128762038734278985</comments>
+      <category>FORENSICS</category>
+      <source url="https://x.com/DFIR_Radar/status/2128762038734278985">DFIR Radar</source>
+      <pubDate>Fri, 04 Dec 2026 08:03:15 +0000</pubDate>
+      <guid isPermaLink="false">2128762038734278985</guid>
+    </item>
     <item>
       <title>Apple Biome Forensics: Parsing Biome Files</title>
       <link>https://belkasoft.com/biome-forensics-parsing</link>
@@ -2343,20 +2369,6 @@ Correlate all three with process creation logs. Exposure check commands are in t
       <source url="https://x.com/DFIR_Radar/status/2126240677310722364">DFIR Radar</source>
       <pubDate>Fri, 27 Nov 2026 09:04:16 +0000</pubDate>
       <guid isPermaLink="false">2126240677310722364</guid>
-    </item>
-    <item>
-      <title>Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access</title>
-      <link>https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html</link>
-      <description>Unpatched Cacti 1.2.31 zero-day (4HTTP2SHELL, no CVE) gives guests RCE via four requests, chaining SQL injection through preview_graphs_per_page into the poller. Check poller entries for unexpected commands and disable guest.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126211710881022008</description>
-      <content:encoded><![CDATA[<p>Unpatched Cacti 1.2.31 zero-day (4HTTP2SHELL, no CVE) gives guests RCE via four requests, chaining SQL injection through preview_graphs_per_page into the poller. Check poller entries for unexpected commands and disable guest.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126211710881022008">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2126211710881022008</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2126211710881022008">DFIR Radar</source>
-      <pubDate>Fri, 27 Nov 2026 07:09:10 +0000</pubDate>
-      <guid isPermaLink="false">2126211710881022008</guid>
     </item>
   </channel>
 </rss>
