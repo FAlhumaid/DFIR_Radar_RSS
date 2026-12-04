@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 16:04:03 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 17:02:36 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Four AWS containment workflows that run on one analyst approval</title>
+      <link>https://www.elastic.co/security-labs/blog/aws-remediation-workflows-analyst-approval</link>
+      <description>Elastic Security Labs published four AWS containment workflows that take the target from the alert, show an analyst the exact change against live AWS state, and mutate nothing until approval. Each one then reads state back from AWS and fails the execution if the result is wrong.
+
+- IAM access key: The workflow handles long-term AKIA user keys only. Temporary ASIA credentials are rejected before any IAM request, and the analyst is pointed to session revocation. It sets the key to inactive instead of deleting it, so the key record survives for review and rollback. After UpdateAccessKey it retries ListAccessKeys up to three times for eventual consistency, and succeeds only when the exact key is confirmed inactive. Required alert fields: user[.]name and aws.cloudtrail.user_identity.access_key_id.
+
+- EC2 quarantine: Instead of stopping the instance and losing volatile evidence, it replaces the network interface's full security-group set with a pre-created isolation group that has no inbound or outbound rules. It checks the ENI belongs to the configured VPC, re-reads it, asks for final confirmation, then compares a canonicalized security-group set one last time and aborts if it changed. The report is candid about limits. AWS has no compare-and-swap for this change, established tracked connections may survive, and a network ACL deny does not affect same-subnet traffic. The DescribeNetworkInterfaces response captured just before the change is the rollback source, so keep it in the case record. Don't assume launch-time groups are still correct.
+
+- CloudTrail restart: Disabling a trail creates an audit gap without deleting the trail, so a StopLogging detection triggers resolve, inspect status, approve, StartLogging, then verify with GetTrailStatus. The workflow processes the whole alert batch, normalizes names and ARNs into account-qualified trail ARNs, groups duplicates, and keeps same-named trails in different accounts separate. Invalid targets are recorded first, and the run fails if any target was invalid or any approved restore went unverified. Starting a trail does not recover events lost while it was stopped, so the timeline should preserve the start and end of the gap. Organization trails can only be restarted from the management or a delegated administrator account.
+
+- S3 exposure: The workflow applies all four Block Public Access controls and verifies by parsing the follow-up XML that every one is true. It does not remove a risky bucket policy or ACL, so the investigation of policy, ACLs, access points, and object permissions still has to happen. The bucket name is read only from flattened CloudTrail request parameters, never the attacker-influenced keyword representation, and the run fails closed if the field is missing. The expected owner comes from aws.cloudtrail.recipient_account_id, and every S3 call carries x-amz-expected-bucket-owner. Preserve the original four settings before rollback.
+
+- Plumbing and scope: In Elastic 9.7, a single aws.request step signs any AWS API call with SigV4, so no Lambda function is needed. Each connector is one account and one IAM user's long-term keys, so the report says to use a dedicated least-privilege identity, never admin credentials. Covering multiple accounts means one workflow per account, or an if step per account that picks the connector from the alert's account ID, plus a final check that fails when no account matches.
+
+Takeaway: before attaching any of these to a rule, confirm the alert actually carries the required fields. CloudTrail request parameters must be retained in flattened form for the CloudTrail and S3 flows, and for EC2 when the ENI ID comes from CloudTrail. Keep rejected approvals and failed executions as evidence rather than noise, and save the pre-change state for EC2 security groups and S3 settings in the case. Test the rejection path and rollback in a disposable account first.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128897766914986390</description>
+      <content:encoded><![CDATA[<p>Elastic Security Labs published four AWS containment workflows that take the target from the alert, show an analyst the exact change against live AWS state, and mutate nothing until approval. Each one then reads state back from AWS and fails the execution if the result is wrong.</p><p>- IAM access key: The workflow handles long-term AKIA user keys only. Temporary ASIA credentials are rejected before any IAM request, and the analyst is pointed to session revocation. It sets the key to inactive instead of deleting it, so the key record survives for review and rollback. After UpdateAccessKey it retries ListAccessKeys up to three times for eventual consistency, and succeeds only when the exact key is confirmed inactive. Required alert fields: user[.]name and aws.cloudtrail.user_identity.access_key_id.</p><p>- EC2 quarantine: Instead of stopping the instance and losing volatile evidence, it replaces the network interface&#x27;s full security-group set with a pre-created isolation group that has no inbound or outbound rules. It checks the ENI belongs to the configured VPC, re-reads it, asks for final confirmation, then compares a canonicalized security-group set one last time and aborts if it changed. The report is candid about limits. AWS has no compare-and-swap for this change, established tracked connections may survive, and a network ACL deny does not affect same-subnet traffic. The DescribeNetworkInterfaces response captured just before the change is the rollback source, so keep it in the case record. Don&#x27;t assume launch-time groups are still correct.</p><p>- CloudTrail restart: Disabling a trail creates an audit gap without deleting the trail, so a StopLogging detection triggers resolve, inspect status, approve, StartLogging, then verify with GetTrailStatus. The workflow processes the whole alert batch, normalizes names and ARNs into account-qualified trail ARNs, groups duplicates, and keeps same-named trails in different accounts separate. Invalid targets are recorded first, and the run fails if any target was invalid or any approved restore went unverified. Starting a trail does not recover events lost while it was stopped, so the timeline should preserve the start and end of the gap. Organization trails can only be restarted from the management or a delegated administrator account.</p><p>- S3 exposure: The workflow applies all four Block Public Access controls and verifies by parsing the follow-up XML that every one is true. It does not remove a risky bucket policy or ACL, so the investigation of policy, ACLs, access points, and object permissions still has to happen. The bucket name is read only from flattened CloudTrail request parameters, never the attacker-influenced keyword representation, and the run fails closed if the field is missing. The expected owner comes from aws.cloudtrail.recipient_account_id, and every S3 call carries x-amz-expected-bucket-owner. Preserve the original four settings before rollback.</p><p>- Plumbing and scope: In Elastic 9.7, a single aws.request step signs any AWS API call with SigV4, so no Lambda function is needed. Each connector is one account and one IAM user&#x27;s long-term keys, so the report says to use a dedicated least-privilege identity, never admin credentials. Covering multiple accounts means one workflow per account, or an if step per account that picks the connector from the alert&#x27;s account ID, plus a final check that fails when no account matches.</p><p>Takeaway: before attaching any of these to a rule, confirm the alert actually carries the required fields. CloudTrail request parameters must be retained in flattened form for the CloudTrail and S3 flows, and for EC2 when the ENI ID comes from CloudTrail. Keep rejected approvals and failed executions as evidence rather than noise, and save the pre-change state for EC2 security groups and S3 settings in the case. Test the rejection path and rollback in a disposable account first.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/aws-remediation-workflows-analyst-approval">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128897766914986390">View on X</a></p>]]></content:encoded>
+      <dc:creator>Elastic Security Labs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2128897766914986390</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2128897766914986390">DFIR Radar</source>
+      <pubDate>Fri, 04 Dec 2026 17:02:36 +0000</pubDate>
+      <guid isPermaLink="false">2128897766914986390</guid>
+    </item>
     <item>
       <title>GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers</title>
       <link>https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html</link>
@@ -2353,20 +2379,6 @@ Takeaway: alert on the combination, not single events. Look for a burst of renam
       <source url="https://x.com/DFIR_Radar/status/2126632829530374335">DFIR Radar</source>
       <pubDate>Sat, 28 Nov 2026 11:02:32 +0000</pubDate>
       <guid isPermaLink="false">2126632829530374335</guid>
-    </item>
-    <item>
-      <title>Troubleshooting Extraction Agent OTA Installation</title>
-      <link>https://blog.elcomsoft.com/2026/11/troubleshooting-extraction-agent-ota-installation/</link>
-      <description>iOS OTA agent sideloading fails if the iPhone clock trails the computer, since the certificate starts at creation time. Set the examiner's computer back, since changing iPhone time alters evidence.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2126377936874053927</description>
-      <content:encoded><![CDATA[<p>iOS OTA agent sideloading fails if the iPhone clock trails the computer, since the certificate starts at creation time. Set the examiner&#x27;s computer back, since changing iPhone time alters evidence.</p><p>#DFIR_Radar</p><p><a href="https://blog.elcomsoft.com/2026/11/troubleshooting-extraction-agent-ota-installation/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2126377936874053927">View on X</a></p>]]></content:encoded>
-      <dc:creator>ElcomSoft Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2126377936874053927</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2126377936874053927">DFIR Radar</source>
-      <pubDate>Fri, 27 Nov 2026 18:09:41 +0000</pubDate>
-      <guid isPermaLink="false">2126377936874053927</guid>
     </item>
   </channel>
 </rss>
