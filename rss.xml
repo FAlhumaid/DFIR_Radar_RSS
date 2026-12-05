@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 11:02:42 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:02:55 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems</title>
+      <link>https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html</link>
+      <description>Iranian 🇮🇷 group TGR-STA-1128 (Cyber Av3ngers) now targets exposed PLCs across vendors in US 🇺🇸 and UK 🇬🇧 water and energy. Hunt for unexpected CIP transactions and traffic from 141.11.164[.]153.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129184739399512084</description>
+      <content:encoded><![CDATA[<p>Iranian 🇮🇷 group TGR-STA-1128 (Cyber Av3ngers) now targets exposed PLCs across vendors in US 🇺🇸 and UK 🇬🇧 water and energy. Hunt for unexpected CIP transactions and traffic from 141.11.164[.]153.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129184739399512084">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2129184739399512084</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2129184739399512084">DFIR Radar</source>
+      <pubDate>Sat, 05 Dec 2026 12:02:55 +0000</pubDate>
+      <guid isPermaLink="false">2129184739399512084</guid>
+    </item>
     <item>
       <title>Forensic Focus Digest, 04 Dec 2026</title>
       <link>https://www.forensicfocus.com/news/forensic-focus-digest-04-dec-2026/</link>
@@ -2251,34 +2265,6 @@ Takeaway: Treat any exposed PLC, HMI or engineering workstation as potentially t
       <source url="https://x.com/DFIR_Radar/status/2127508724374016214">DFIR Radar</source>
       <pubDate>Mon, 30 Nov 2026 21:03:02 +0000</pubDate>
       <guid isPermaLink="false">2127508724374016214</guid>
-    </item>
-    <item>
-      <title>Grand Theft Malware: GTA VI Lure Delivers Rust Infostealer</title>
-      <link>https://blog.polyswarm.io/grand-theft-malware-gta-vi-lure-delivers-rust-infostealer</link>
-      <description>A fake GTA VI streaming client at gta6cloud[.]nexus uses ClickFix to get Windows users to run PowerShell themselves. The chain ends in a Rust infostealer injected into legitimate processes, and it also goes after AI and developer-service credentials.
-
-Bitdefender reported the campaign, and PolySwarm summarized it. The lure works because there is no official PC release of Rockstar Games' GTA VI. The site pitches a client that streams the game from a PlayStation or Xbox, and it carries disclaimers denying any tie to Rockstar or Take-Two to look more credible. No vulnerability is exploited. The user does the work.
-
-- Delivery: Visitors get two options. One is a ZIP containing GTA6Cloud.exe. The other is ClickFix: press Win+R, paste a PowerShell command, and run it. The command uses ExecutionPolicy Bypass, irm, and iex to pull and run a remote script. That script downloads a ZIP, extracts it to %LOCALAPPDATA%\GTA6Cloud, and launches the executable.
-
-- Launcher and side-loading: GTA6Cloud.exe is built with the Tauri framework and shows a GTA VI-themed UI with an embedded trailer as a decoy. In the background it pulls unlodctr.exe (a legitimate Windows utility) and a malicious loadperf.dll from velmontriq[.]net. Both land in %LOCALAPPDATA%\Microsoft\Windows\Explorer\IconCacheToDelete\0a3f2c91, and attrib.exe hides the folder. The DLL proxies the real loadperf.dll exports so execution looks normal, and its UnloadPerfCounterTextStringsW export triggers the malicious code. It checks that it is running inside unlodctr.exe, which Bitdefender calls anti-analysis, and it resolves XOR-encrypted API names dynamically.
-
-- Injection and stealer: The DLL embeds a PE named PhotoCache.exe that was not written to disk in the observed sequence. Bitdefender saw it injected into waitfor.exe. Other possible targets are where.exe, dllhost.exe, RuntimeBroker.exe, sihost.exe, and aitstatic.exe, chosen at random. The Rust stealer's config is encrypted with ChaCha20-Poly1305, with key material derived from the string ox-seal-v1. Bitdefender says it may be a new or modified family.
-
-- C2: The configured domain is nimbuskeep[.]com, with /api/bootstrap for tokens and commands and /api/upload for exfiltration. Requests use the User-Agent PhotoCache/1.6. The DLL also tries 192.30.240[.]26 over TCP 7777.
-
-- Impact: The stealer takes credentials, cookies, and session tokens from Chromium- and Gecko-based browsers, plus Discord, Steam, crypto wallets, and AI/developer-service credentials and API keys. It also collects clipboard contents, screenshots, and PowerShell clipboard history. It writes a log to %LOCALAPPDATA%\Temp\ls_trace.txt, creates a hidden ls_work directory, and persists through Registry locations. Bitdefender has not documented downstream enterprise compromises, but a personal gaming PC with work tokens on it is the potential exposure path.
-
-Takeaway: Hunt for unlodctr.exe running from the IconCacheToDelete\0a3f2c91 folder instead of System32, and for any hidden folder created with attrib.exe under %LOCALAPPDATA%. Look for waitfor.exe, where.exe, dllhost.exe, RuntimeBroker.exe, sihost.exe, or aitstatic.exe making outbound connections, since waitfor.exe and where.exe rarely touch the network. Check proxy and DNS logs for nimbuskeep[.]com, velmontriq[.]net, gta6cloud[.]nexus, the PhotoCache/1.6 User-Agent, and TCP 7777 to 192.30.240[.]26. Because the payload is injected and not written to disk, memory capture matters. On a confirmed hit, check for ls_trace.txt and ls_work, review the user's Registry persistence, and rotate browser sessions, API keys, and developer tokens, not just passwords. The report lists a SHA-256 for GTA6Cloud.exe: 28f9725fc6a701fc5d3e06c5687c2a842e0cdf79b9b2780fb5a804fc006410e8.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127493610945892722</description>
-      <content:encoded><![CDATA[<p>A fake GTA VI streaming client at gta6cloud[.]nexus uses ClickFix to get Windows users to run PowerShell themselves. The chain ends in a Rust infostealer injected into legitimate processes, and it also goes after AI and developer-service credentials.</p><p>Bitdefender reported the campaign, and PolySwarm summarized it. The lure works because there is no official PC release of Rockstar Games&#x27; GTA VI. The site pitches a client that streams the game from a PlayStation or Xbox, and it carries disclaimers denying any tie to Rockstar or Take-Two to look more credible. No vulnerability is exploited. The user does the work.</p><p>- Delivery: Visitors get two options. One is a ZIP containing GTA6Cloud.exe. The other is ClickFix: press Win+R, paste a PowerShell command, and run it. The command uses ExecutionPolicy Bypass, irm, and iex to pull and run a remote script. That script downloads a ZIP, extracts it to %LOCALAPPDATA%\GTA6Cloud, and launches the executable.</p><p>- Launcher and side-loading: GTA6Cloud.exe is built with the Tauri framework and shows a GTA VI-themed UI with an embedded trailer as a decoy. In the background it pulls unlodctr.exe (a legitimate Windows utility) and a malicious loadperf.dll from velmontriq[.]net. Both land in %LOCALAPPDATA%\Microsoft\Windows\Explorer\IconCacheToDelete\0a3f2c91, and attrib.exe hides the folder. The DLL proxies the real loadperf.dll exports so execution looks normal, and its UnloadPerfCounterTextStringsW export triggers the malicious code. It checks that it is running inside unlodctr.exe, which Bitdefender calls anti-analysis, and it resolves XOR-encrypted API names dynamically.</p><p>- Injection and stealer: The DLL embeds a PE named PhotoCache.exe that was not written to disk in the observed sequence. Bitdefender saw it injected into waitfor.exe. Other possible targets are where.exe, dllhost.exe, RuntimeBroker.exe, sihost.exe, and aitstatic.exe, chosen at random. The Rust stealer&#x27;s config is encrypted with ChaCha20-Poly1305, with key material derived from the string ox-seal-v1. Bitdefender says it may be a new or modified family.</p><p>- C2: The configured domain is nimbuskeep[.]com, with /api/bootstrap for tokens and commands and /api/upload for exfiltration. Requests use the User-Agent PhotoCache/1.6. The DLL also tries 192.30.240[.]26 over TCP 7777.</p><p>- Impact: The stealer takes credentials, cookies, and session tokens from Chromium- and Gecko-based browsers, plus Discord, Steam, crypto wallets, and AI/developer-service credentials and API keys. It also collects clipboard contents, screenshots, and PowerShell clipboard history. It writes a log to %LOCALAPPDATA%\Temp\ls_trace.txt, creates a hidden ls_work directory, and persists through Registry locations. Bitdefender has not documented downstream enterprise compromises, but a personal gaming PC with work tokens on it is the potential exposure path.</p><p>Takeaway: Hunt for unlodctr.exe running from the IconCacheToDelete\0a3f2c91 folder instead of System32, and for any hidden folder created with attrib.exe under %LOCALAPPDATA%. Look for waitfor.exe, where.exe, dllhost.exe, RuntimeBroker.exe, sihost.exe, or aitstatic.exe making outbound connections, since waitfor.exe and where.exe rarely touch the network. Check proxy and DNS logs for nimbuskeep[.]com, velmontriq[.]net, gta6cloud[.]nexus, the PhotoCache/1.6 User-Agent, and TCP 7777 to 192.30.240[.]26. Because the payload is injected and not written to disk, memory capture matters. On a confirmed hit, check for ls_trace.txt and ls_work, review the user&#x27;s Registry persistence, and rotate browser sessions, API keys, and developer tokens, not just passwords. The report lists a SHA-256 for GTA6Cloud.exe: 28f9725fc6a701fc5d3e06c5687c2a842e0cdf79b9b2780fb5a804fc006410e8.</p><p>#DFIR_Radar</p><p><a href="https://blog.polyswarm.io/grand-theft-malware-gta-vi-lure-delivers-rust-infostealer">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127493610945892722">View on X</a></p>]]></content:encoded>
-      <dc:creator>PolySwarm</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2127493610945892722</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2127493610945892722">DFIR Radar</source>
-      <pubDate>Mon, 30 Nov 2026 20:02:59 +0000</pubDate>
-      <guid isPermaLink="false">2127493610945892722</guid>
     </item>
   </channel>
 </rss>
