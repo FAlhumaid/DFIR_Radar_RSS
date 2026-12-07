@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 21:03:08 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 22:02:45 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>10 Veeam and OpenEMR Vulnerabilities Under Active Exploitation in Multi-Stage Attacks</title>
+      <link>https://orca.security/resources/blog/10-veeam-and-openemr-vulnerabilities-under-active-exploitation-in-multi-stage-attacks/</link>
+      <description>Veeam Service Provider Console and OpenEMR are both under active exploitation in parallel campaigns against internet-exposed systems. The OpenEMR attackers chain flaws from first access to full persistence in under four minutes, which points to scripted toolchains.
+
+- Veeam VSPC: CVE-2026-58073 (CVSS 9.5) lets an unauthenticated attacker impersonate an agent and steal credentials. CVE-2026-58072 (CVSS 9.0) is an arbitrary file write leading to RCE. Both were added to the EU KEV catalogue on November 23, 2026, and the Canadian 🇨🇦 Centre for Cyber Security updated advisory AV26-777 on December 2. Veeam fixed them in 9.3.0.35057 on August 4, so attackers had four months to weaponize the patch. Affected: VSPC 9, 9.1 and 9.2 (builds up to 9.2.1.33875). VSPC manages backup infrastructure for multiple tenants, so one compromised console can reach many customers.
+
+- OpenEMR scale: researchers documented over 1,000 attacks from 12 IP addresses starting November 9, 2026. Eight OpenEMR flaws are chained, and versions before 8.5.0 (released October 26, 2026) are affected. Many instances are self-hosted and internet-exposed.
+
+- OpenEMR chain, stages 1 and 2: attackers read sqlconf.php to steal database credentials, then use SQL injection (CVE-2026-124469, CVSS 9.4) to pull usernames and password hashes from the users_secure table. Arbitrary file read/write flaws (CVE-2026-124450, CVE-2026-124490, CVE-2026-124446) are then used to drop PHP web shells disguised as Smarty template cache files.
+
+- OpenEMR chain, stage 3: command injection (CVE-2026-32238, CVSS 9.1) pulls down a multi-architecture implant covering amd64, arm64, i386, arm, mips and mipsle. It sets up five layers of persistence (systemd service, crontab, profile.d, bashrc/profile injection, XDG autostart) and installs an SSH backdoor. The remaining flaws in the set are CVE-2026-24849 (CVSS 9.9, arbitrary file read), CVE-2026-124488 (8.6, encounter form bypass) and CVE-2026-126443 (6.5, authentication bypass).
+
+- Network IOCs from the report: primary C2 IP 179.43.189[.]122, plus C2 domains clarity-ms-analytics[.]com, wpengine-myloenergy[.]com, wpengine-parlaclinic[.]com and wpengine-gastro[.]org. The domains imitate legitimate service names, so don't dismiss them as benign on appearance.
+
+Takeaway: patching does not tell you whether you were already hit. On OpenEMR hosts, hunt for PHP web shells sitting in web-accessible directories and posing as Smarty cache files. Check authorized_keys for an SSH key with the comment "crawler-fleet". Look for systemd-cache.service, /etc/profile.d/sysd-cache.sh, and unfamiliar XDG autostart entries, and check bashrc/profile and crontab for injected lines. Sweep network telemetry for the C2 IP and domains above. Preserve disk and memory before cleanup, then rotate database credentials and reset user passwords, since sqlconf.php and bcrypt hashes are known targets. For VSPC, upgrade to 9.3.0.35057 or later (KB4893), audit for unauthorized access to managed agent credentials, and review the backup infrastructure for signs of compromise. Treat every credential the console held as exposed if you ran a vulnerable build while it was internet-facing.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130060465828962435</description>
+      <content:encoded><![CDATA[<p>Veeam Service Provider Console and OpenEMR are both under active exploitation in parallel campaigns against internet-exposed systems. The OpenEMR attackers chain flaws from first access to full persistence in under four minutes, which points to scripted toolchains.</p><p>- Veeam VSPC: CVE-2026-58073 (CVSS 9.5) lets an unauthenticated attacker impersonate an agent and steal credentials. CVE-2026-58072 (CVSS 9.0) is an arbitrary file write leading to RCE. Both were added to the EU KEV catalogue on November 23, 2026, and the Canadian 🇨🇦 Centre for Cyber Security updated advisory AV26-777 on December 2. Veeam fixed them in 9.3.0.35057 on August 4, so attackers had four months to weaponize the patch. Affected: VSPC 9, 9.1 and 9.2 (builds up to 9.2.1.33875). VSPC manages backup infrastructure for multiple tenants, so one compromised console can reach many customers.</p><p>- OpenEMR scale: researchers documented over 1,000 attacks from 12 IP addresses starting November 9, 2026. Eight OpenEMR flaws are chained, and versions before 8.5.0 (released October 26, 2026) are affected. Many instances are self-hosted and internet-exposed.</p><p>- OpenEMR chain, stages 1 and 2: attackers read sqlconf.php to steal database credentials, then use SQL injection (CVE-2026-124469, CVSS 9.4) to pull usernames and password hashes from the users_secure table. Arbitrary file read/write flaws (CVE-2026-124450, CVE-2026-124490, CVE-2026-124446) are then used to drop PHP web shells disguised as Smarty template cache files.</p><p>- OpenEMR chain, stage 3: command injection (CVE-2026-32238, CVSS 9.1) pulls down a multi-architecture implant covering amd64, arm64, i386, arm, mips and mipsle. It sets up five layers of persistence (systemd service, crontab, profile.d, bashrc/profile injection, XDG autostart) and installs an SSH backdoor. The remaining flaws in the set are CVE-2026-24849 (CVSS 9.9, arbitrary file read), CVE-2026-124488 (8.6, encounter form bypass) and CVE-2026-126443 (6.5, authentication bypass).</p><p>- Network IOCs from the report: primary C2 IP 179.43.189[.]122, plus C2 domains clarity-ms-analytics[.]com, wpengine-myloenergy[.]com, wpengine-parlaclinic[.]com and wpengine-gastro[.]org. The domains imitate legitimate service names, so don&#x27;t dismiss them as benign on appearance.</p><p>Takeaway: patching does not tell you whether you were already hit. On OpenEMR hosts, hunt for PHP web shells sitting in web-accessible directories and posing as Smarty cache files. Check authorized_keys for an SSH key with the comment &quot;crawler-fleet&quot;. Look for systemd-cache.service, /etc/profile.d/sysd-cache.sh, and unfamiliar XDG autostart entries, and check bashrc/profile and crontab for injected lines. Sweep network telemetry for the C2 IP and domains above. Preserve disk and memory before cleanup, then rotate database credentials and reset user passwords, since sqlconf.php and bcrypt hashes are known targets. For VSPC, upgrade to 9.3.0.35057 or later (KB4893), audit for unauthorized access to managed agent credentials, and review the backup infrastructure for signs of compromise. Treat every credential the console held as exposed if you ran a vulnerable build while it was internet-facing.</p><p>#DFIR_Radar</p><p><a href="https://orca.security/resources/blog/10-veeam-and-openemr-vulnerabilities-under-active-exploitation-in-multi-stage-attacks/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130060465828962435">View on X</a></p>]]></content:encoded>
+      <dc:creator>Orca Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130060465828962435</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2130060465828962435">DFIR Radar</source>
+      <pubDate>Mon, 07 Dec 2026 22:02:45 +0000</pubDate>
+      <guid isPermaLink="false">2130060465828962435</guid>
+    </item>
     <item>
       <title>ARTEX Intrusions: Noisy Signs Defenders Can Spot</title>
       <link>https://www.huntress.com/blog/detecting-artex-intrusions</link>
@@ -2237,20 +2263,6 @@ Takeaway: treat discovery, credential access, movement, collection, and relay se
       <source url="https://x.com/DFIR_Radar/status/2127931654320869723">DFIR Radar</source>
       <pubDate>Wed, 02 Dec 2026 01:03:36 +0000</pubDate>
       <guid isPermaLink="false">2127931654320869723</guid>
-    </item>
-    <item>
-      <title>Pushing the Boundaries of PPL: EDR Tampering via PPLhost</title>
-      <link>https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/</link>
-      <description>Unit 42's PPLhost PoC bypasses PPL with admin rights, downgrading service DLLs to dump LSASS and kill EDR. Hunt ServiceDll registry changes and svchost.exe launching from suspicious paths.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127916276966125932</description>
-      <content:encoded><![CDATA[<p>Unit 42&#x27;s PPLhost PoC bypasses PPL with admin rights, downgrading service DLLs to dump LSASS and kill EDR. Hunt ServiceDll registry changes and svchost.exe launching from suspicious paths.</p><p>#DFIR_Radar</p><p><a href="https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127916276966125932">View on X</a></p>]]></content:encoded>
-      <dc:creator>Unit 42</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2127916276966125932</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2127916276966125932">DFIR Radar</source>
-      <pubDate>Wed, 02 Dec 2026 00:02:30 +0000</pubDate>
-      <guid isPermaLink="false">2127916276966125932</guid>
     </item>
   </channel>
 </rss>
