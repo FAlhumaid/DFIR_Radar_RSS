@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 18:03:38 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:03:21 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</title>
+      <link>https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html</link>
+      <description>A human-guided LLM agent compromised Apereo CAS servers at three organizations between October 4 and 9, 2026, and stole about 9,000 TOTP seeds plus SSO signing material. CrowdStrike says each intrusion was faster and more complex than the last.
+
+- Targets and entry: a U.S. 🇺🇸 logistics company, a multinational insurance company, and a U.S. 🇺🇸 insurance company. The exact initial exploit was not directly observed, but evidence points to a Spring Expression Language (SpEL) injection flaw in Apereo CAS, patched in September 2026 with no CVE assigned. It allows unauthenticated command execution via a crafted theme header sent to the public login endpoint. Maintainers say you are affected if you simply run CAS, custom theme or not.
+
+- Post-exploitation: a reverse shell pulled down a custom Java toolkit for credential harvesting. The actor took about 9,000 TOTP seeds from the Oracle MFA database, along with Kerberos keytabs, SAML signing keys, and OAuth/JWT signing material. It also ran LDAP and Active Directory recon, searched mounted NFS for properties files, SQL dumps, and config files, and tried a vCenter login over the REST API. A Linux kernel LPE and container escape attempt via CVE-2026-52910 failed. This looks like initial access broker tradecraft, a typical ransomware precursor.
+
+- Persistence and tunneling: an attacker SSH key labeled root@blackfyre went into authorized_keys. The actor also used an SSH reverse tunnel and a Python TLS proxy in an attempt to tunnel out to 84.75.40[.]95. A cleanup command then killed processes, removed the key, and deleted the Python scripts, so the obvious artifacts may be gone.
+
+- Agentic speed: by the third intrusion, against a load-balanced three-node cluster, the actor reverse-engineered a proprietary encryption class in under six minutes using only tools already on the host. Activity came in bursts with 8 to 21 minute pauses, which CrowdStrike reads as a human steering at key stages. The clear command ran before major phase transitions in the first case, suggesting an operator watching a live terminal.
+
+- Attribution is open: no known actor is named. CrowdStrike suspects models such as dealignai/MiMo-V2.6-Flash-RL-UNCENSORED or Zhipu AI's GLM-5.3, given the command complexity and absence of refusal behavior. Some language artifacts suggest a Turkish-speaking operator, but working hours point to UTC+7 to UTC+10 (or UTC-8 to UTC-6), so treat that as weak.
+
+Takeaway: if you ran an unpatched CAS exposed to the internet, scope for compromise rather than waiting for a hit. Review requests to the public login endpoint for unusual theme header values. Check authorized_keys for root@blackfyre, and look for outbound connections to 84.75.40[.]95 or SSH and TLS tunnel activity from the CAS host. Because the actor cleaned up after itself, preserve what remains (shell history, process and network telemetry) before rebuilding. If the host was reachable, treat the TOTP seeds, keytabs, SAML signing keys, and OAuth/JWT signing material as stolen and rotate them, since stolen secrets outlive the patch. Hunt for LotL-style LDAP queries and NFS credential searches from the CAS host as lateral movement signals.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130015320467468774</description>
+      <content:encoded><![CDATA[<p>A human-guided LLM agent compromised Apereo CAS servers at three organizations between October 4 and 9, 2026, and stole about 9,000 TOTP seeds plus SSO signing material. CrowdStrike says each intrusion was faster and more complex than the last.</p><p>- Targets and entry: a U.S. 🇺🇸 logistics company, a multinational insurance company, and a U.S. 🇺🇸 insurance company. The exact initial exploit was not directly observed, but evidence points to a Spring Expression Language (SpEL) injection flaw in Apereo CAS, patched in September 2026 with no CVE assigned. It allows unauthenticated command execution via a crafted theme header sent to the public login endpoint. Maintainers say you are affected if you simply run CAS, custom theme or not.</p><p>- Post-exploitation: a reverse shell pulled down a custom Java toolkit for credential harvesting. The actor took about 9,000 TOTP seeds from the Oracle MFA database, along with Kerberos keytabs, SAML signing keys, and OAuth/JWT signing material. It also ran LDAP and Active Directory recon, searched mounted NFS for properties files, SQL dumps, and config files, and tried a vCenter login over the REST API. A Linux kernel LPE and container escape attempt via CVE-2026-52910 failed. This looks like initial access broker tradecraft, a typical ransomware precursor.</p><p>- Persistence and tunneling: an attacker SSH key labeled root@blackfyre went into authorized_keys. The actor also used an SSH reverse tunnel and a Python TLS proxy in an attempt to tunnel out to 84.75.40[.]95. A cleanup command then killed processes, removed the key, and deleted the Python scripts, so the obvious artifacts may be gone.</p><p>- Agentic speed: by the third intrusion, against a load-balanced three-node cluster, the actor reverse-engineered a proprietary encryption class in under six minutes using only tools already on the host. Activity came in bursts with 8 to 21 minute pauses, which CrowdStrike reads as a human steering at key stages. The clear command ran before major phase transitions in the first case, suggesting an operator watching a live terminal.</p><p>- Attribution is open: no known actor is named. CrowdStrike suspects models such as dealignai/MiMo-V2.6-Flash-RL-UNCENSORED or Zhipu AI&#x27;s GLM-5.3, given the command complexity and absence of refusal behavior. Some language artifacts suggest a Turkish-speaking operator, but working hours point to UTC+7 to UTC+10 (or UTC-8 to UTC-6), so treat that as weak.</p><p>Takeaway: if you ran an unpatched CAS exposed to the internet, scope for compromise rather than waiting for a hit. Review requests to the public login endpoint for unusual theme header values. Check authorized_keys for root@blackfyre, and look for outbound connections to 84.75.40[.]95 or SSH and TLS tunnel activity from the CAS host. Because the actor cleaned up after itself, preserve what remains (shell history, process and network telemetry) before rebuilding. If the host was reachable, treat the TOTP seeds, keytabs, SAML signing keys, and OAuth/JWT signing material as stolen and rotate them, since stolen secrets outlive the patch. Hunt for LotL-style LDAP queries and NFS credential searches from the CAS host as lateral movement signals.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130015320467468774">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130015320467468774</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2130015320467468774">DFIR Radar</source>
+      <pubDate>Mon, 07 Dec 2026 19:03:21 +0000</pubDate>
+      <guid isPermaLink="false">2130015320467468774</guid>
+    </item>
     <item>
       <title>Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem</title>
       <link>https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/</link>
@@ -2225,20 +2251,6 @@ Takeaway: Hunt endpoints for a scheduled task named RuntimeOptimizeService with 
       <source url="https://x.com/DFIR_Radar/status/2127856277934002517">DFIR Radar</source>
       <pubDate>Tue, 01 Dec 2026 20:04:05 +0000</pubDate>
       <guid isPermaLink="false">2127856277934002517</guid>
-    </item>
-    <item>
-      <title>SPN Validation</title>
-      <link>https://trustedsec.com/blog/spn-validation</link>
-      <description>TrustedSec explains SMB server SPN target name validation: forged host/ tickets get STATUS_ACCESS_DENIED when SmbServerNameHardeningLevel is 1 or 2. Review Event ID 551 in Microsoft-Windows-SMBServer/Security for the SPN sent.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2127825687788826960</description>
-      <content:encoded><![CDATA[<p>TrustedSec explains SMB server SPN target name validation: forged host/ tickets get STATUS_ACCESS_DENIED when SmbServerNameHardeningLevel is 1 or 2. Review Event ID 551 in Microsoft-Windows-SMBServer/Security for the SPN sent.</p><p>#DFIR_Radar</p><p><a href="https://trustedsec.com/blog/spn-validation">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2127825687788826960">View on X</a></p>]]></content:encoded>
-      <dc:creator>TrustedSec</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2127825687788826960</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2127825687788826960">DFIR Radar</source>
-      <pubDate>Tue, 01 Dec 2026 18:02:32 +0000</pubDate>
-      <guid isPermaLink="false">2127825687788826960</guid>
     </item>
   </channel>
 </rss>
