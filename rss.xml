@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 02:02:34 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:02:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>HashiCorp GitHub Breach Reportedly Exposes Production Signing Keys, Threatening Terraform and Vault Supply Chain</title>
+      <link>https://orca.security/resources/blog/hashicorp-github-breach-reportedly-exposes-production-signing-keys-threatening-terraform-and-vault-supply-chain/</link>
+      <description>Two hijacked HashiCorp bot accounts pushed malicious branches into at least 12 repos, reportedly leaking signing keys via encoded Actions logs. Hunt egress to 32.197.127[.]15 and pin exact versions.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130135844879040675</description>
+      <content:encoded><![CDATA[<p>Two hijacked HashiCorp bot accounts pushed malicious branches into at least 12 repos, reportedly leaking signing keys via encoded Actions logs. Hunt egress to 32.197.127[.]15 and pin exact versions.</p><p>#DFIR_Radar</p><p><a href="https://orca.security/resources/blog/hashicorp-github-breach-reportedly-exposes-production-signing-keys-threatening-terraform-and-vault-supply-chain/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130135844879040675">View on X</a></p>]]></content:encoded>
+      <dc:creator>Orca Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130135844879040675</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2130135844879040675">DFIR Radar</source>
+      <pubDate>Tue, 08 Dec 2026 03:02:16 +0000</pubDate>
+      <guid isPermaLink="false">2130135844879040675</guid>
+    </item>
     <item>
       <title>Kimsuky Attacks Targeting Japanese Organizations in 2026</title>
       <link>https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html</link>
@@ -2239,39 +2253,6 @@ Takeaway: scope by behavior, not just indicators. Reconstruct the timeline from 
       <source url="https://x.com/DFIR_Radar/status/2128037426673090849">DFIR Radar</source>
       <pubDate>Wed, 02 Dec 2026 08:03:54 +0000</pubDate>
       <guid isPermaLink="false">2128037426673090849</guid>
-    </item>
-    <item>
-      <title>Inside A Brazilian Telegram Shop Selling Stolen Cards From The World’s Top Bank’s Customers</title>
-      <link>https://www.cloudsek.com/blog/brazilian-telegram-marketplace-35000-stolen-payment-cards-top-banks</link>
-      <description>An exposed server handed CloudSEK the full backend of a Portuguese-language Telegram carding shop. It held 35,285 stolen cards, about 7,000 account logins, and a PIX payment flow that bills every top-up to a random real Brazilian 🇧🇷, so the money trail never points at the buyer.
-
-- Shop design: Buyers never see a website. A Pyrogram bot handles browsing, top-ups, purchases, refunds and support, and a middleware (bot1_active / bot2_active) forces every customer onto a mirrored backup bot as well. Of 8,009 users, 3,002 were active on the backup. The full SQLite database (main.db plus the -shm and -wal files) is uploaded to a private Telegram channel every 28800 seconds, so the shop can be rebuilt on a new server. Sudoers get eval, !exec and !sql handlers that run code on the live host. Sales records go back to January 2025. The operator also ran a second shop brand and a separate card-checker bot, all reporting payments to one finance database.
-
-- Product and fraud enablement: Most stock was Brazilian 🇧🇷 (about 21,400 cards), then the US 🇺🇸 (about 9,500). Cards uploaded with a placeholder CVV get a random invented one, and the advertised "live only" check was switched off. Missing holder names are filled with a random real name and CPF from a 22,116-record list. The checker appends the card to a URL and calls it live or dead by a substring match on the reply. The shop holds 39 genuine card statements as PDFs named faturas/{card number}.pdf, sold for R$2 each. 38 carry a complete boleto payment slip. Combined with the identity record, that is everything needed for a fake-bill scam against the cardholder. The bot sells statements but also contains code to generate or edit boletos, and CloudSEK says it observed a fraudulent boleto being sent.
-
-- PIX laundering: Each top-up charge is raised in the name of a person drawn from a shuffled 597,641-record pessoas.json file. Ten PIX providers are coded in, with live API credentials for five. DetSegPay and MisticPay saw real money. CloudSEK says the providers are abused third parties, with no evidence of complicity. The MisticPay-to-USDT auto-sweep was switched off at the end of July 2026, and a manual option paying a named individual's PIX key looks like a money mule.
-
-- Cash-out and on-chain trail: The auto_withdraw log shows fixed R$500-odd sweeps minutes apart to BNB Smart Chain USDT wallets. 462 succeeded, totalling R$244,885 to three wallets. Tracing the four configured wallets showed one unattributed funding cluster sending about US 🇺🇸$87,000 to them. Wallets A and B did most of the work, with about 2,600 and 2,200 transactions. B was active from December 2025 to at least 18 November 2026. C and D were short-lived in late July and early August 2026. None holds a meaningful balance, so they are pass-through. Some exits touched two services that were later sanctioned. CloudSEK infers one controller but has not named an individual, and assesses with high confidence that the operator is based in LATAM.
-
-IOCs from the report:
-app.detsegpay[.]com (PIX pay-in)
-api.misticpay[.]com (PIX pay-in, USDT cash-out)
-hero-sms[.]com (resold SMS numbers)
-0x3524d310Eb0f80812117302cD5FA2d90d2503ACe
-0x991A4d861750FFfaC639902C603A9B76b14B89f1
-0xa373cb176FEC276A0d403Fc6963d85feE481dce4
-0x97d2f35608B8215A841AC7B1ED475EABcED2069C (configured for later sweeps)
-
-Takeaway: the report ties each control to a trace. PIX providers should flag merchant accounts where the payer on many charges does not match the account that actually pays, and where payer CPFs rotate at small amounts. Gateways should treat bursts of small or zero-value authorisations and repeated declines followed by a success as card testing. Platforms should watch for new-device logins reusing session cookies and for bursts of new accounts verified by virtual SMS numbers. Card issuers should not verify callers on bill amount, due date or limit alone. The wallets and domains above are in the report for retro-hunting. CloudSEK notified the affected banks before publication.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128021982965031198</description>
-      <content:encoded><![CDATA[<p>An exposed server handed CloudSEK the full backend of a Portuguese-language Telegram carding shop. It held 35,285 stolen cards, about 7,000 account logins, and a PIX payment flow that bills every top-up to a random real Brazilian 🇧🇷, so the money trail never points at the buyer.</p><p>- Shop design: Buyers never see a website. A Pyrogram bot handles browsing, top-ups, purchases, refunds and support, and a middleware (bot1_active / bot2_active) forces every customer onto a mirrored backup bot as well. Of 8,009 users, 3,002 were active on the backup. The full SQLite database (main.db plus the -shm and -wal files) is uploaded to a private Telegram channel every 28800 seconds, so the shop can be rebuilt on a new server. Sudoers get eval, !exec and !sql handlers that run code on the live host. Sales records go back to January 2025. The operator also ran a second shop brand and a separate card-checker bot, all reporting payments to one finance database.</p><p>- Product and fraud enablement: Most stock was Brazilian 🇧🇷 (about 21,400 cards), then the US 🇺🇸 (about 9,500). Cards uploaded with a placeholder CVV get a random invented one, and the advertised &quot;live only&quot; check was switched off. Missing holder names are filled with a random real name and CPF from a 22,116-record list. The checker appends the card to a URL and calls it live or dead by a substring match on the reply. The shop holds 39 genuine card statements as PDFs named faturas/{card number}.pdf, sold for R$2 each. 38 carry a complete boleto payment slip. Combined with the identity record, that is everything needed for a fake-bill scam against the cardholder. The bot sells statements but also contains code to generate or edit boletos, and CloudSEK says it observed a fraudulent boleto being sent.</p><p>- PIX laundering: Each top-up charge is raised in the name of a person drawn from a shuffled 597,641-record pessoas.json file. Ten PIX providers are coded in, with live API credentials for five. DetSegPay and MisticPay saw real money. CloudSEK says the providers are abused third parties, with no evidence of complicity. The MisticPay-to-USDT auto-sweep was switched off at the end of July 2026, and a manual option paying a named individual&#x27;s PIX key looks like a money mule.</p><p>- Cash-out and on-chain trail: The auto_withdraw log shows fixed R$500-odd sweeps minutes apart to BNB Smart Chain USDT wallets. 462 succeeded, totalling R$244,885 to three wallets. Tracing the four configured wallets showed one unattributed funding cluster sending about US 🇺🇸$87,000 to them. Wallets A and B did most of the work, with about 2,600 and 2,200 transactions. B was active from December 2025 to at least 18 November 2026. C and D were short-lived in late July and early August 2026. None holds a meaningful balance, so they are pass-through. Some exits touched two services that were later sanctioned. CloudSEK infers one controller but has not named an individual, and assesses with high confidence that the operator is based in LATAM.</p><p>IOCs from the report:<br>app.detsegpay[.]com (PIX pay-in)<br>api.misticpay[.]com (PIX pay-in, USDT cash-out)<br>hero-sms[.]com (resold SMS numbers)<br>0x3524d310Eb0f80812117302cD5FA2d90d2503ACe<br>0x991A4d861750FFfaC639902C603A9B76b14B89f1<br>0xa373cb176FEC276A0d403Fc6963d85feE481dce4<br>0x97d2f35608B8215A841AC7B1ED475EABcED2069C (configured for later sweeps)</p><p>Takeaway: the report ties each control to a trace. PIX providers should flag merchant accounts where the payer on many charges does not match the account that actually pays, and where payer CPFs rotate at small amounts. Gateways should treat bursts of small or zero-value authorisations and repeated declines followed by a success as card testing. Platforms should watch for new-device logins reusing session cookies and for bursts of new accounts verified by virtual SMS numbers. Card issuers should not verify callers on bill amount, due date or limit alone. The wallets and domains above are in the report for retro-hunting. CloudSEK notified the affected banks before publication.</p><p>#DFIR_Radar</p><p><a href="https://www.cloudsek.com/blog/brazilian-telegram-marketplace-35000-stolen-payment-cards-top-banks">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128021982965031198">View on X</a></p>]]></content:encoded>
-      <dc:creator>CloudSEK</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128021982965031198</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2128021982965031198">DFIR Radar</source>
-      <pubDate>Wed, 02 Dec 2026 07:02:32 +0000</pubDate>
-      <guid isPermaLink="false">2128021982965031198</guid>
     </item>
   </channel>
 </rss>
