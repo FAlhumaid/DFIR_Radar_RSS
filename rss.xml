@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 23:02:34 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:02:32 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>ExtendThemes supply chain attack creates rogue WordPress admins</title>
+      <link>https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/</link>
+      <description>Poisoned ExtendThemes plugin notification feeds ran JavaScript in admin browsers, creating rogue admins and a fake WP Object Cache Extension plugin on Kubio. Hunt access logs for 404s to /wp-admin/x.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130452997880643931</description>
+      <content:encoded><![CDATA[<p>Poisoned ExtendThemes plugin notification feeds ran JavaScript in admin browsers, creating rogue admins and a fake WP Object Cache Extension plugin on Kubio. Hunt access logs for 404s to /wp-admin/x.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130452997880643931">View on X</a></p>]]></content:encoded>
+      <dc:creator>Bleeping Computer</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130452997880643931</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2130452997880643931">DFIR Radar</source>
+      <pubDate>Wed, 09 Dec 2026 00:02:32 +0000</pubDate>
+      <guid isPermaLink="false">2130452997880643931</guid>
+    </item>
     <item>
       <title>AI-assisted hackers stole auth secrets in Apereo CAS attacks</title>
       <link>https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/</link>
@@ -2183,34 +2197,6 @@ Takeaway: a rule that stops firing is a coverage gap, not good news. Run a recur
       <source url="https://x.com/DFIR_Radar/status/2128218716571844942">DFIR Radar</source>
       <pubDate>Wed, 02 Dec 2026 20:04:18 +0000</pubDate>
       <guid isPermaLink="false">2128218716571844942</guid>
-    </item>
-    <item>
-      <title>Untrusted Email to Browser Authority: Calendar Forgery and Stored XSS in Zimbra (Part 2)</title>
-      <link>https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2</link>
-      <description>Unauthenticated email can forge Zimbra calendars and fire stored XSS in Classic and Modern webmail, then plant a loginAs grant that survives password resets. Rapid7's Part 2 covers nine CVEs, and the PoCs are public.
-
-- Calendar forgery (CVE-2026-93627, CVE-2026-93628, CVE-2026-93629, CVSS 5.3 each, no public fix listed) happens at delivery, before the recipient opens anything. LMTP delivery carries no authenticated account, so the permission check sees a null user and passes. The organizer check compares calendar data, not the email sender. A forged METHOD:CANCEL or REQUEST with the copied UID, organizer and a SEQUENCE at or above the stored value alters only the victim's copy. A forged REPLY drops the sender, so any attendee's PARTSTAT can be overwritten. Phantom meetings need only the default auto-add setting.
-
-- Four stored XSS flaws, each CVSS 9.3 Critical. CVE-2026-93647: HTML in the quoted local part of the From address on a METHOD:COUNTER message runs when the recipient selects it in Classic. CVE-2026-93648: HTML in the organizer address runs when the recipient clicks Propose New Time. CVE-2026-93641 and CVE-2026-93642: forged xml/x-zimbra-share parts run in Classic and Modern when the recipient clicks Accept Share. No real share, event or valid account ID is needed. The Classic and calendar example payloads are img onerror tags at attacker[.]example. The Modern one is an iframe srcdoc in the grantor name. Fixed in ZCS 10.1.21 except CVE-2026-93648.
-
-- Once script runs, it reads the CSRF token and drives SOAP as the victim. SearchRequest and GetMsgRequest read mail. SendMsgRequest sends from the real account. MsgActionRequest hides evidence. ModifyFilterRulesRequest installs a server-side filter that keeps copying mail after the session ends. FolderActionRequest shares folders with the attacker. HttpOnly on ZM_AUTH_TOKEN does not help, because the browser attaches it to same-origin requests.
-
-- Persistence: CVE-2026-50054 (CVSS 8.1) let XSS grant loginAs to an attacker-controlled local account. ZCS 10.1.20 blocked it only in GrantRightsRequest. CVE-2026-137843 (CVSS 8.1, no public fix listed) is the same unrestricted lookup in GrantPermissionRequest. The grant lives in LDAP, the Classic Delegates list showed nothing, and a password change or session revocation does not remove it.
-
-- ZCS 10.1.22, released December 2, only updates NGINX. The remaining calendar, Scheduler and legacy delegation flaws are still open. Upgrading also does not remove grants created earlier.
-
-Takeaway: Preserve delivered messages with their MIME parts. Compare RFC From, METHOD, UID, SEQUENCE, ORGANIZER and ATTENDEE, plus the SMTP AUTH account where used, since the From header is unreliable when a compromised internal account submitted the mail. Decode xml/x-zimbra-share parts and check grantor, grantee and link IDs against real shares. HTML metacharacters in grantor fields are suspicious on their own. A markup-bearing quoted From on a COUNTER, or in a REQUEST organizer, directly indicates CVE-2026-93647 or CVE-2026-93648.
-
-Hunt stored grants as the zimbra user: /opt/zimbra/bin/zmprov -l sa '(zimbraACE=*loginAs)'. Then run zmprov -l ga on each account for zimbraACE, resolve the grantee UUID and compare it to approved delegations. Also review Sieve rules. A stored grant is stronger evidence than a loginAs string in an HTTP body, which can be encoded around. Rapid7's tracker has the full query, example output and log search.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128203337413865482</description>
-      <content:encoded><![CDATA[<p>Unauthenticated email can forge Zimbra calendars and fire stored XSS in Classic and Modern webmail, then plant a loginAs grant that survives password resets. Rapid7&#x27;s Part 2 covers nine CVEs, and the PoCs are public.</p><p>- Calendar forgery (CVE-2026-93627, CVE-2026-93628, CVE-2026-93629, CVSS 5.3 each, no public fix listed) happens at delivery, before the recipient opens anything. LMTP delivery carries no authenticated account, so the permission check sees a null user and passes. The organizer check compares calendar data, not the email sender. A forged METHOD:CANCEL or REQUEST with the copied UID, organizer and a SEQUENCE at or above the stored value alters only the victim&#x27;s copy. A forged REPLY drops the sender, so any attendee&#x27;s PARTSTAT can be overwritten. Phantom meetings need only the default auto-add setting.</p><p>- Four stored XSS flaws, each CVSS 9.3 Critical. CVE-2026-93647: HTML in the quoted local part of the From address on a METHOD:COUNTER message runs when the recipient selects it in Classic. CVE-2026-93648: HTML in the organizer address runs when the recipient clicks Propose New Time. CVE-2026-93641 and CVE-2026-93642: forged xml/x-zimbra-share parts run in Classic and Modern when the recipient clicks Accept Share. No real share, event or valid account ID is needed. The Classic and calendar example payloads are img onerror tags at attacker[.]example. The Modern one is an iframe srcdoc in the grantor name. Fixed in ZCS 10.1.21 except CVE-2026-93648.</p><p>- Once script runs, it reads the CSRF token and drives SOAP as the victim. SearchRequest and GetMsgRequest read mail. SendMsgRequest sends from the real account. MsgActionRequest hides evidence. ModifyFilterRulesRequest installs a server-side filter that keeps copying mail after the session ends. FolderActionRequest shares folders with the attacker. HttpOnly on ZM_AUTH_TOKEN does not help, because the browser attaches it to same-origin requests.</p><p>- Persistence: CVE-2026-50054 (CVSS 8.1) let XSS grant loginAs to an attacker-controlled local account. ZCS 10.1.20 blocked it only in GrantRightsRequest. CVE-2026-137843 (CVSS 8.1, no public fix listed) is the same unrestricted lookup in GrantPermissionRequest. The grant lives in LDAP, the Classic Delegates list showed nothing, and a password change or session revocation does not remove it.</p><p>- ZCS 10.1.22, released December 2, only updates NGINX. The remaining calendar, Scheduler and legacy delegation flaws are still open. Upgrading also does not remove grants created earlier.</p><p>Takeaway: Preserve delivered messages with their MIME parts. Compare RFC From, METHOD, UID, SEQUENCE, ORGANIZER and ATTENDEE, plus the SMTP AUTH account where used, since the From header is unreliable when a compromised internal account submitted the mail. Decode xml/x-zimbra-share parts and check grantor, grantee and link IDs against real shares. HTML metacharacters in grantor fields are suspicious on their own. A markup-bearing quoted From on a COUNTER, or in a REQUEST organizer, directly indicates CVE-2026-93647 or CVE-2026-93648.</p><p>Hunt stored grants as the zimbra user: /opt/zimbra/bin/zmprov -l sa &#x27;(zimbraACE=*loginAs)&#x27;. Then run zmprov -l ga on each account for zimbraACE, resolve the grantee UUID and compare it to approved delegations. Also review Sieve rules. A stored grant is stronger evidence than a loginAs string in an HTTP body, which can be encoded around. Rapid7&#x27;s tracker has the full query, example output and log search.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128203337413865482">View on X</a></p>]]></content:encoded>
-      <dc:creator>Rapid7 Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128203337413865482</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2128203337413865482">DFIR Radar</source>
-      <pubDate>Wed, 02 Dec 2026 19:03:11 +0000</pubDate>
-      <guid isPermaLink="false">2128203337413865482</guid>
     </item>
   </channel>
 </rss>
