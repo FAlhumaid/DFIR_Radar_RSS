@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:02:32 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 01:02:22 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>New macOS malware hides remote access behind virtual display</title>
+      <link>https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/</link>
+      <description>LawfulRAT, a Rust macOS stealer posing as TradingView, hides remote browser control on an invisible virtual display. Hunt com[.]apple.updateservice/core, .zshrc edits, and global Git hooks for persistence.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130468057357459626</description>
+      <content:encoded><![CDATA[<p>LawfulRAT, a Rust macOS stealer posing as TradingView, hides remote browser control on an invisible virtual display. Hunt com[.]apple.updateservice/core, .zshrc edits, and global Git hooks for persistence.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130468057357459626">View on X</a></p>]]></content:encoded>
+      <dc:creator>Bleeping Computer</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130468057357459626</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2130468057357459626">DFIR Radar</source>
+      <pubDate>Wed, 09 Dec 2026 01:02:22 +0000</pubDate>
+      <guid isPermaLink="false">2130468057357459626</guid>
+    </item>
     <item>
       <title>ExtendThemes supply chain attack creates rogue WordPress admins</title>
       <link>https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/</link>
@@ -2169,34 +2183,6 @@ Takeaway: review new packages together with the dependencies they pull in, and t
       <source url="https://x.com/DFIR_Radar/status/2128233388595380649">DFIR Radar</source>
       <pubDate>Wed, 02 Dec 2026 21:02:36 +0000</pubDate>
       <guid isPermaLink="false">2128233388595380649</guid>
-    </item>
-    <item>
-      <title>94% noise and 20 silent rules: What our first automated detection tuning run found</title>
-      <link>https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows</link>
-      <description>Elastic's detection team added a weekly automated workflow alongside its click-to-request tuning button that scores every rule on noise, volume and silence. Its first run found 94%+ noise rates, 145%+ surges, and 20 silent rules.
-
-The old model had analysts press an "Open tuning request?" toggle inside a Kibana case. By then, someone had already burned triage time on a rule that should have been tuned. The new workflow finds those rules first and posts a prioritized Slack digest before the Thursday loud-rule review.
-
-- Scoring tiers: Tier 1 is a noise rate of 70% or more with at least 10 closed alerts in 90 days (immediate tuning). Tier 2 is 50% to 69% (routine review). Tier 3 is volume growth over 25%, or high volume with no false positive data. Separate sections cover rules with active execution errors, warnings or partial failures, and "broken" rules that are silent 45+ days with a non-OK execution status or no longer exist in the detection engine. Low-severity alerts and rules tagged SEND_TO_DEV (still in validation) are excluded, so the digest reflects what analysts actually see.
-
-- Data collection: five ES|QL queries run against closed-alert data (the report uses a placeholder for the index name). They cover FP/noise rate over 90 days, alert volume for the last 30 days versus the prior 60 (two queries, since ES|QL can't split one aggregation across two windows), and silent rules (the 30 most recently silent, plus a separate total count so the digest says how many weren't evaluated). Two calls to /api/detection_engine/rules/_find pull rules in error, warning or partial-failure state in the last 24 hours (up to 100) and the 50 most recently updated rules. Query gotchas: ES|QL has no COUNT_IF, and integer division truncates, so multiply by 100 before dividing.
-
-- Silence as evidence: a rule absent from the health results is healthy but quiet, while one present is actively broken. A silent rule that no longer exists in the engine was likely deleted or renamed. The report names broken data pipelines, field schema changes and obsolete rule logic as causes of silence. Errors like "Unable to find matching indices" are mapped to specific fixes, and three or more rules failing with authentication errors at once get reported as one possible auth-key incident, not a list.
-
-- Guarding against stale data: a Tier 1 rule that was recently modified gets a ⏳ flag and a softer recommendation, because the 90-day window may not reflect the fix. A Tier 1 rule whose 30-day volume fell below 25% of the prior daily average gets a flag noting an existing fix appears to be working.
-
-- First run: every rule in the FP dataset had a noise rate of 94% or higher. Two Kibana operational monitoring rules surged by more than 145% over the prior 30 days. Twenty rules had fired nothing for 46 to 50 days. The workflow runs every seven days in under 10 minutes, using an ai.agent step because the converse endpoint's roughly 5-minute timeout was exceeded. The digest goes out as two Slack messages, because one long message got fragmented into dozens of pieces by the connector.
-
-Takeaway: a rule that stops firing is a coverage gap, not good news. Run a recurring check that pairs "no alerts in N days" with each rule's last execution status and whether its source index and fields still exist. Cross-check noisy rules against their last-modified time before disabling anything. The report includes the YAML for the rule-health and recent-updates steps, plus part of the digest prompt. It lists no IOCs or detection rule text.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128218716571844942</description>
-      <content:encoded><![CDATA[<p>Elastic&#x27;s detection team added a weekly automated workflow alongside its click-to-request tuning button that scores every rule on noise, volume and silence. Its first run found 94%+ noise rates, 145%+ surges, and 20 silent rules.</p><p>The old model had analysts press an &quot;Open tuning request?&quot; toggle inside a Kibana case. By then, someone had already burned triage time on a rule that should have been tuned. The new workflow finds those rules first and posts a prioritized Slack digest before the Thursday loud-rule review.</p><p>- Scoring tiers: Tier 1 is a noise rate of 70% or more with at least 10 closed alerts in 90 days (immediate tuning). Tier 2 is 50% to 69% (routine review). Tier 3 is volume growth over 25%, or high volume with no false positive data. Separate sections cover rules with active execution errors, warnings or partial failures, and &quot;broken&quot; rules that are silent 45+ days with a non-OK execution status or no longer exist in the detection engine. Low-severity alerts and rules tagged SEND_TO_DEV (still in validation) are excluded, so the digest reflects what analysts actually see.</p><p>- Data collection: five ES|QL queries run against closed-alert data (the report uses a placeholder for the index name). They cover FP/noise rate over 90 days, alert volume for the last 30 days versus the prior 60 (two queries, since ES|QL can&#x27;t split one aggregation across two windows), and silent rules (the 30 most recently silent, plus a separate total count so the digest says how many weren&#x27;t evaluated). Two calls to /api/detection_engine/rules/_find pull rules in error, warning or partial-failure state in the last 24 hours (up to 100) and the 50 most recently updated rules. Query gotchas: ES|QL has no COUNT_IF, and integer division truncates, so multiply by 100 before dividing.</p><p>- Silence as evidence: a rule absent from the health results is healthy but quiet, while one present is actively broken. A silent rule that no longer exists in the engine was likely deleted or renamed. The report names broken data pipelines, field schema changes and obsolete rule logic as causes of silence. Errors like &quot;Unable to find matching indices&quot; are mapped to specific fixes, and three or more rules failing with authentication errors at once get reported as one possible auth-key incident, not a list.</p><p>- Guarding against stale data: a Tier 1 rule that was recently modified gets a ⏳ flag and a softer recommendation, because the 90-day window may not reflect the fix. A Tier 1 rule whose 30-day volume fell below 25% of the prior daily average gets a flag noting an existing fix appears to be working.</p><p>- First run: every rule in the FP dataset had a noise rate of 94% or higher. Two Kibana operational monitoring rules surged by more than 145% over the prior 30 days. Twenty rules had fired nothing for 46 to 50 days. The workflow runs every seven days in under 10 minutes, using an ai.agent step because the converse endpoint&#x27;s roughly 5-minute timeout was exceeded. The digest goes out as two Slack messages, because one long message got fragmented into dozens of pieces by the connector.</p><p>Takeaway: a rule that stops firing is a coverage gap, not good news. Run a recurring check that pairs &quot;no alerts in N days&quot; with each rule&#x27;s last execution status and whether its source index and fields still exist. Cross-check noisy rules against their last-modified time before disabling anything. The report includes the YAML for the rule-health and recent-updates steps, plus part of the digest prompt. It lists no IOCs or detection rule text.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128218716571844942">View on X</a></p>]]></content:encoded>
-      <dc:creator>Elastic Security Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128218716571844942</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2128218716571844942">DFIR Radar</source>
-      <pubDate>Wed, 02 Dec 2026 20:04:18 +0000</pubDate>
-      <guid isPermaLink="false">2128218716571844942</guid>
     </item>
   </channel>
 </rss>
