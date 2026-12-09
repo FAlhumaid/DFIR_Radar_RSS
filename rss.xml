@@ -5,8 +5,39 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:02:53 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:03:30 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CVE-2026-142748: NemesIIS ASP.NET Unauthenticated RCE Explained</title>
+      <link>https://www.picussecurity.com/resource/blog/cve-2026-142748-nemesiis-asp-net-unauthenticated-rce-explained</link>
+      <description>NemesIIS (CVE-2026-142748, CVSS 3.1 9.8) gives an unauthenticated attacker code execution on IIS servers running ASP.NET with one HTTP request. Microsoft patched it December 8, 2026, and in-the-wild exploitation was reported late on December 9.
+
+Exploitation status: CISA saw no exploitation at disclosure and the CVE was not in KEV as of December 9. Since then the researchers have published full technical details and a public PoC, and their write-up says a monitoring service recorded exploitation late on December 9. Treat it as actively exploited.
+
+- Three logic flaws chain together. First, a legacy path traversal: System[.]IO.Path.LegacyNormalizePath collapses three or more dots into "..", and padding the path past 259 characters slips past the IsSuspiciousPhysicalPath check. Second, a stale savedQuery pointer in aspnet_filter.dll (cookieless session handling) moves part of the query string into the path, which smuggles a colon past validation and removes the 260-character URL limit. Third, VB.NET code injection: the code generator writes the file name into an ExternalSource pragma unescaped, and curly quotes (%E2%80%9C, %E2%80%9D) plus the U+2028 line separator (%E2%80%A8) let the attacker close the pragma and add statements.
+
+- No custom page needed. The chain targets default.aspx in an x86_netfx4-aspnet_webadmin_... folder under C:\Windows\WinSxS. It has no Language declaration, so ASP.NET compiles it as VB.NET. The injected code sits in a Shared Sub New, which runs before the request dies with "Cannot use a leading .. to exit above the top directory". The researchers' demo only added an X-Marker response header on stock IIS 10. Real payloads would run as the IIS worker process identity.
+
+- Scope is wide. Affected: .NET Framework 3.5 and 4.6.2 through 4.8.1 on Windows Server 2016 through 2025 and various Windows 10 and 11 releases. Legacy path handling, on by default for apps targeting versions older than 4.6.2, is currently believed to be required. Exchange allowed unauthenticated execution in testing, while SharePoint needed an account with content edit rights. ASP.NET Core, .NET 5+, and App Service on Linux are not affected. The researchers say the range starts at Windows Server 2012, yet no update is listed for 2012 or 2012 R2, so treat those as potentially exposed.
+
+- Hunt IIS logs and network traffic for the published request markers:
+ (X( or (S( cookieless tokens at the start of the path
+ /.../ three-dot segments
+ %E2%80%9C, %E2%80%9D and %E2%80%A8 in the path
+ a ..? sequence followed by \..\ in what looks like the query string
+ requests referencing Windows/WinSxS or aspnet_webadmin
+
+Takeaway: patch and restart, then verify the .NET Framework component package KBs, not the offering KB that Windows Update shows, which is not expected to appear as installed. Fixed builds are 4.8.4813.0 for 4.8, 4.8.9366.0 for 4.8.1, and 4.7.4152.0 for 4.6.2 through 4.7.2. Update third-party ASP.NET apps too, and rebuild custom Windows containers. Microsoft published custom Azure WAF rules as a stopgap only. For anything that was exposed before patching, search IIS logs back to disclosure for the markers above, and scope any hit by what the worker process identity could reach.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130589138533646816</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748, CVSS 3.1 9.8) gives an unauthenticated attacker code execution on IIS servers running ASP.NET with one HTTP request. Microsoft patched it December 8, 2026, and in-the-wild exploitation was reported late on December 9.</p><p>Exploitation status: CISA saw no exploitation at disclosure and the CVE was not in KEV as of December 9. Since then the researchers have published full technical details and a public PoC, and their write-up says a monitoring service recorded exploitation late on December 9. Treat it as actively exploited.</p><p>- Three logic flaws chain together. First, a legacy path traversal: System[.]IO.Path.LegacyNormalizePath collapses three or more dots into &quot;..&quot;, and padding the path past 259 characters slips past the IsSuspiciousPhysicalPath check. Second, a stale savedQuery pointer in aspnet_filter.dll (cookieless session handling) moves part of the query string into the path, which smuggles a colon past validation and removes the 260-character URL limit. Third, VB.NET code injection: the code generator writes the file name into an ExternalSource pragma unescaped, and curly quotes (%E2%80%9C, %E2%80%9D) plus the U+2028 line separator (%E2%80%A8) let the attacker close the pragma and add statements.</p><p>- No custom page needed. The chain targets default.aspx in an x86_netfx4-aspnet_webadmin_... folder under C:\Windows\WinSxS. It has no Language declaration, so ASP.NET compiles it as VB.NET. The injected code sits in a Shared Sub New, which runs before the request dies with &quot;Cannot use a leading .. to exit above the top directory&quot;. The researchers&#x27; demo only added an X-Marker response header on stock IIS 10. Real payloads would run as the IIS worker process identity.</p><p>- Scope is wide. Affected: .NET Framework 3.5 and 4.6.2 through 4.8.1 on Windows Server 2016 through 2025 and various Windows 10 and 11 releases. Legacy path handling, on by default for apps targeting versions older than 4.6.2, is currently believed to be required. Exchange allowed unauthenticated execution in testing, while SharePoint needed an account with content edit rights. ASP.NET Core, .NET 5+, and App Service on Linux are not affected. The researchers say the range starts at Windows Server 2012, yet no update is listed for 2012 or 2012 R2, so treat those as potentially exposed.</p><p>- Hunt IIS logs and network traffic for the published request markers:<br> (X( or (S( cookieless tokens at the start of the path<br> /.../ three-dot segments<br> %E2%80%9C, %E2%80%9D and %E2%80%A8 in the path<br> a ..? sequence followed by \..\ in what looks like the query string<br> requests referencing Windows/WinSxS or aspnet_webadmin</p><p>Takeaway: patch and restart, then verify the .NET Framework component package KBs, not the offering KB that Windows Update shows, which is not expected to appear as installed. Fixed builds are 4.8.4813.0 for 4.8, 4.8.9366.0 for 4.8.1, and 4.7.4152.0 for 4.6.2 through 4.7.2. Update third-party ASP.NET apps too, and rebuild custom Windows containers. Microsoft published custom Azure WAF rules as a stopgap only. For anything that was exposed before patching, search IIS logs back to disclosure for the markers above, and scope any hit by what the worker process identity could reach.</p><p>#DFIR_Radar</p><p><a href="https://www.picussecurity.com/resource/blog/cve-2026-142748-nemesiis-asp-net-unauthenticated-rce-explained">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130589138533646816">View on X</a></p>]]></content:encoded>
+      <dc:creator>Picus Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130589138533646816</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2130589138533646816">DFIR Radar</source>
+      <pubDate>Wed, 09 Dec 2026 09:03:30 +0000</pubDate>
+      <guid isPermaLink="false">2130589138533646816</guid>
+    </item>
     <item>
       <title>NemesIIS: The Path to RCE in Microsoft IIS</title>
       <link>https://www.slcyber.io/research/nemesiis-writeup</link>
@@ -2155,20 +2186,6 @@ Takeaway: hunt web server process lineage for sh -c with large Base64 blobs, ===
       <source url="https://x.com/DFIR_Radar/status/2128293764875599982">DFIR Radar</source>
       <pubDate>Thu, 03 Dec 2026 01:02:30 +0000</pubDate>
       <guid isPermaLink="false">2128293764875599982</guid>
-    </item>
-    <item>
-      <title>RubyGems Is No Longer Sitting Out: The 2026 Almanac of Malicious Gems</title>
-      <link>https://www.reversinglabs.com/blog/rubygems-is-no-longer-sitting-out-the-2026-almanac-of-malicious-gems</link>
-      <description>A Shai-Hulud-style worm reached RubyGems via strutil-core 1.0.1, whose fake extconf.rb fetches Bun at install and exfiltrates credentials to paleasbest[.]top. Inspect extconf.rb in new gems and rotate exposed secrets.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128278707144114673</description>
-      <content:encoded><![CDATA[<p>A Shai-Hulud-style worm reached RubyGems via strutil-core 1.0.1, whose fake extconf.rb fetches Bun at install and exfiltrates credentials to paleasbest[.]top. Inspect extconf.rb in new gems and rotate exposed secrets.</p><p>#DFIR_Radar</p><p><a href="https://www.reversinglabs.com/blog/rubygems-is-no-longer-sitting-out-the-2026-almanac-of-malicious-gems">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128278707144114673">View on X</a></p>]]></content:encoded>
-      <dc:creator>ReversingLabs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128278707144114673</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2128278707144114673">DFIR Radar</source>
-      <pubDate>Thu, 03 Dec 2026 00:02:40 +0000</pubDate>
-      <guid isPermaLink="false">2128278707144114673</guid>
     </item>
   </channel>
 </rss>
