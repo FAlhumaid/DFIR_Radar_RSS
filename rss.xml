@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 14:02:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 15:03:02 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Caspian Raven Targets Energy and Defense Across the Caucasus</title>
+      <link>https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/</link>
+      <description>Caspian Raven, a likely Russian-speaking espionage actor, is going after Caspian-region energy, defense, and aviation targets. It uses Word macros, Plink reverse SSH tunnels, and cloudflared instead of a custom backdoor, with Exchange mailbox theft as the likely main goal.
+
+- Targets and access: Check Point Research has tracked the actor since April 2026. Targets are in Kazakhstan 🇰🇿 and Uzbekistan mainly, plus Armenia, Georgia, Azerbaijan, and Türkiye. Initial access comes from password spraying (Omnispray against OWA and Microsoft 365), spear-phishing, and internet-facing Fortinet FortiGate firewalls and SSL VPN gateways. Some leads outside the core region may be opportunistic hits from the June 2026 "FortiBleed" wave. Probing was also seen against a Pakistani 🇵🇰 power market operator's VPN, a Bangladeshi 🇧🇩 defense organization's M365 accounts, and a Bhutanese 🇧🇹 government VPN.
+
+- Phishing document: A VBA macro doc (MD5 5dfa47b84bb4738e7ec7b38c9bf853bb) posed as Uzbekistan's Ministry of Justice Training Institute. Victims ran Office 16.0 from July 2021, which predates the default block on internet-origin macros. After Enable Content, the macro saves itself as a template in Word's startup folder, so it re-runs on every Word launch. Seconds after the next launch it cycles through 96 news-lookalike hostnames (including regiontoday[.]com) for about a minute. Each HTTP request carries a lure ID, computer name, username, screen resolution, language, OS version, and processor count. A response starting with @--@ is treated as VBA for the next stage. This persistence and response-marker logic matches TAG-110 Word templates, which use %%%%. TAG-110 overlaps with UAC-0063, which CERT-UA links to APT28 with medium confidence.
+
+- Tunneling chain: Check Point's behavioral guard flagged winword.exe launching cmd.exe on an energy-sector engineer's workstation. Word dropped the legitimate Plink to C:\ProgramData\plink.exe and ran it hidden: ssh over port 443 to 5.180.20[.]229, with -R 10001:127.0.0.1:8080. The output was redirected to C:\ProgramData\temp\vklkycnz.txt, then deleted after a 20 second timeout. This was seen on an Uzbek workstation on 14 October 2026. An Armenian victim used remote port 10000 instead. Later, cloudflared.exe service install with a base64 tunnel token gave persistence that survives reboots and works through blocked inbound firewall rules. The same host also showed SMB probing of neighboring IPs.
+
+- Mail theft: download[.]py (MD5 4cd50ab93b32ec271abf5d7248a31d8f) uses Python exchangelib over EWS with NTLM pass-the-hash, using the empty LM hash plus a stolen NT hash. It pulls Inbox, Sent, Trash, Junk, and Drafts into .eml files. That means dumped hashes, not plaintext passwords, are driving the mail collection. Compromised mailboxes likely also send trusted follow-on phishing.
+
+- Infrastructure and OPSEC: Connections run through up to three VPS hops: a relay, a hop that pulls tools from a separate file-hosting VPS, then an OpenVPN server that connects to the victim FortiGate. Some sessions came from Starlink IPs geolocated to Bulgaria 🇧🇬, which does not pin down the operator's location. Hands-on activity fits Monday to Friday in UTC+3. A Servinga-hosted Romanian 🇷🇴 VPS, 45.11.181[.]125, probed a Kyiv, Ukraine 🇺🇦 IP camera for an authentication bypass on 26 August 2026, and the same IP was used again on 14 October.
+
+Takeaway: Hunt for winword.exe spawning cmd.exe that launches plink.exe from C:\ProgramData with -R forwarding, and for cloudflared.exe service install on workstations that have no business running it. Check Word startup folders for unexpected templates. Review EWS and OWA access for NTLM logons from unfamiliar IPs, and password-spray patterns against OWA. Review FortiGate and VPN logins for the listed IPs. IOCs, including IPs and hashes, are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130679619019854005</description>
+      <content:encoded><![CDATA[<p>Caspian Raven, a likely Russian-speaking espionage actor, is going after Caspian-region energy, defense, and aviation targets. It uses Word macros, Plink reverse SSH tunnels, and cloudflared instead of a custom backdoor, with Exchange mailbox theft as the likely main goal.</p><p>- Targets and access: Check Point Research has tracked the actor since April 2026. Targets are in Kazakhstan 🇰🇿 and Uzbekistan mainly, plus Armenia, Georgia, Azerbaijan, and Türkiye. Initial access comes from password spraying (Omnispray against OWA and Microsoft 365), spear-phishing, and internet-facing Fortinet FortiGate firewalls and SSL VPN gateways. Some leads outside the core region may be opportunistic hits from the June 2026 &quot;FortiBleed&quot; wave. Probing was also seen against a Pakistani 🇵🇰 power market operator&#x27;s VPN, a Bangladeshi 🇧🇩 defense organization&#x27;s M365 accounts, and a Bhutanese 🇧🇹 government VPN.</p><p>- Phishing document: A VBA macro doc (MD5 5dfa47b84bb4738e7ec7b38c9bf853bb) posed as Uzbekistan&#x27;s Ministry of Justice Training Institute. Victims ran Office 16.0 from July 2021, which predates the default block on internet-origin macros. After Enable Content, the macro saves itself as a template in Word&#x27;s startup folder, so it re-runs on every Word launch. Seconds after the next launch it cycles through 96 news-lookalike hostnames (including regiontoday[.]com) for about a minute. Each HTTP request carries a lure ID, computer name, username, screen resolution, language, OS version, and processor count. A response starting with @--@ is treated as VBA for the next stage. This persistence and response-marker logic matches TAG-110 Word templates, which use %%%%. TAG-110 overlaps with UAC-0063, which CERT-UA links to APT28 with medium confidence.</p><p>- Tunneling chain: Check Point&#x27;s behavioral guard flagged winword.exe launching cmd.exe on an energy-sector engineer&#x27;s workstation. Word dropped the legitimate Plink to C:\ProgramData\plink.exe and ran it hidden: ssh over port 443 to 5.180.20[.]229, with -R 10001:127.0.0.1:8080. The output was redirected to C:\ProgramData\temp\vklkycnz.txt, then deleted after a 20 second timeout. This was seen on an Uzbek workstation on 14 October 2026. An Armenian victim used remote port 10000 instead. Later, cloudflared.exe service install with a base64 tunnel token gave persistence that survives reboots and works through blocked inbound firewall rules. The same host also showed SMB probing of neighboring IPs.</p><p>- Mail theft: download[.]py (MD5 4cd50ab93b32ec271abf5d7248a31d8f) uses Python exchangelib over EWS with NTLM pass-the-hash, using the empty LM hash plus a stolen NT hash. It pulls Inbox, Sent, Trash, Junk, and Drafts into .eml files. That means dumped hashes, not plaintext passwords, are driving the mail collection. Compromised mailboxes likely also send trusted follow-on phishing.</p><p>- Infrastructure and OPSEC: Connections run through up to three VPS hops: a relay, a hop that pulls tools from a separate file-hosting VPS, then an OpenVPN server that connects to the victim FortiGate. Some sessions came from Starlink IPs geolocated to Bulgaria 🇧🇬, which does not pin down the operator&#x27;s location. Hands-on activity fits Monday to Friday in UTC+3. A Servinga-hosted Romanian 🇷🇴 VPS, 45.11.181[.]125, probed a Kyiv, Ukraine 🇺🇦 IP camera for an authentication bypass on 26 August 2026, and the same IP was used again on 14 October.</p><p>Takeaway: Hunt for winword.exe spawning cmd.exe that launches plink.exe from C:\ProgramData with -R forwarding, and for cloudflared.exe service install on workstations that have no business running it. Check Word startup folders for unexpected templates. Review EWS and OWA access for NTLM logons from unfamiliar IPs, and password-spray patterns against OWA. Review FortiGate and VPN logins for the listed IPs. IOCs, including IPs and hashes, are in the report.</p><p>#DFIR_Radar</p><p><a href="https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130679619019854005">View on X</a></p>]]></content:encoded>
+      <dc:creator>Check Point Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130679619019854005</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2130679619019854005">DFIR Radar</source>
+      <pubDate>Wed, 09 Dec 2026 15:03:02 +0000</pubDate>
+      <guid isPermaLink="false">2130679619019854005</guid>
+    </item>
     <item>
       <title>Mass exploitation of NemesIIS (CVE-2026-142748) against IIS servers</title>
       <link>https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748</link>
@@ -2170,20 +2196,6 @@ Practitioner takeaway: if you get an extortion note, do not let the brand decide
       <source url="https://x.com/DFIR_Radar/status/2128384618743132607">DFIR Radar</source>
       <pubDate>Thu, 03 Dec 2026 07:03:31 +0000</pubDate>
       <guid isPermaLink="false">2128384618743132607</guid>
-    </item>
-    <item>
-      <title>Implementing a Damerau-Levenshtein Distance Function in KQL</title>
-      <link>https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4</link>
-      <description>Detect FYI published KQL functions for OSA and unrestricted Damerau-Levenshtein distance, checked against Python RapidFuzz. Normalize case and whitespace first, then tune thresholds to catch typosquatting.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128369566841557046</description>
-      <content:encoded><![CDATA[<p>Detect FYI published KQL functions for OSA and unrestricted Damerau-Levenshtein distance, checked against Python RapidFuzz. Normalize case and whitespace first, then tune thresholds to catch typosquatting.</p><p>#DFIR_Radar</p><p><a href="https://detect.fyi/implementing-a-damerau-levenshtein-distance-function-in-kql-85a7df0e7b66?source=rss----d5fd8f494f6a---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128369566841557046">View on X</a></p>]]></content:encoded>
-      <dc:creator>Detect FYI</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128369566841557046</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2128369566841557046">DFIR Radar</source>
-      <pubDate>Thu, 03 Dec 2026 06:03:43 +0000</pubDate>
-      <guid isPermaLink="false">2128369566841557046</guid>
     </item>
   </channel>
 </rss>
