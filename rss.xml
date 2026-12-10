@@ -5,8 +5,38 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 20:04:02 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 21:04:40 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NemesIIS (CVE-2026-142748): Technical Analysis</title>
+      <link>https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis/</link>
+      <description>NemesIIS (CVE-2026-142748, CVSS 9.8) is a pre-auth code injection in classic ASP.NET, exploited within hours and in CISA KEV. One GET request runs code as the app pool account, and a 404 does not mean you are patched.
+
+Microsoft patched it December 8, 2026. Searchlight Cyber found it. VulnCheck and Bitdefender saw exploitation December 9. Huntress counted over 3,004 targeted servers across about 2,724 organizations by 14:34 UTC on December 10. Public exploit code exists.
+
+- Root cause: ASP.NET writes the target file name unescaped into generated VB source as a compiler directive. Curly quotes and the U+2028 line separator (%E2%80%A8 on the wire) let an attacker close the directive and inject a Shared Sub New constructor that runs at page compile time. Three behaviors get the request there: multi-dot path normalization, a weaker validation branch for paths over 260 characters, and the default cookieless-session rewrite.
+
+- Request anatomy (Censys lab): the path starts with /(X(A))/, then a run of /.../ segments, then a WinSxS netfx4-aspnet_webadmin default.aspx sink. Nothing is uploaded. The exploit points at a stock page Windows already ships. Censys validated 55 to 65 usable WinSxS ASPX paths on each Windows version tested. Windows and WinSxS cannot be encoded without breaking the exploit.
+
+- Status codes mislead. The sink path embeds the server's exact .NET build, so a wrong build string returns 404 on a vulnerable host. Swapping that one string turned a 404 into a working compromise on Server 2022. A 500 can follow a success, because ASP.NET caches the compiled page and only the cold request runs the injected code. A 400 was the patched behavior in the lab, but a 400 alone isn't proof of patching. Windows Server 2012 R2 with .NET 4.5.1 was exploitable in the lab, and Microsoft lists no fix for it.
+
+- Post-exploitation seen in the wild: Huntress saw cmd.exe under w3wp.exe writing output to a file named o_ plus six characters in C:\Windows\TEMP, a whoami check, a .bat file that installed XMRig, and findstr sweeps of the web root for connectionString, machineKey, DecryptionKey and DATABASE_URL. Bitdefender reports a Cobalt Strike beacon, PowerShell connecting out on TCP 4999, and a rotating range at 38.33.137[.]0/24. It also reports attempted Mallox ransomware as SYSTEM, which no other source has confirmed.
+
+- Scope: Censys sees about 1.49 million internet-facing IIS hosts with classic ASP.NET. Among hosts that reveal a build, only a low single-digit percentage showed a fixed build the day after the patch. Any site on a vulnerable server is in scope, including WSUS and Remote Desktop Web Access defaults tested by VulnCheck.
+
+Takeaway: confirm patch state by the System[.]Web.dll file version against Microsoft's fixed-build list, not by probing. Fixed lines include 4.8.4813.0 for 4.8 and 4.8.9366.0 for 4.8.1. Restart IIS after patching. Rotate machine keys on any server exposed while unpatched, and treat anything unpatched on or after December 8 as potentially compromised.
+
+Hunt IIS logs for /(X(A))/ combined with three or more multi-dot runs, plus %E2%80%A8 and VB markers like Shared Sub New in the path. Do not anchor on the build-specific WinSxS string. Then look for cmd.exe or PowerShell spawned by w3wp.exe. Its false-positive rate on production traffic is unmeasured, so alert on the composite and VB markers and use the broader primitives for hunting only.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131133014809735345</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748, CVSS 9.8) is a pre-auth code injection in classic ASP.NET, exploited within hours and in CISA KEV. One GET request runs code as the app pool account, and a 404 does not mean you are patched.</p><p>Microsoft patched it December 8, 2026. Searchlight Cyber found it. VulnCheck and Bitdefender saw exploitation December 9. Huntress counted over 3,004 targeted servers across about 2,724 organizations by 14:34 UTC on December 10. Public exploit code exists.</p><p>- Root cause: ASP.NET writes the target file name unescaped into generated VB source as a compiler directive. Curly quotes and the U+2028 line separator (%E2%80%A8 on the wire) let an attacker close the directive and inject a Shared Sub New constructor that runs at page compile time. Three behaviors get the request there: multi-dot path normalization, a weaker validation branch for paths over 260 characters, and the default cookieless-session rewrite.</p><p>- Request anatomy (Censys lab): the path starts with /(X(A))/, then a run of /.../ segments, then a WinSxS netfx4-aspnet_webadmin default.aspx sink. Nothing is uploaded. The exploit points at a stock page Windows already ships. Censys validated 55 to 65 usable WinSxS ASPX paths on each Windows version tested. Windows and WinSxS cannot be encoded without breaking the exploit.</p><p>- Status codes mislead. The sink path embeds the server&#x27;s exact .NET build, so a wrong build string returns 404 on a vulnerable host. Swapping that one string turned a 404 into a working compromise on Server 2022. A 500 can follow a success, because ASP.NET caches the compiled page and only the cold request runs the injected code. A 400 was the patched behavior in the lab, but a 400 alone isn&#x27;t proof of patching. Windows Server 2012 R2 with .NET 4.5.1 was exploitable in the lab, and Microsoft lists no fix for it.</p><p>- Post-exploitation seen in the wild: Huntress saw cmd.exe under w3wp.exe writing output to a file named o_ plus six characters in C:\Windows\TEMP, a whoami check, a .bat file that installed XMRig, and findstr sweeps of the web root for connectionString, machineKey, DecryptionKey and DATABASE_URL. Bitdefender reports a Cobalt Strike beacon, PowerShell connecting out on TCP 4999, and a rotating range at 38.33.137[.]0/24. It also reports attempted Mallox ransomware as SYSTEM, which no other source has confirmed.</p><p>- Scope: Censys sees about 1.49 million internet-facing IIS hosts with classic ASP.NET. Among hosts that reveal a build, only a low single-digit percentage showed a fixed build the day after the patch. Any site on a vulnerable server is in scope, including WSUS and Remote Desktop Web Access defaults tested by VulnCheck.</p><p>Takeaway: confirm patch state by the System[.]Web.dll file version against Microsoft&#x27;s fixed-build list, not by probing. Fixed lines include 4.8.4813.0 for 4.8 and 4.8.9366.0 for 4.8.1. Restart IIS after patching. Rotate machine keys on any server exposed while unpatched, and treat anything unpatched on or after December 8 as potentially compromised.</p><p>Hunt IIS logs for /(X(A))/ combined with three or more multi-dot runs, plus %E2%80%A8 and VB markers like Shared Sub New in the path. Do not anchor on the build-specific WinSxS string. Then look for cmd.exe or PowerShell spawned by w3wp.exe. Its false-positive rate on production traffic is unmeasured, so alert on the composite and VB markers and use the broader primitives for hunting only.</p><p>#DFIR_Radar</p><p><a href="https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131133014809735345">View on X</a></p>]]></content:encoded>
+      <dc:creator>Censys Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131133014809735345</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131133014809735345">DFIR Radar</source>
+      <pubDate>Thu, 10 Dec 2026 21:04:40 +0000</pubDate>
+      <guid isPermaLink="false">2131133014809735345</guid>
+    </item>
     <item>
       <title>From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework</title>
       <link>https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/</link>
@@ -2157,20 +2187,6 @@ Takeaway: grep the mail logs (/var/log/zimbra.log*, mail.log*, maillog*) for rec
       <source url="https://x.com/DFIR_Radar/status/2128822326510666137">DFIR Radar</source>
       <pubDate>Fri, 04 Dec 2026 12:02:49 +0000</pubDate>
       <guid isPermaLink="false">2128822326510666137</guid>
-    </item>
-    <item>
-      <title>The Risk of Consumer-to-Corporate Re-Sent Emails</title>
-      <link>https://unit42.paloaltonetworks.com/resent-email-phishing-bypass/</link>
-      <description>Unit 42 found personal-to-work email redirect rules let phishing bypass gateways: 90% of 380 hidden-text phishing emails reached inboxes. Hunt Resent-From headers from consumer domains, including dormant mailboxes.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128807484529762394</description>
-      <content:encoded><![CDATA[<p>Unit 42 found personal-to-work email redirect rules let phishing bypass gateways: 90% of 380 hidden-text phishing emails reached inboxes. Hunt Resent-From headers from consumer domains, including dormant mailboxes.</p><p>#DFIR_Radar</p><p><a href="https://unit42.paloaltonetworks.com/resent-email-phishing-bypass/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128807484529762394">View on X</a></p>]]></content:encoded>
-      <dc:creator>Unit 42</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128807484529762394</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2128807484529762394">DFIR Radar</source>
-      <pubDate>Fri, 04 Dec 2026 11:03:51 +0000</pubDate>
-      <guid isPermaLink="false">2128807484529762394</guid>
     </item>
   </channel>
 </rss>
