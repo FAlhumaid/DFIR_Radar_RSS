@@ -5,8 +5,41 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 14:06:28 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:05:23 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NemesIIS: CVE-2026-142748, Detection, and Response</title>
+      <link>https://trustedsec.com/blog/nemesiis-detection-and-response</link>
+      <description>NemesIIS (CVE-2026-142748, CVSS 3.1 9.8, CWE-94) gives unauthenticated RCE on ASP.NET Framework through one crafted HTTP request that abuses runtime compilation. Exploitation is reported in the wild, and Microsoft patched on December 8.
+
+- How it works: ASP.NET writes a page's filename into the VB compiler directive ExternalSource when it compiles. The filename was not sanitized. Certain Unicode quotes plus a Unicode line separator turn a filename into executable source. A long-path fallback in IsSuspiciousPhysicalPath() accepted a valid prefix without checking the suffix, so the request still resolved to a real page. Searchlight Cyber's chain adds cookieless URL rewriting to reach the stock aspnet_webadmin page under WinSxS, so a host with no custom VB page is still exposed. Affected: .NET Framework including 3.5 and 4.6.2 to 4.8.1. Not affected: .NET Core and .NET 5+. Code runs with the app pool identity.
+
+- Exploitation status: public exploit code is out. Huntress reported execution and follow-on activity by December 9. Bitdefender described PowerShell staging, in-memory payloads and ransomware attempts. The payload varies by incident.
+
+- TrustedSec's variants: they reproduced a route against an existing VB page with no WinSxS, cookieless token or colon smuggling, so detections keyed to those artifacts can miss it. Their CLR variant loads .NET assemblies in memory inside w3wp.exe and returns output to the caller, with no cmd.exe and no dropped file. A clean web root and no shell child do not close the case.
+
+- Host hunt: start with w3wp.exe spawning vbc.exe outside deployment, startup or app-pool recycle windows. Correlate by worker PID plus process start time, since PIDs get reused. Do not require exactly two vbc.exe launches, even though Huntress saw pairs. Then check:
+ - w3wp.exe children such as cmd.exe, PowerShell, certutil.exe, whoami.exe or hostname.exe
+ - new generated source or assemblies under Temporary ASP.NET Files
+ - new .aspx, scripts or executables in web roots
+ - outbound connections from the worker after a suspicious request
+ - new scheduled tasks, services, accounts or IIS modules
+
+- Request hunt: search IIS logs, proxy and WAF data for %E2%80%9D, %E2%80%9C or %EF%BC%82 together with %E2%80%A8 or %E2%80%A9, VB syntax like ExternalSource, If, Const or Shared Sub New nearby, and paths with three or more dots such as /.../ or /..../. Also watch for WinSxS with aspnet_webadmin and traversal, cookieless forms like /(X(A))/, and bursts of similar requests with varied path lengths. The 259-character threshold applies to the mapped physical path including the web root, not the logged URI stem. Inspect cs-uri-stem and cs-uri-query together, and check HTTPERR logs for requests rejected before the app. Status codes mislead: a 200 can come with no execution, a 500 can follow a successful payload.
+
+- Tool fingerprints: the report lists artifacts from public PoCs. These include X-Marker: hackedhacked, X-Nemesiis response headers, NEMESIIS-RCE: in bodies, X-Cmd, X-C and X-NT request headers, files named o and e in the worker temp directory, and NEMESIIS-END. Huntress also saw C:\Windows\TEMP\o_ plus six characters and .txt. They are easy to change, and custom headers need separate capture beyond IIS access logs. Exposure-check traffic that requests WebResource.axd and trace.axd is recon, not proof of exploitation.
+
+Takeaway: patch, then finish the restart. A pending reboot leaves vulnerable components loaded. Verify update state with authenticated host checks, not scanner results. Check the three compatibility overrides that can disable individual protections: Switch.System.CodeDom.Compiler.DoNotSanitizeCodeDomPragmaFileName, Switch.System[.]Web.UseLegacySuspiciousPhysicalPathCheck and aspnet:UseLegacySuspiciousPhysicalPathCheck. Review the window before patching too. If you see execution, preserve process data, logs, generated assemblies and files before rebooting. Then scope what the pool identity could reach, including connection strings, machine keys and service credentials, and rotate them. Fixed builds and KBs by Windows version are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131042598982991938</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748, CVSS 3.1 9.8, CWE-94) gives unauthenticated RCE on ASP.NET Framework through one crafted HTTP request that abuses runtime compilation. Exploitation is reported in the wild, and Microsoft patched on December 8.</p><p>- How it works: ASP.NET writes a page&#x27;s filename into the VB compiler directive ExternalSource when it compiles. The filename was not sanitized. Certain Unicode quotes plus a Unicode line separator turn a filename into executable source. A long-path fallback in IsSuspiciousPhysicalPath() accepted a valid prefix without checking the suffix, so the request still resolved to a real page. Searchlight Cyber&#x27;s chain adds cookieless URL rewriting to reach the stock aspnet_webadmin page under WinSxS, so a host with no custom VB page is still exposed. Affected: .NET Framework including 3.5 and 4.6.2 to 4.8.1. Not affected: .NET Core and .NET 5+. Code runs with the app pool identity.</p><p>- Exploitation status: public exploit code is out. Huntress reported execution and follow-on activity by December 9. Bitdefender described PowerShell staging, in-memory payloads and ransomware attempts. The payload varies by incident.</p><p>- TrustedSec&#x27;s variants: they reproduced a route against an existing VB page with no WinSxS, cookieless token or colon smuggling, so detections keyed to those artifacts can miss it. Their CLR variant loads .NET assemblies in memory inside w3wp.exe and returns output to the caller, with no cmd.exe and no dropped file. A clean web root and no shell child do not close the case.</p><p>- Host hunt: start with w3wp.exe spawning vbc.exe outside deployment, startup or app-pool recycle windows. Correlate by worker PID plus process start time, since PIDs get reused. Do not require exactly two vbc.exe launches, even though Huntress saw pairs. Then check:<br> - w3wp.exe children such as cmd.exe, PowerShell, certutil.exe, whoami.exe or hostname.exe<br> - new generated source or assemblies under Temporary ASP.NET Files<br> - new .aspx, scripts or executables in web roots<br> - outbound connections from the worker after a suspicious request<br> - new scheduled tasks, services, accounts or IIS modules</p><p>- Request hunt: search IIS logs, proxy and WAF data for %E2%80%9D, %E2%80%9C or %EF%BC%82 together with %E2%80%A8 or %E2%80%A9, VB syntax like ExternalSource, If, Const or Shared Sub New nearby, and paths with three or more dots such as /.../ or /..../. Also watch for WinSxS with aspnet_webadmin and traversal, cookieless forms like /(X(A))/, and bursts of similar requests with varied path lengths. The 259-character threshold applies to the mapped physical path including the web root, not the logged URI stem. Inspect cs-uri-stem and cs-uri-query together, and check HTTPERR logs for requests rejected before the app. Status codes mislead: a 200 can come with no execution, a 500 can follow a successful payload.</p><p>- Tool fingerprints: the report lists artifacts from public PoCs. These include X-Marker: hackedhacked, X-Nemesiis response headers, NEMESIIS-RCE: in bodies, X-Cmd, X-C and X-NT request headers, files named o and e in the worker temp directory, and NEMESIIS-END. Huntress also saw C:\Windows\TEMP\o_ plus six characters and .txt. They are easy to change, and custom headers need separate capture beyond IIS access logs. Exposure-check traffic that requests WebResource.axd and trace.axd is recon, not proof of exploitation.</p><p>Takeaway: patch, then finish the restart. A pending reboot leaves vulnerable components loaded. Verify update state with authenticated host checks, not scanner results. Check the three compatibility overrides that can disable individual protections: Switch.System.CodeDom.Compiler.DoNotSanitizeCodeDomPragmaFileName, Switch.System[.]Web.UseLegacySuspiciousPhysicalPathCheck and aspnet:UseLegacySuspiciousPhysicalPathCheck. Review the window before patching too. If you see execution, preserve process data, logs, generated assemblies and files before rebooting. Then scope what the pool identity could reach, including connection strings, machine keys and service credentials, and rotate them. Fixed builds and KBs by Windows version are in the report.</p><p>#DFIR_Radar</p><p><a href="https://trustedsec.com/blog/nemesiis-detection-and-response">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131042598982991938">View on X</a></p>]]></content:encoded>
+      <dc:creator>TrustedSec</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131042598982991938</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131042598982991938">DFIR Radar</source>
+      <pubDate>Thu, 10 Dec 2026 15:05:23 +0000</pubDate>
+      <guid isPermaLink="false">2131042598982991938</guid>
+    </item>
     <item>
       <title>New Mac malware hides your browser from you while hackers use it</title>
       <link>https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it</link>
@@ -2122,20 +2155,6 @@ Takeaway: treat every field mapping as a hypothesis. Confirm it across several r
       <source url="https://x.com/DFIR_Radar/status/2128731680521252984">DFIR Radar</source>
       <pubDate>Fri, 04 Dec 2026 06:02:37 +0000</pubDate>
       <guid isPermaLink="false">2128731680521252984</guid>
-    </item>
-    <item>
-      <title>ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories</title>
-      <link>https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html</link>
-      <description>React2Keys abused React2Shell (CVE-2025-55182) to steal 50,000+ credentials from Next.js hosts, while Sophos tracked ARTEX autonomous intrusions at 100+ firms. Check Next.js servers for planted SSH keys.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128716526756761645</description>
-      <content:encoded><![CDATA[<p>React2Keys abused React2Shell (CVE-2025-55182) to steal 50,000+ credentials from Next.js hosts, while Sophos tracked ARTEX autonomous intrusions at 100+ firms. Check Next.js servers for planted SSH keys.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128716526756761645">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128716526756761645</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2128716526756761645">DFIR Radar</source>
-      <pubDate>Fri, 04 Dec 2026 05:02:25 +0000</pubDate>
-      <guid isPermaLink="false">2128716526756761645</guid>
     </item>
   </channel>
 </rss>
