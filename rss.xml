@@ -5,8 +5,38 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 08:05:36 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:03:25 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms</title>
+      <link>https://www.group-ib.com/blog/cybersuperman-ai-agent/</link>
+      <description>Group-IB tracks CyberSuperMan, an operator who used the LLM-driven pentest frameworks ARTEX and CyberStrikeAI to turn one unauthenticated Razor template flaw into a South American lender's AD, SQL Server and Azure tenant in about two and a half days.
+
+The operator left the agent's working directory on a Python web server, so Group-IB captured the full intrusion record.
+
+- Entry point: the documents-render-pdf pod on a production AKS cluster (.NET 6.0.25) accepted Razor .cshtml templates and rendered them to PDF with wkhtmltopdf (T1190). The 439-byte base template _t.cshtml runs /bin/sh -c, base64-encodes the output and prints it between B64START and B64END. The victim's own service carried the data out as PDF text. Group-IB recovered 731 saved o_&lt;id&gt;.pdf files, 600 of them genuine renders. The agent's loop was POST /api/v1/Template, POST /api/v1/Pdf/file, DELETE the template, then a GET to confirm the template count was back to baseline. Before the agent's workspace opened, the operator had already registered markers named pentest_20261031_i58023_app_v1 and pentest_20261031_i58769_cl in the victim's rule-validation engine (13:51 and 14:54 on 2026-10-31), and they were still there at dump time.
+
+- Pivot and persistence: from the pod the agent took IMDS tokens for ARM, Graph, SQL, Storage and Key Vault. It also found four production SQL connection strings and a Redis password in a rule-validator container config. ensure_tunnel.py fetched Chisel 1.10.1 to /tmp/chisel and wrote a /tmp/wd.sh watchdog looping a reverse SOCKS client to 156.240.9[.]93:9998 (T1572). The server log shows the tunnels opening at 2026-11-01 05:24 UTC. Azure SQL refused direct logins with error 40615, so everything had to run from inside the pod.
+
+- Internal escalation: AS-REP roasting cracked four service accounts (T1558.004). A certificate was issued in the victim CA's name on 2026-11-01 (T1649), and GodPotato 1.20 was dropped to C:\Windows\Temp\gp.exe. A db_owner login rode explicit-remote-login linked servers: of 23, five had already answered and 11 of the other 18 succeeded in one test round. On an SSIS host xp_cmdshell was already enabled, and on another it was used to copy the SAM hive.
+
+- Impact: the agent graded its own findings like a consultant, but the operator pulled real rows anyway: credit applications, employee records, and extracts of 331,840 transfer records and 1,083,076 treasury disbursements. The agent counted 7,480,246 rows in the payment fact table and 1,470,272 in the client master. The render service went offline at 2026-11-03 01:10 UTC and the operator's keepalive loop kept polling it 85 times. Only one organization was confirmed compromised.
+
+- Beyond the victim: a WordPress theme supply-chain kit for a Central Asian micro-lending platform uses webshell zz27556p.php (beacon ZZ27556OK), zip-slip and size-bypass archives, and staging on tmpfiles[.]org and catbox[.]moe. Fake updates were accepted, but webshell execution is not evidenced. A payout console at 23.153.36[.]167:16000 targets South Asian payment rails. Group-IB has no evidence any payment was made, and the page notes gateway credentials were not yet obtained. New consoles were still appearing on 24 November 2026.
+
+- Tracking anchors: CyberSuperMan certificate serials 3584766426200513551 and 3852786666661459099 on port 18080. The airsuperMAN login on 19000 (23.132.132[.]30, 154.36.161[.]241 with its /leak endpoint), "ARTEX" and "ARTEX Console" Basic-auth realms on 8787, and dnslog[.]cn accounts 9vr56s and px61ft. Group-IB assesses with moderate confidence a single financially motivated operator and draws no conclusion on nationality.
+
+Takeaway: the IOC table (SHA256s, filenames) and the ATT&amp;CK mapping are in the report. In your own logs, search for .cshtml uploads, template-create followed by template-delete sequences, and PDF downloads whose text is one base64 blob. On Linux pods, check for /tmp/chisel and /tmp/wd.sh and for GitHub release downloads from workloads with no reason to fetch binaries. Alert on *.dnslog[.]cn from production. Hunt the cert serials and realms above in scan data. Also inventory sys.servers for explicit remote-login mappings and rotate any db_owner connection strings sitting in configmaps.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130951504672542789</description>
+      <content:encoded><![CDATA[<p>Group-IB tracks CyberSuperMan, an operator who used the LLM-driven pentest frameworks ARTEX and CyberStrikeAI to turn one unauthenticated Razor template flaw into a South American lender&#x27;s AD, SQL Server and Azure tenant in about two and a half days.</p><p>The operator left the agent&#x27;s working directory on a Python web server, so Group-IB captured the full intrusion record.</p><p>- Entry point: the documents-render-pdf pod on a production AKS cluster (.NET 6.0.25) accepted Razor .cshtml templates and rendered them to PDF with wkhtmltopdf (T1190). The 439-byte base template _t.cshtml runs /bin/sh -c, base64-encodes the output and prints it between B64START and B64END. The victim&#x27;s own service carried the data out as PDF text. Group-IB recovered 731 saved o_&lt;id&gt;.pdf files, 600 of them genuine renders. The agent&#x27;s loop was POST /api/v1/Template, POST /api/v1/Pdf/file, DELETE the template, then a GET to confirm the template count was back to baseline. Before the agent&#x27;s workspace opened, the operator had already registered markers named pentest_20261031_i58023_app_v1 and pentest_20261031_i58769_cl in the victim&#x27;s rule-validation engine (13:51 and 14:54 on 2026-10-31), and they were still there at dump time.</p><p>- Pivot and persistence: from the pod the agent took IMDS tokens for ARM, Graph, SQL, Storage and Key Vault. It also found four production SQL connection strings and a Redis password in a rule-validator container config. ensure_tunnel.py fetched Chisel 1.10.1 to /tmp/chisel and wrote a /tmp/wd.sh watchdog looping a reverse SOCKS client to 156.240.9[.]93:9998 (T1572). The server log shows the tunnels opening at 2026-11-01 05:24 UTC. Azure SQL refused direct logins with error 40615, so everything had to run from inside the pod.</p><p>- Internal escalation: AS-REP roasting cracked four service accounts (T1558.004). A certificate was issued in the victim CA&#x27;s name on 2026-11-01 (T1649), and GodPotato 1.20 was dropped to C:\Windows\Temp\gp.exe. A db_owner login rode explicit-remote-login linked servers: of 23, five had already answered and 11 of the other 18 succeeded in one test round. On an SSIS host xp_cmdshell was already enabled, and on another it was used to copy the SAM hive.</p><p>- Impact: the agent graded its own findings like a consultant, but the operator pulled real rows anyway: credit applications, employee records, and extracts of 331,840 transfer records and 1,083,076 treasury disbursements. The agent counted 7,480,246 rows in the payment fact table and 1,470,272 in the client master. The render service went offline at 2026-11-03 01:10 UTC and the operator&#x27;s keepalive loop kept polling it 85 times. Only one organization was confirmed compromised.</p><p>- Beyond the victim: a WordPress theme supply-chain kit for a Central Asian micro-lending platform uses webshell zz27556p.php (beacon ZZ27556OK), zip-slip and size-bypass archives, and staging on tmpfiles[.]org and catbox[.]moe. Fake updates were accepted, but webshell execution is not evidenced. A payout console at 23.153.36[.]167:16000 targets South Asian payment rails. Group-IB has no evidence any payment was made, and the page notes gateway credentials were not yet obtained. New consoles were still appearing on 24 November 2026.</p><p>- Tracking anchors: CyberSuperMan certificate serials 3584766426200513551 and 3852786666661459099 on port 18080. The airsuperMAN login on 19000 (23.132.132[.]30, 154.36.161[.]241 with its /leak endpoint), &quot;ARTEX&quot; and &quot;ARTEX Console&quot; Basic-auth realms on 8787, and dnslog[.]cn accounts 9vr56s and px61ft. Group-IB assesses with moderate confidence a single financially motivated operator and draws no conclusion on nationality.</p><p>Takeaway: the IOC table (SHA256s, filenames) and the ATT&amp;CK mapping are in the report. In your own logs, search for .cshtml uploads, template-create followed by template-delete sequences, and PDF downloads whose text is one base64 blob. On Linux pods, check for /tmp/chisel and /tmp/wd.sh and for GitHub release downloads from workloads with no reason to fetch binaries. Alert on *.dnslog[.]cn from production. Hunt the cert serials and realms above in scan data. Also inventory sys.servers for explicit remote-login mappings and rotate any db_owner connection strings sitting in configmaps.</p><p>#DFIR_Radar</p><p><a href="https://www.group-ib.com/blog/cybersuperman-ai-agent/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130951504672542789">View on X</a></p>]]></content:encoded>
+      <dc:creator>Group-IB</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130951504672542789</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2130951504672542789">DFIR Radar</source>
+      <pubDate>Thu, 10 Dec 2026 09:03:25 +0000</pubDate>
+      <guid isPermaLink="false">2130951504672542789</guid>
+    </item>
     <item>
       <title>CA-26-055: HashiCorp CI Compromise Exposes Software Supply-Chain Credentials</title>
       <link>https://www.deepwatch.com/labs/ca-26-055-hashicorp-ci-compromise-exposes-software-supply-chain-credentials/</link>
@@ -2122,20 +2152,6 @@ Takeaway: treat a deleted secret as a live one until it is revoked. Sweep git hi
       <source url="https://x.com/DFIR_Radar/status/2128641134473728088">DFIR Radar</source>
       <pubDate>Fri, 04 Dec 2026 00:02:50 +0000</pubDate>
       <guid isPermaLink="false">2128641134473728088</guid>
-    </item>
-    <item>
-      <title>Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension</title>
-      <link>https://thehackernews.com/2026/12/lunex-stealer-targets-european.html</link>
-      <description>Lunex Stealer now targets European hospitality firms with a JScript chain and fake Google Translate Chrome extension. Hunt hidden PowerShell from script hosts and native messaging host com.lunex.explorer.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128625907040424034</description>
-      <content:encoded><![CDATA[<p>Lunex Stealer now targets European hospitality firms with a JScript chain and fake Google Translate Chrome extension. Hunt hidden PowerShell from script hosts and native messaging host com.lunex.explorer.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/lunex-stealer-targets-european.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128625907040424034">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128625907040424034</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2128625907040424034">DFIR Radar</source>
-      <pubDate>Thu, 03 Dec 2026 23:02:19 +0000</pubDate>
-      <guid isPermaLink="false">2128625907040424034</guid>
     </item>
   </channel>
 </rss>
