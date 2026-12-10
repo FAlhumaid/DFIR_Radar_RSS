@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 05:07:46 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 06:06:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Emperador</title>
+      <link>https://id-ransomware.blogspot.com/2026/10/emperador-ransomware.html</link>
+      <description>Emperador, a Rust RaaS ransomware, uses SystemKiller and the signed KSLDriver.sys driver to disable security tools before encrypting. Hunt for KSLDriver.sys loads and shadow copy deletion.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130907102646309157</description>
+      <content:encoded><![CDATA[<p>Emperador, a Rust RaaS ransomware, uses SystemKiller and the signed KSLDriver.sys driver to disable security tools before encrypting. Hunt for KSLDriver.sys loads and shadow copy deletion.</p><p>#DFIR_Radar</p><p><a href="https://id-ransomware.blogspot.com/2026/10/emperador-ransomware.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130907102646309157">View on X</a></p>]]></content:encoded>
+      <dc:creator>ID Ransomware Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2130907102646309157</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2130907102646309157">DFIR Radar</source>
+      <pubDate>Thu, 10 Dec 2026 06:06:59 +0000</pubDate>
+      <guid isPermaLink="false">2130907102646309157</guid>
+    </item>
     <item>
       <title>TT-CSIRT: 465.09.12.26- Critical Remote Code Execution Vulnerability in Microsoft ASP.NET (CVE-2026-142748).</title>
       <link>https://ttcsirt.gov.tt/tt-csirt-465-09-12-26-critical-remote-code-execution-vulnerability-in-microsoft-asp-net-cve-2026-142748/</link>
@@ -2132,32 +2146,6 @@ DFIR takeaway: Hunt the sequence, not the hash, since payloads and filenames kee
       <source url="https://x.com/DFIR_Radar/status/2128595952072069573">DFIR Radar</source>
       <pubDate>Thu, 03 Dec 2026 21:03:17 +0000</pubDate>
       <guid isPermaLink="false">2128595952072069573</guid>
-    </item>
-    <item>
-      <title>Threat actors exploit Veeam Service Provider Console vulnerabilities</title>
-      <link>https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities</link>
-      <description>Veeam VSPC CVE-2026-58073 (CVSS v4 9.5) and CVE-2026-58072 (9.0) are now exploited in the wild, chaining agent impersonation into file-write RCE. Stolen agent certificates may stay trusted after patching.
-
-- Status: the Canadian 🇨🇦 Centre for Cyber Security updated advisory AV26-777 on December 2 to report exploitation of both flaws. ENISA's database listed CVE-2026-58073 as exploited on November 23. Veeam fixed both on August 4 (KB4893), so exploitation surfaced about four months after the patch. Affected: VSPC 9.2.1.33875 and all earlier version 9 builds. Fixed: 9.3.0.35057 or later.
-
-- Chain: VSPC accepts agent connections on TCP 9999. In affected builds the console accepted any valid agent GUID without checking the presented certificate belonged to that agent. Strict certificate authorization is off by default, so a self-signed cert completed the handshake. That lets an unauthenticated attacker pull a legitimate agent certificate and private key (CVE-2026-58073). The file-upload path then trusted agent-supplied paths (CVE-2026-58072). In the lab, researchers wrote a file into the IIS web root and got code execution as the IIS application pool.
-
-- Why it is cheap to pull off: the attacker needs only network reach to TCP 9999, one connected agent, and its GUID. Researchers found the GUID can come from network traffic or a managed endpoint. A compromised tenant machine is enough to target a console that serves many customers. A public exploit repository for CVE-2026-58073 was indexed August 25, and a root-cause write-up followed August 26.
-
-- Persistence risk: the stolen certificates are valid, issued by the console's internal CA. Upgrading does not revoke certificates issued before patching, and the report notes no documented automatic rotation. A patched server may still trust an attacker's cert, so patching alone does not evict them.
-
-- Impact: RCE on the VSPC server, which can reach remote PowerShell, tenant backup infrastructure, and backup configuration. That puts restore points at risk before ransomware, the same pattern seen with earlier Veeam bugs CVE-2023-27532 and CVE-2024-40711.
-
-Takeaway: for any VSPC that stayed vulnerable after August 4, review logs in %ProgramData%\Veeam\Veeam Availability Console\Log\ back to that date. Look for the misspelled "Suspicio" download acceptor error, "Saving file" entries with unexpected paths, and certificate validation failures followed by channel replacement and certificate issuance for the same agent GUID. Hunt for w3wp.exe, Veeam.VSPortal.exe, or Veeam.Manager.Agent.exe spawning cmd.exe or powershell.exe, and for new scripts or executables in IIS directories. If you find evidence, treat agent certificates as exposed: remove and re-enroll agents, rotate credentials stored in the console, and verify repositories and restore points before trusting them. Restrict TCP 9999 to authorized agent networks.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128580787473658304</description>
-      <content:encoded><![CDATA[<p>Veeam VSPC CVE-2026-58073 (CVSS v4 9.5) and CVE-2026-58072 (9.0) are now exploited in the wild, chaining agent impersonation into file-write RCE. Stolen agent certificates may stay trusted after patching.</p><p>- Status: the Canadian 🇨🇦 Centre for Cyber Security updated advisory AV26-777 on December 2 to report exploitation of both flaws. ENISA&#x27;s database listed CVE-2026-58073 as exploited on November 23. Veeam fixed both on August 4 (KB4893), so exploitation surfaced about four months after the patch. Affected: VSPC 9.2.1.33875 and all earlier version 9 builds. Fixed: 9.3.0.35057 or later.</p><p>- Chain: VSPC accepts agent connections on TCP 9999. In affected builds the console accepted any valid agent GUID without checking the presented certificate belonged to that agent. Strict certificate authorization is off by default, so a self-signed cert completed the handshake. That lets an unauthenticated attacker pull a legitimate agent certificate and private key (CVE-2026-58073). The file-upload path then trusted agent-supplied paths (CVE-2026-58072). In the lab, researchers wrote a file into the IIS web root and got code execution as the IIS application pool.</p><p>- Why it is cheap to pull off: the attacker needs only network reach to TCP 9999, one connected agent, and its GUID. Researchers found the GUID can come from network traffic or a managed endpoint. A compromised tenant machine is enough to target a console that serves many customers. A public exploit repository for CVE-2026-58073 was indexed August 25, and a root-cause write-up followed August 26.</p><p>- Persistence risk: the stolen certificates are valid, issued by the console&#x27;s internal CA. Upgrading does not revoke certificates issued before patching, and the report notes no documented automatic rotation. A patched server may still trust an attacker&#x27;s cert, so patching alone does not evict them.</p><p>- Impact: RCE on the VSPC server, which can reach remote PowerShell, tenant backup infrastructure, and backup configuration. That puts restore points at risk before ransomware, the same pattern seen with earlier Veeam bugs CVE-2023-27532 and CVE-2024-40711.</p><p>Takeaway: for any VSPC that stayed vulnerable after August 4, review logs in %ProgramData%\Veeam\Veeam Availability Console\Log\ back to that date. Look for the misspelled &quot;Suspicio&quot; download acceptor error, &quot;Saving file&quot; entries with unexpected paths, and certificate validation failures followed by channel replacement and certificate issuance for the same agent GUID. Hunt for w3wp.exe, Veeam.VSPortal.exe, or Veeam.Manager.Agent.exe spawning cmd.exe or powershell.exe, and for new scripts or executables in IIS directories. If you find evidence, treat agent certificates as exposed: remove and re-enroll agents, rotate credentials stored in the console, and verify repositories and restore points before trusting them. Restrict TCP 9999 to authorized agent networks.</p><p>#DFIR_Radar</p><p><a href="https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128580787473658304">View on X</a></p>]]></content:encoded>
-      <dc:creator>Field Effect</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128580787473658304</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2128580787473658304">DFIR Radar</source>
-      <pubDate>Thu, 03 Dec 2026 20:03:02 +0000</pubDate>
-      <guid isPermaLink="false">2128580787473658304</guid>
     </item>
   </channel>
 </rss>
