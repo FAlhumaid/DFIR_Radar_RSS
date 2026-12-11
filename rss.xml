@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 19:04:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 20:03:09 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Exploit-Agnostic WebShell Detections: How Rapid7 Caught NemesIIS (CVE-2026-142748) on Day Zero</title>
+      <link>https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero</link>
+      <description>CVE-2026-142748 (NemesIIS), an unauthenticated RCE in ASP.NET on Microsoft .NET Framework (CVSS 9.8, CWE-94), is exploited in the wild and in CISA KEV. Rapid7 caught it from day zero with behavioral web server rules, no CVE-specific signatures.
+
+Microsoft published the advisory on December 8, 2026, and exploitation was reported December 9. Across more than 80 customer incidents, Rapid7's detections surfaced the attacker's post-exploitation commands immediately after initial payload execution.
+
+- Process boundary: w3wp.exe, httpd.exe, nginx.exe, apache, tomcat, and coldfusion.exe normally don't spawn cmd.exe, powershell.exe, pwsh.exe, or discovery binaries. Any such child of a web server process is the anchor, whatever the exploit was.
+
+- Proof-of-execution: attackers ran whoami wrapped in custom output delimiters straight from the web app context, such as cmd /c whoami&amp;echo RCE: and NEMESIIS-RCE:. Those strings are searchable in command lines. Follow-on discovery included quser, net or net1 (net user, net group, administrators, /domain), and PowerShell running systeminfo for OS build and patch level.
+
+- IIS-specific recon: w3wp.exe spawning cmd.exe to run ipconfig, whoami, ping, net view, net share, net computer, net config, or net user. Also appcmd.exe launched from w3wp.exe to inspect app pools, sites, or bindings, which is not routine recycling or site listing.
+
+- Blind RCE validation: nslookup against actor-controlled domains confirms execution over DNS when no output returns, and ping tests egress and internal reachability. Both launched by a web server process are strong signals, and your DNS logs will show the callback.
+
+- Detections that fired: Webshell - Discovery and User Enumeration, Webshell - IIS Spawns CMD For Reconnaissance, and Webshell - Network Utility Launched by Web Server surfaced most high-confidence escalations, alongside Webshell - Commands Launched by Webserver. Rapid7 also runs Windows and Linux rules for AI-assisted tradecraft: automated command output delimiters, temp-directory staging, host and SSH enumeration, credential harvesting, and webhook or DNS callbacks.
+
+Takeaway: hunt process-creation telemetry on internet-facing IIS hosts for w3wp.exe as parent or grandparent (via cmd.exe) of cmd.exe, powershell.exe, pwsh.exe, whoami.exe, quser.exe, net.exe, net1.exe, nslookup.exe, ping.exe, or appcmd.exe. Search command lines for the RCE: and NEMESIIS-RCE: delimiters. For every hit, pull the surrounding w3wp.exe activity and the IIS request logs from the same window to find the triggering request, then check for follow-on staging and outbound callbacks. Preserve the process telemetry before patching. IOCs and full mitigation guidance are in Rapid7's separate Emergent Threat Response advisory for the CVE.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131479919138070689</description>
+      <content:encoded><![CDATA[<p>CVE-2026-142748 (NemesIIS), an unauthenticated RCE in ASP.NET on Microsoft .NET Framework (CVSS 9.8, CWE-94), is exploited in the wild and in CISA KEV. Rapid7 caught it from day zero with behavioral web server rules, no CVE-specific signatures.</p><p>Microsoft published the advisory on December 8, 2026, and exploitation was reported December 9. Across more than 80 customer incidents, Rapid7&#x27;s detections surfaced the attacker&#x27;s post-exploitation commands immediately after initial payload execution.</p><p>- Process boundary: w3wp.exe, httpd.exe, nginx.exe, apache, tomcat, and coldfusion.exe normally don&#x27;t spawn cmd.exe, powershell.exe, pwsh.exe, or discovery binaries. Any such child of a web server process is the anchor, whatever the exploit was.</p><p>- Proof-of-execution: attackers ran whoami wrapped in custom output delimiters straight from the web app context, such as cmd /c whoami&amp;echo RCE: and NEMESIIS-RCE:. Those strings are searchable in command lines. Follow-on discovery included quser, net or net1 (net user, net group, administrators, /domain), and PowerShell running systeminfo for OS build and patch level.</p><p>- IIS-specific recon: w3wp.exe spawning cmd.exe to run ipconfig, whoami, ping, net view, net share, net computer, net config, or net user. Also appcmd.exe launched from w3wp.exe to inspect app pools, sites, or bindings, which is not routine recycling or site listing.</p><p>- Blind RCE validation: nslookup against actor-controlled domains confirms execution over DNS when no output returns, and ping tests egress and internal reachability. Both launched by a web server process are strong signals, and your DNS logs will show the callback.</p><p>- Detections that fired: Webshell - Discovery and User Enumeration, Webshell - IIS Spawns CMD For Reconnaissance, and Webshell - Network Utility Launched by Web Server surfaced most high-confidence escalations, alongside Webshell - Commands Launched by Webserver. Rapid7 also runs Windows and Linux rules for AI-assisted tradecraft: automated command output delimiters, temp-directory staging, host and SSH enumeration, credential harvesting, and webhook or DNS callbacks.</p><p>Takeaway: hunt process-creation telemetry on internet-facing IIS hosts for w3wp.exe as parent or grandparent (via cmd.exe) of cmd.exe, powershell.exe, pwsh.exe, whoami.exe, quser.exe, net.exe, net1.exe, nslookup.exe, ping.exe, or appcmd.exe. Search command lines for the RCE: and NEMESIIS-RCE: delimiters. For every hit, pull the surrounding w3wp.exe activity and the IIS request logs from the same window to find the triggering request, then check for follow-on staging and outbound callbacks. Preserve the process telemetry before patching. IOCs and full mitigation guidance are in Rapid7&#x27;s separate Emergent Threat Response advisory for the CVE.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/ra-exploit-agnostic-webshell-detections-how-rapid7-caught-nemesiis-cve-2026-142748-on-day-zero">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131479919138070689">View on X</a></p>]]></content:encoded>
+      <dc:creator>Rapid7 Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131479919138070689</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2131479919138070689">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 20:03:09 +0000</pubDate>
+      <guid isPermaLink="false">2131479919138070689</guid>
+    </item>
     <item>
       <title>36 hours, no isolation: Automating containment for agentic attacks</title>
       <link>https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection</link>
@@ -2191,20 +2219,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129169584519332131">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 11:02:42 +0000</pubDate>
       <guid isPermaLink="false">2129169584519332131</guid>
-    </item>
-    <item>
-      <title>Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)</title>
-      <link>https://isc.sans.edu/diary/rss/33576</link>
-      <description>A SANS ISC Keycloak honeypot saw no Java4Shell exploits but plenty of ASUS router attacks. Hunt web logs for asusrouter-- user agents and SETROOTCERTIFICATE requests carrying base64 shell payloads.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129154391945175434</description>
-      <content:encoded><![CDATA[<p>A SANS ISC Keycloak honeypot saw no Java4Shell exploits but plenty of ASUS router attacks. Hunt web logs for asusrouter-- user agents and SETROOTCERTIFICATE requests carrying base64 shell payloads.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33576">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129154391945175434">View on X</a></p>]]></content:encoded>
-      <dc:creator>SANS ISC</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129154391945175434</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129154391945175434">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 10:02:20 +0000</pubDate>
-      <guid isPermaLink="false">2129154391945175434</guid>
     </item>
   </channel>
 </rss>
