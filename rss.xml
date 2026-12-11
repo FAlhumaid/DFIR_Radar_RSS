@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 18:04:31 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 19:04:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>36 hours, no isolation: Automating containment for agentic attacks</title>
+      <link>https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection</link>
+      <description>Four suspected agentic attack sessions kept alerting for 36h 54m across eight hosts, even where individual actions were denied. Elastic built a rule on task IDs and echo banners that isolates a host in about three seconds.
+
+- Scope: Elastic Security Labs analyzed 15,000+ Elastic Defend behavior alerts over 30 days. The Linux web server alone alerted for 19h 32m, and a Windows web server for 11h 35m despite 5,000+ denied behavior alerts. The two longest hosts made up about 84% of the total, and no isolation was recorded. This is cumulative alerting time, not total compromise duration. Blocking single operations did not end the sessions.
+
+- Intent IDs: recurring task labels like i39350_secrets, i2113pl and i44184 (four to seven digits, sometimes a suffix such as secrets, lsa, smb, probe or enum) turn up in scratch dirs (C:\Windows\Temp\i44184\), schtasks /create /tn i2113pl, i43345_sys.ps1, i1278probe.php in web roots, and certutil -decode targets like i4952c.b64. At the peak hour on one IIS host, 1,092 of 1,992 alerts carried an ID. Use them as correlation clues, not blocklist entries.
+
+- Observed chain: reg save of SAM, SECURITY and SYSTEM into C:\Windows\Temp\i1863\, repeated on a second host 11 minutes later via WMI, then an LSASS dump via rundll32 comsvcs.dll MiniDump into i2012\lsass.dmp two hours after that. Elsewhere: encoded PowerShell loaded DSInternals from an intent directory to replicate krbtgt (DCSync), a SYSVOL search for cpassword, and curl --resolve host and address sweeps. On Linux, php-fpm spawned php -r to read DB_* values from wp-config.php, and base64 -d wrote /var/tmp/i10770g1.sh. An outbound connection on port 3306 hints at exfil, but the report says transfer is not established.
+
+- Parser-friendly output: echo banners like ===SQL_CTX===, ===CGROUP===, ===DOCKERSOCK=== and ===END===, bounded output, and Base64 staging. Base64 alone is not suspicious, and it was used in both directions (decode to stage, encode to collect). Three web-server and payload-decode rules made up nearly 80% of alerts, while credential-access rules produced just over a hundred alerts and were easy to miss. Behavior alerts outnumbered file-based detections roughly 50 to 1, so file-focused detection alone may miss substantial parts of this.
+
+- Detection and response: the ES|QL rule runs over logs-endpoint.alerts-* in one-hour host buckets. The ID arm fires on 10+ alerts or 2+ distinct rules, and either threshold alone is enough. The banner arm needs 3+ echo labels, one matching banner event and 3+ distinct rules. A workflow runs every five minutes, isolates the host, and opens a case tagged agentic-attack. The agent connection stays up. Isolation does not stop local execution or undo completed actions. In one retrospective case, a match at 02:50 UTC on four alerts preceded 1,196 alerts by 05:00 UTC, which is an estimate, not an observed prevention.
+
+Takeaway: hunt the intent-ID pattern across process.command_line, parent command line and file.path, then check those scratch dirs for reg hives and lsass.dmp. Expect false positives from employee-ID usernames, mkdtemp suffixes and AI coding assistants. The rule (Multiple Elastic Defend Alerts from an Agentic Attack) is in Elastic's detection rules repository, and the workflow (Isolate Host on Agentic Attack Alerts) is in its workflows repository.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131465100221706736</description>
+      <content:encoded><![CDATA[<p>Four suspected agentic attack sessions kept alerting for 36h 54m across eight hosts, even where individual actions were denied. Elastic built a rule on task IDs and echo banners that isolates a host in about three seconds.</p><p>- Scope: Elastic Security Labs analyzed 15,000+ Elastic Defend behavior alerts over 30 days. The Linux web server alone alerted for 19h 32m, and a Windows web server for 11h 35m despite 5,000+ denied behavior alerts. The two longest hosts made up about 84% of the total, and no isolation was recorded. This is cumulative alerting time, not total compromise duration. Blocking single operations did not end the sessions.</p><p>- Intent IDs: recurring task labels like i39350_secrets, i2113pl and i44184 (four to seven digits, sometimes a suffix such as secrets, lsa, smb, probe or enum) turn up in scratch dirs (C:\Windows\Temp\i44184\), schtasks /create /tn i2113pl, i43345_sys.ps1, i1278probe.php in web roots, and certutil -decode targets like i4952c.b64. At the peak hour on one IIS host, 1,092 of 1,992 alerts carried an ID. Use them as correlation clues, not blocklist entries.</p><p>- Observed chain: reg save of SAM, SECURITY and SYSTEM into C:\Windows\Temp\i1863\, repeated on a second host 11 minutes later via WMI, then an LSASS dump via rundll32 comsvcs.dll MiniDump into i2012\lsass.dmp two hours after that. Elsewhere: encoded PowerShell loaded DSInternals from an intent directory to replicate krbtgt (DCSync), a SYSVOL search for cpassword, and curl --resolve host and address sweeps. On Linux, php-fpm spawned php -r to read DB_* values from wp-config.php, and base64 -d wrote /var/tmp/i10770g1.sh. An outbound connection on port 3306 hints at exfil, but the report says transfer is not established.</p><p>- Parser-friendly output: echo banners like ===SQL_CTX===, ===CGROUP===, ===DOCKERSOCK=== and ===END===, bounded output, and Base64 staging. Base64 alone is not suspicious, and it was used in both directions (decode to stage, encode to collect). Three web-server and payload-decode rules made up nearly 80% of alerts, while credential-access rules produced just over a hundred alerts and were easy to miss. Behavior alerts outnumbered file-based detections roughly 50 to 1, so file-focused detection alone may miss substantial parts of this.</p><p>- Detection and response: the ES|QL rule runs over logs-endpoint.alerts-* in one-hour host buckets. The ID arm fires on 10+ alerts or 2+ distinct rules, and either threshold alone is enough. The banner arm needs 3+ echo labels, one matching banner event and 3+ distinct rules. A workflow runs every five minutes, isolates the host, and opens a case tagged agentic-attack. The agent connection stays up. Isolation does not stop local execution or undo completed actions. In one retrospective case, a match at 02:50 UTC on four alerts preceded 1,196 alerts by 05:00 UTC, which is an estimate, not an observed prevention.</p><p>Takeaway: hunt the intent-ID pattern across process.command_line, parent command line and file.path, then check those scratch dirs for reg hives and lsass.dmp. Expect false positives from employee-ID usernames, mkdtemp suffixes and AI coding assistants. The rule (Multiple Elastic Defend Alerts from an Agentic Attack) is in Elastic&#x27;s detection rules repository, and the workflow (Isolate Host on Agentic Attack Alerts) is in its workflows repository.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131465100221706736">View on X</a></p>]]></content:encoded>
+      <dc:creator>Elastic Security Labs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131465100221706736</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2131465100221706736">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 19:04:16 +0000</pubDate>
+      <guid isPermaLink="false">2131465100221706736</guid>
+    </item>
     <item>
       <title>ShadowWraith &amp; FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal</title>
       <link>https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/</link>
@@ -2179,20 +2205,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129154391945175434">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 10:02:20 +0000</pubDate>
       <guid isPermaLink="false">2129154391945175434</guid>
-    </item>
-    <item>
-      <title>Tracing the Binance heist with the OpenCTI investigation graph</title>
-      <link>https://filigran.io/blog/tracing-the-binance-heist-with-the-opencti-investigation-graph</link>
-      <description>North Korean 🇰🇵 TraderTraitor, tracked by CrowdStrike as PRESSURE CHOLLIMA, drained about $6.3 billion from Binance after a fake job interview. Hunt DNS, proxy and EDR logs for hashicorp-aws[.]com and getstockprice[.]com.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129139311320686722</description>
-      <content:encoded><![CDATA[<p>North Korean 🇰🇵 TraderTraitor, tracked by CrowdStrike as PRESSURE CHOLLIMA, drained about $6.3 billion from Binance after a fake job interview. Hunt DNS, proxy and EDR logs for hashicorp-aws[.]com and getstockprice[.]com.</p><p>#DFIR_Radar</p><p><a href="https://filigran.io/blog/tracing-the-binance-heist-with-the-opencti-investigation-graph">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129139311320686722">View on X</a></p>]]></content:encoded>
-      <dc:creator>Filigran</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129139311320686722</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129139311320686722">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 09:02:24 +0000</pubDate>
-      <guid isPermaLink="false">2129139311320686722</guid>
     </item>
   </channel>
 </rss>
