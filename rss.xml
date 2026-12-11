@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 17:04:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 18:04:31 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>ShadowWraith &amp; FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal</title>
+      <link>https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/</link>
+      <description>Microsoft details Secret Blizzard's .NET tooling: the ShadowWraith backdoor, the three-process FrostyStash framework, and FrostyMorph, an obfuscator that hides its decryption key in .NET metadata. Russian 🇷🇺 espionage, with heavy focus on Ukraine 🇺🇦.
+
+- Who and where: CISA attributes Secret Blizzard (overlaps Turla, VENOMOUS BEAR, Uroburos, Snake) to Center 16 of Russia's 🇷🇺 FSB. ShadowWraith is used by Storm-2453, assessed with moderate confidence as a sub-cluster focused on Asia and the Middle East. FrostyStash is used by the Kazuar sub-cluster, mainly Europe, Asia and South America. Both actively target Ukraine 🇺🇦.
+
+- ShadowWraith: a 64-bit .NET backdoor that compiles operator-supplied C# in memory, either run once or kept as a persistent module (source begins with "// Refs :"). Module commands include Execute, ModifyInterval, RegisterModule, RemovePersistence and AddC2Layer. Config is AES-encrypted and embedded, with a sample C2 of hxxp://ai104xrppc.smartrelease[.]jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd.php, a path styled like a WordPress plugin. Traffic passes four layers: registration payload, RSA_AES (type 48), XOR transport (type 20785, 51-byte random key), then an HTTPS POST. Possible body shapes: 3=&lt;encoded_blob&gt;, [action_key]=2&amp;[data_key]=&lt;encoded_data&gt;, or p=3&amp;q=&lt;encoded_blob&gt;. Sample SHA-256: c215f5a83d31fcf0e4c09866676c553a934c0885aed6914c41cbce9b56bc7f16.
+
+- FrostyStash (also STOCKSTAY): bridge, network and system components, each a hidden WinForms app. The bridge reads an encrypted config (PBKDF2 key from a hard-coded string or the machine name) and keeps state in an on-disk SQLite database with Market, News and Trade tables. The network component holds the WebSocket to C2. The system component does host recon, recursive file discovery, in-memory ZIP staging with Base64, file write/delete, screenshots and process execution. Components talk via EnumWindows, SendMessage and COPYDATASTRUCT using JSON with Guid and MessageData. Health pings go out every ten seconds. Google Threat Intelligence Group first exposed it in June 2026.
+
+- FrostyMorph (K1MORPHER): obfuscates common data types and resolves them at runtime with the Squirrel3 PRNG. The key comes from the assembly's GUID metadata stream: the Decrypt function uses StackFrame and MethodBase to reach the calling module's ModuleVersionId, then feeds that GUID into Squirrel3. It protects both FrostyStash and Kazuar. Microsoft released a FrostyMorph deobfuscator.
+
+- Impact: the goal is long-term access for intelligence collection, with documents, PDFs and email content exfiltrated. Targets are mainly foreign ministries, embassies, government offices, defense departments and defense contractors.
+
+Takeaway for responders: ShadowWraith modules live in memory, so capture memory before reboot or cleanup. On FrostyStash hosts, look for hidden WinForms processes, window-message IPC between the component processes, a SQLite file with Market/News/Trade tables, and outbound WebSocket sessions. For ShadowWraith, check proxy logs (with TLS inspection) for POST bodies matching the formats above. When triaging samples, the ModuleVersionId is the source of the decryption key, so run the released deobfuscator. SHA-256s for ShadowWraith and each FrostyStash component are in the report's IOC table; Microsoft Defender detection names are listed separately.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131450066439139433</description>
+      <content:encoded><![CDATA[<p>Microsoft details Secret Blizzard&#x27;s .NET tooling: the ShadowWraith backdoor, the three-process FrostyStash framework, and FrostyMorph, an obfuscator that hides its decryption key in .NET metadata. Russian 🇷🇺 espionage, with heavy focus on Ukraine 🇺🇦.</p><p>- Who and where: CISA attributes Secret Blizzard (overlaps Turla, VENOMOUS BEAR, Uroburos, Snake) to Center 16 of Russia&#x27;s 🇷🇺 FSB. ShadowWraith is used by Storm-2453, assessed with moderate confidence as a sub-cluster focused on Asia and the Middle East. FrostyStash is used by the Kazuar sub-cluster, mainly Europe, Asia and South America. Both actively target Ukraine 🇺🇦.</p><p>- ShadowWraith: a 64-bit .NET backdoor that compiles operator-supplied C# in memory, either run once or kept as a persistent module (source begins with &quot;// Refs :&quot;). Module commands include Execute, ModifyInterval, RegisterModule, RemovePersistence and AddC2Layer. Config is AES-encrypted and embedded, with a sample C2 of hxxp://ai104xrppc.smartrelease[.]jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd.php, a path styled like a WordPress plugin. Traffic passes four layers: registration payload, RSA_AES (type 48), XOR transport (type 20785, 51-byte random key), then an HTTPS POST. Possible body shapes: 3=&lt;encoded_blob&gt;, [action_key]=2&amp;[data_key]=&lt;encoded_data&gt;, or p=3&amp;q=&lt;encoded_blob&gt;. Sample SHA-256: c215f5a83d31fcf0e4c09866676c553a934c0885aed6914c41cbce9b56bc7f16.</p><p>- FrostyStash (also STOCKSTAY): bridge, network and system components, each a hidden WinForms app. The bridge reads an encrypted config (PBKDF2 key from a hard-coded string or the machine name) and keeps state in an on-disk SQLite database with Market, News and Trade tables. The network component holds the WebSocket to C2. The system component does host recon, recursive file discovery, in-memory ZIP staging with Base64, file write/delete, screenshots and process execution. Components talk via EnumWindows, SendMessage and COPYDATASTRUCT using JSON with Guid and MessageData. Health pings go out every ten seconds. Google Threat Intelligence Group first exposed it in June 2026.</p><p>- FrostyMorph (K1MORPHER): obfuscates common data types and resolves them at runtime with the Squirrel3 PRNG. The key comes from the assembly&#x27;s GUID metadata stream: the Decrypt function uses StackFrame and MethodBase to reach the calling module&#x27;s ModuleVersionId, then feeds that GUID into Squirrel3. It protects both FrostyStash and Kazuar. Microsoft released a FrostyMorph deobfuscator.</p><p>- Impact: the goal is long-term access for intelligence collection, with documents, PDFs and email content exfiltrated. Targets are mainly foreign ministries, embassies, government offices, defense departments and defense contractors.</p><p>Takeaway for responders: ShadowWraith modules live in memory, so capture memory before reboot or cleanup. On FrostyStash hosts, look for hidden WinForms processes, window-message IPC between the component processes, a SQLite file with Market/News/Trade tables, and outbound WebSocket sessions. For ShadowWraith, check proxy logs (with TLS inspection) for POST bodies matching the formats above. When triaging samples, the ModuleVersionId is the source of the decryption key, so run the released deobfuscator. SHA-256s for ShadowWraith and each FrostyStash component are in the report&#x27;s IOC table; Microsoft Defender detection names are listed separately.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131450066439139433">View on X</a></p>]]></content:encoded>
+      <dc:creator>Microsoft Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131450066439139433</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2131450066439139433">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 18:04:31 +0000</pubDate>
+      <guid isPermaLink="false">2131450066439139433</guid>
+    </item>
     <item>
       <title>Above the Fold: iOS Exploit Kits Hide in the Front Pages of Global News Sites</title>
       <link>https://www.iverify.com/blog/ios-exploit-kits-global-news-sites</link>
@@ -2167,20 +2193,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129139311320686722">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 09:02:24 +0000</pubDate>
       <guid isPermaLink="false">2129139311320686722</guid>
-    </item>
-    <item>
-      <title>Fake Adobe Update Emails Are Handing Threat Actors Remote Control of Victims’ Computers</title>
-      <link>https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers</link>
-      <description>Fake Adobe update emails drop abused ConnectWise ScreenConnect in 60% of campaigns, reporting up 5x since 2025. Alert on installers from Downloads, new remote access services, and unfamiliar RAT servers.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129124330550259742</description>
-      <content:encoded><![CDATA[<p>Fake Adobe update emails drop abused ConnectWise ScreenConnect in 60% of campaigns, reporting up 5x since 2025. Alert on installers from Downloads, new remote access services, and unfamiliar RAT servers.</p><p>#DFIR_Radar</p><p><a href="https://cofense.com/blog/fake-adobe-update-emails-are-handing-threat-actors-remote-control-of-victims-computers">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129124330550259742">View on X</a></p>]]></content:encoded>
-      <dc:creator>Cofense</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129124330550259742</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129124330550259742">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 08:02:53 +0000</pubDate>
-      <guid isPermaLink="false">2129124330550259742</guid>
     </item>
   </channel>
 </rss>
