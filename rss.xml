@@ -5,8 +5,40 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 21:03:30 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 22:03:45 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Defending Your Directory: An Expert Guide to Securing Active Directory Against DCSync Attacks</title>
+      <link>https://www.nccgroup.com/research/defending-your-directory-an-expert-guide-to-securing-active-directory-against-dcsync-attacks/</link>
+      <description>DCSync lets an attacker pose as a domain controller and pull password hashes over legitimate AD replication, with no touch on the target's memory. NCC Group's guide covers the Event ID 4662 signals and the hardening that makes it harder.
+
+- How it works: Domains with multiple DCs keep them in sync through MS-DRSR. In a DCSync attack (T1003.006, under OS Credential Dumping T1003), the attacker calls the GetNCChanges function and the DC returns replication data that includes password hashes. The hashes can then be cracked or used directly for pass-the-hash and pass-the-ticket. It can run from any domain-joined machine.
+
+- Tooling and prerequisites: Mimikatz runs it locally using its lsadump module with a /user target. Remotely, impacket-secretsdump does the same job. The attacker needs replication rights on the AD objects. By default only Domain Admins, Enterprise Admins, Administrators and Domain Controllers hold them. That means this is a post-compromise move: the attacker already has a strong foothold, or already has Domain Admin and is harvesting more credentials or going after a specific account.
+
+- The core artifact: Windows Security Event ID 4662 ("An operation was performed on an object"), stored in C:\Windows\System32\winevt\Logs\Security.evtx. Look in the event properties for these replication rights:
+
+1131f6aa-9c07-11d1-f79f-00c04fc2dcd2 (DS-Replication-Get-Changes)
+
+1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 (DS-Replication-Get-Changes-All)
+
+89e95b76-444d-4c62-991a-0facbeda640c (DS-Replication-Get-Changes-In-Filtered-Set)
+
+- Why it is hard: The traffic is legitimate replication, so detection needs specialized monitoring. The report says even with detection rules in place, hits must be investigated further to rule out false positives. A Sigma rule for replication privilege access (SecretDump, DCSync) is linked in the report.
+
+- Prevention and audit: Restrict Replicating Directory Changes and Replicating Directory Changes All to domain controllers and trusted admin accounts only. Apply least privilege and strip Domain Admin and Enterprise Admin from users and service accounts that do not need them. Enable Advanced Auditing for "Directory Services Replication" and "Logon/Logoff". Sysmon is suggested for visibility, tracking use of the DRSUAPI DsGetNCChanges function. Also audit membership of the high-privilege groups the report lists: Domain Admins, Enterprise Admins, Administrators, Schema Admins, Backup Operators, Account Operators, Server Operators, Domain Controllers, Print Operators, Replicator, Enterprise Key Admins and Key Admins.
+
+Takeaway: Before you need it, confirm 4662 is actually being logged on your DCs, since it only exists if auditing captured it. Then hunt Security.evtx on your DCs for 4662 events carrying the three GUIDs above. Compare the requesting accounts against your expected set of DCs and trusted admin accounts, and treat any other account as a lead. If one fires, scope fast: assume the hashes for the targeted accounts are exposed, and work out how the attacker got replication rights and which account they used. Use the Sigma rule in the report as a starting point, then tune it against your own replication baseline.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131510268681236596</description>
+      <content:encoded><![CDATA[<p>DCSync lets an attacker pose as a domain controller and pull password hashes over legitimate AD replication, with no touch on the target&#x27;s memory. NCC Group&#x27;s guide covers the Event ID 4662 signals and the hardening that makes it harder.</p><p>- How it works: Domains with multiple DCs keep them in sync through MS-DRSR. In a DCSync attack (T1003.006, under OS Credential Dumping T1003), the attacker calls the GetNCChanges function and the DC returns replication data that includes password hashes. The hashes can then be cracked or used directly for pass-the-hash and pass-the-ticket. It can run from any domain-joined machine.</p><p>- Tooling and prerequisites: Mimikatz runs it locally using its lsadump module with a /user target. Remotely, impacket-secretsdump does the same job. The attacker needs replication rights on the AD objects. By default only Domain Admins, Enterprise Admins, Administrators and Domain Controllers hold them. That means this is a post-compromise move: the attacker already has a strong foothold, or already has Domain Admin and is harvesting more credentials or going after a specific account.</p><p>- The core artifact: Windows Security Event ID 4662 (&quot;An operation was performed on an object&quot;), stored in C:\Windows\System32\winevt\Logs\Security.evtx. Look in the event properties for these replication rights:</p><p>1131f6aa-9c07-11d1-f79f-00c04fc2dcd2 (DS-Replication-Get-Changes)</p><p>1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 (DS-Replication-Get-Changes-All)</p><p>89e95b76-444d-4c62-991a-0facbeda640c (DS-Replication-Get-Changes-In-Filtered-Set)</p><p>- Why it is hard: The traffic is legitimate replication, so detection needs specialized monitoring. The report says even with detection rules in place, hits must be investigated further to rule out false positives. A Sigma rule for replication privilege access (SecretDump, DCSync) is linked in the report.</p><p>- Prevention and audit: Restrict Replicating Directory Changes and Replicating Directory Changes All to domain controllers and trusted admin accounts only. Apply least privilege and strip Domain Admin and Enterprise Admin from users and service accounts that do not need them. Enable Advanced Auditing for &quot;Directory Services Replication&quot; and &quot;Logon/Logoff&quot;. Sysmon is suggested for visibility, tracking use of the DRSUAPI DsGetNCChanges function. Also audit membership of the high-privilege groups the report lists: Domain Admins, Enterprise Admins, Administrators, Schema Admins, Backup Operators, Account Operators, Server Operators, Domain Controllers, Print Operators, Replicator, Enterprise Key Admins and Key Admins.</p><p>Takeaway: Before you need it, confirm 4662 is actually being logged on your DCs, since it only exists if auditing captured it. Then hunt Security.evtx on your DCs for 4662 events carrying the three GUIDs above. Compare the requesting accounts against your expected set of DCs and trusted admin accounts, and treat any other account as a lead. If one fires, scope fast: assume the hashes for the targeted accounts are exposed, and work out how the attacker got replication rights and which account they used. Use the Sigma rule in the report as a starting point, then tune it against your own replication baseline.</p><p>#DFIR_Radar</p><p><a href="https://www.nccgroup.com/research/defending-your-directory-an-expert-guide-to-securing-active-directory-against-dcsync-attacks/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131510268681236596">View on X</a></p>]]></content:encoded>
+      <dc:creator>NCC Group Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131510268681236596</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2131510268681236596">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 22:03:45 +0000</pubDate>
+      <guid isPermaLink="false">2131510268681236596</guid>
+    </item>
     <item>
       <title>IIS-Schwachstellen: Was nun?</title>
       <link>https://blog.compass-security.com/2026/12/iis-schwachstellen-was-nun/</link>
@@ -2223,20 +2255,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129199704080785428">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 13:02:23 +0000</pubDate>
       <guid isPermaLink="false">2129199704080785428</guid>
-    </item>
-    <item>
-      <title>Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems</title>
-      <link>https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html</link>
-      <description>Iranian 🇮🇷 group TGR-STA-1128 (Cyber Av3ngers) now targets exposed PLCs across vendors in US 🇺🇸 and UK 🇬🇧 water and energy. Hunt for unexpected CIP transactions and traffic from 141.11.164[.]153.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129184739399512084</description>
-      <content:encoded><![CDATA[<p>Iranian 🇮🇷 group TGR-STA-1128 (Cyber Av3ngers) now targets exposed PLCs across vendors in US 🇺🇸 and UK 🇬🇧 water and energy. Hunt for unexpected CIP transactions and traffic from 141.11.164[.]153.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129184739399512084">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129184739399512084</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129184739399512084">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 12:02:55 +0000</pubDate>
-      <guid isPermaLink="false">2129184739399512084</guid>
     </item>
   </channel>
 </rss>
