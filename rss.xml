@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 04:03:18 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 05:03:48 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Exposed ransomware server reveals 238 compromised FortiGate firewalls</title>
+      <link>https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/</link>
+      <description>An exposed ransomware staging server shows a threat actor holding administrator sessions on 238 FortiGate firewalls across 27 countries. They used the firewalls to harvest credentials, enter corporate networks over VPN, and prepare Contracon ransomware attacks.
+
+- Discovery: SOCRadar found an unauthenticated Python HTTP server exposing the operator's working directory, with files collected October 3 to 7, 2026. It held stolen admin sessions for 238 devices, 60 exported firewall configurations, corporate credentials, stolen data, and previously undocumented "Contracon" encryptors. The initial access method is unknown: the server has no exploit or brute-force tooling.
+
+- Firewall persistence: More than half of the configs (34 of 59) were exported using planted backdoor admin accounts with service-impersonating names like "forticloud-sync". VPN, local-user, and directory passwords were then recovered from the configs with a FortiOS decryption script on the same server. 18 configs carried malicious FortiOS Automation Stitches that restored the rogue "forticloud-sync" admin account and its password every day. Deleting the account or changing its password would not evict the actor. One variant restored two rogue admins and re-enabled external management access an hour after an admin changed the config.
+
+- Possible lineage: The backdoor account names match public reporting on mass exploitation of the FortiOS authentication bypasses CVE-2024-55591 and CVE-2025-24472. Fortinet patched both in 2025, and CVE-2024-55591 was exploited as a zero-day. Forescout reported "forticloud-sync" in March 2025 in attacks by Mora_001, who deployed SuperBlack ransomware. SOCRadar does not claim the exploitation path here, only the naming overlap.
+
+- Post-compromise tooling: With creds from the configs, the actor used VPN to reach Windows domains, virtualization platforms, and backup infrastructure. The server held tools for credential theft, VMware vCenter access, Veeam exploitation, and disabling endpoint security. SOCRadar also found staging for an attack on 14 VMware ESXi hosts at a textile manufacturer.
+
+- Ransomware: Contracon encryptors for Windows and ESXi are modified versions of The Gentlemen's ransomware. They append the .t3zkep extension and drop README-CONTRACON.txt ransom notes. The actor also prepared Krybit's data theft malware for an attack on Malaysia's 🇲🇾 Main Place Mall, which later appeared on Krybit's leak site. No Contracon leak site or victim list was found, so SOCRadar suspects an affiliate side project.
+
+Takeaway: treat the firewall as an evidence source and a potential foothold. Audit every FortiGate for unauthorized admin accounts, suspicious configuration exports, and malicious Automation Stitches, especially ones named "Automatically Syncing" or "Forticloud-Sync". Check whether management services were re-exposed externally after config changes. Preserve the config and admin account list before remediation, since the stitches will quietly undo cleanup. If you find compromise, SOCRadar advises rebuilding the device, rotating admin, VPN, and LDAP credentials, reissuing VPN certificates, and restricting management interface access. Then hunt downstream for VPN sessions using credentials stored in that firewall's config, and follow-on access to vCenter, Veeam, and ESXi hosts.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131253593345069369</description>
+      <content:encoded><![CDATA[<p>An exposed ransomware staging server shows a threat actor holding administrator sessions on 238 FortiGate firewalls across 27 countries. They used the firewalls to harvest credentials, enter corporate networks over VPN, and prepare Contracon ransomware attacks.</p><p>- Discovery: SOCRadar found an unauthenticated Python HTTP server exposing the operator&#x27;s working directory, with files collected October 3 to 7, 2026. It held stolen admin sessions for 238 devices, 60 exported firewall configurations, corporate credentials, stolen data, and previously undocumented &quot;Contracon&quot; encryptors. The initial access method is unknown: the server has no exploit or brute-force tooling.</p><p>- Firewall persistence: More than half of the configs (34 of 59) were exported using planted backdoor admin accounts with service-impersonating names like &quot;forticloud-sync&quot;. VPN, local-user, and directory passwords were then recovered from the configs with a FortiOS decryption script on the same server. 18 configs carried malicious FortiOS Automation Stitches that restored the rogue &quot;forticloud-sync&quot; admin account and its password every day. Deleting the account or changing its password would not evict the actor. One variant restored two rogue admins and re-enabled external management access an hour after an admin changed the config.</p><p>- Possible lineage: The backdoor account names match public reporting on mass exploitation of the FortiOS authentication bypasses CVE-2024-55591 and CVE-2025-24472. Fortinet patched both in 2025, and CVE-2024-55591 was exploited as a zero-day. Forescout reported &quot;forticloud-sync&quot; in March 2025 in attacks by Mora_001, who deployed SuperBlack ransomware. SOCRadar does not claim the exploitation path here, only the naming overlap.</p><p>- Post-compromise tooling: With creds from the configs, the actor used VPN to reach Windows domains, virtualization platforms, and backup infrastructure. The server held tools for credential theft, VMware vCenter access, Veeam exploitation, and disabling endpoint security. SOCRadar also found staging for an attack on 14 VMware ESXi hosts at a textile manufacturer.</p><p>- Ransomware: Contracon encryptors for Windows and ESXi are modified versions of The Gentlemen&#x27;s ransomware. They append the .t3zkep extension and drop README-CONTRACON.txt ransom notes. The actor also prepared Krybit&#x27;s data theft malware for an attack on Malaysia&#x27;s 🇲🇾 Main Place Mall, which later appeared on Krybit&#x27;s leak site. No Contracon leak site or victim list was found, so SOCRadar suspects an affiliate side project.</p><p>Takeaway: treat the firewall as an evidence source and a potential foothold. Audit every FortiGate for unauthorized admin accounts, suspicious configuration exports, and malicious Automation Stitches, especially ones named &quot;Automatically Syncing&quot; or &quot;Forticloud-Sync&quot;. Check whether management services were re-exposed externally after config changes. Preserve the config and admin account list before remediation, since the stitches will quietly undo cleanup. If you find compromise, SOCRadar advises rebuilding the device, rotating admin, VPN, and LDAP credentials, reissuing VPN certificates, and restricting management interface access. Then hunt downstream for VPN sessions using credentials stored in that firewall&#x27;s config, and follow-on access to vCenter, Veeam, and ESXi hosts.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131253593345069369">View on X</a></p>]]></content:encoded>
+      <dc:creator>Bleeping Computer</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131253593345069369</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2131253593345069369">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 05:03:48 +0000</pubDate>
+      <guid isPermaLink="false">2131253593345069369</guid>
+    </item>
     <item>
       <title>NemesIIS: one request, three compatibility defaults</title>
       <link>https://pentera.io/blog/nemesiis-one-request-three-compatibility-defaults/</link>
@@ -2183,20 +2209,6 @@ Takeaway: check endpoints for Chrome extensions installed outside the Chrome Web
       <source url="https://x.com/DFIR_Radar/status/2128943071479910500">DFIR Radar</source>
       <pubDate>Fri, 04 Dec 2026 20:02:37 +0000</pubDate>
       <guid isPermaLink="false">2128943071479910500</guid>
-    </item>
-    <item>
-      <title>ClickFix Incident Response: A No-Shame Playbook</title>
-      <link>https://www.huntress.com/blog/clickfix-incident-response</link>
-      <description>ClickFix lure from a paid Google ad at docker.com-secure-sandbox-for-ai-agent.workers[.]dev used winget to install Deno and run a backdoor. Hunt the host for its Run key and 5-minute scheduled task.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2128928057285050846</description>
-      <content:encoded><![CDATA[<p>ClickFix lure from a paid Google ad at docker.com-secure-sandbox-for-ai-agent.workers[.]dev used winget to install Deno and run a backdoor. Hunt the host for its Run key and 5-minute scheduled task.</p><p>#DFIR_Radar</p><p><a href="https://www.huntress.com/blog/clickfix-incident-response">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2128928057285050846">View on X</a></p>]]></content:encoded>
-      <dc:creator>Huntress</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2128928057285050846</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2128928057285050846">DFIR Radar</source>
-      <pubDate>Fri, 04 Dec 2026 19:02:57 +0000</pubDate>
-      <guid isPermaLink="false">2128928057285050846</guid>
     </item>
   </channel>
 </rss>
