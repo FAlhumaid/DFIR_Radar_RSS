@@ -5,8 +5,51 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 22:03:45 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 23:04:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Stolen Twice: Inside the Attack on the Stormcheck Card Checker</title>
+      <link>https://threatmon.io/stormcheck-card-checker-breach/</link>
+      <description>An operator exploited unpatched Livewire (CVE-2025-54068) on the Stormcheck card checker's admin login on 21 Nov 2026 and took the live database plus 33 March backups. That is 1,346,940 unique stolen card numbers, stolen a second time.
+
+- Entry: Stormcheck's admin panel ran Filament 3.3.14 and Livewire 3.6.3, with a Laravel API behind Cloudflare. The operator used the public Livepyre exploit for CVE-2025-54068, an unauthenticated RCE in Livewire up to 3.6.3, so no account was needed. Commands ran as the web user ploi. Later tasks were base64-encoded PHP scripts written to /tmp, run, then deleted. The report gives no CVSS score.
+
+- Why it was bigger than expected: the app config gave up the database password, the Laravel app key and the keys of three payment providers. Stormcheck had purged old cards from the live DB, but the 33 backups (2.5 GB, 20-28 March) still held them. The count is 735,390 cards in the live DB and 611,646 in backups. 461,013 were reported live at least once. US-issued cards are 756,766 (56.2%), and 92.2% had not expired by December 2026. Records include CVVs, expiry dates, ZIP codes and billing addresses. A failed check does not mean a card is safe.
+
+- Exfiltration: data left by HTTP PUT to a listener at 88.99.40[.]45:58913 (hxxp://88.99.40[.]45:58913/), then was copied to the operator's Mac. The same server handled the intrusions and the transfers, which gives investigators a pivot across incidents. Access continued 23 Nov to 6 Dec. On 6 Dec the operator's notes describe a rival intruder using the same flaw. The operator removed the rival's shells and process and reset passwords, but left the hole unpatched.
+
+- Operator: the evidence is PLAYBOOK[.]md, a 743-line Russian-language journal from 19 Nov to 6 Dec, alongside 202 Python scripts and 116 logs. ThreatMon assesses with moderate confidence one Russian-speaking person directing an AI coding agent. The clue is wording like "Read before every session" and deference to "the user's rule". No specific AI product is identified. Scheduled scanners were still running on 10 Dec.
+
+- Wider campaign: the operator hunted merchants whose checkouts post card data to their own servers, using FOFA, PublicWWW and a residential proxy gateway (np.puls-proxy[.]com, ports 11000-11050). Results were thin because hosted payment fields leave nothing to steal. Confirmed hits: SQL injection at a Brazilian 🇧🇷 platform, a German 🇩🇪 retailer via Unzer for WooCommerce (CVE-2026-110009), and a leaked Google OAuth token. At BCheck, a NoSQL injection ({"$ne":null}) plus a purchase-endpoint race condition yielded 155 full cards with PINs. A web shell on a compromised WordPress shop was found at wp-content/plugins/wp-cache-helper/wp-cache-helper.php. CVE-2026-103026 (Paymenter before 1.5.7) was also tested.
+
+Takeaway: hunt for the operator's behaviors listed in the report.
+Web and app layer:
+
+- POST /livewire/update with unusual snapshot payloads to login pages
+
+- JSON login bodies containing MongoDB operators ne, gt or regex
+
+Host and network layer:
+
+- PHP or shell files written to /tmp and deleted within seconds on Laravel hosts
+
+- Outbound HTTP PUT to unknown hosts on high ports
+
+- Logs that shrink, or whose mtime does not match their last entry
+
+- The User-Agent Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 with no AppleWebKit, the operator's default string, used in 56 scripts
+
+Then inventory old backups that still hold card data, and move Livewire to 3.6.4 or later. Issuers should treat every card in the Stormcheck, BCheck and Brazilian 🇧🇷 sets as compromised, including ones that tested dead. The indicator table is in the report, and the full TTI-AP-001 report adds a broader indicator set, a timeline and an ATT&amp;CK mapping.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131525681364283827</description>
+      <content:encoded><![CDATA[<p>An operator exploited unpatched Livewire (CVE-2025-54068) on the Stormcheck card checker&#x27;s admin login on 21 Nov 2026 and took the live database plus 33 March backups. That is 1,346,940 unique stolen card numbers, stolen a second time.</p><p>- Entry: Stormcheck&#x27;s admin panel ran Filament 3.3.14 and Livewire 3.6.3, with a Laravel API behind Cloudflare. The operator used the public Livepyre exploit for CVE-2025-54068, an unauthenticated RCE in Livewire up to 3.6.3, so no account was needed. Commands ran as the web user ploi. Later tasks were base64-encoded PHP scripts written to /tmp, run, then deleted. The report gives no CVSS score.</p><p>- Why it was bigger than expected: the app config gave up the database password, the Laravel app key and the keys of three payment providers. Stormcheck had purged old cards from the live DB, but the 33 backups (2.5 GB, 20-28 March) still held them. The count is 735,390 cards in the live DB and 611,646 in backups. 461,013 were reported live at least once. US-issued cards are 756,766 (56.2%), and 92.2% had not expired by December 2026. Records include CVVs, expiry dates, ZIP codes and billing addresses. A failed check does not mean a card is safe.</p><p>- Exfiltration: data left by HTTP PUT to a listener at 88.99.40[.]45:58913 (hxxp://88.99.40[.]45:58913/), then was copied to the operator&#x27;s Mac. The same server handled the intrusions and the transfers, which gives investigators a pivot across incidents. Access continued 23 Nov to 6 Dec. On 6 Dec the operator&#x27;s notes describe a rival intruder using the same flaw. The operator removed the rival&#x27;s shells and process and reset passwords, but left the hole unpatched.</p><p>- Operator: the evidence is PLAYBOOK[.]md, a 743-line Russian-language journal from 19 Nov to 6 Dec, alongside 202 Python scripts and 116 logs. ThreatMon assesses with moderate confidence one Russian-speaking person directing an AI coding agent. The clue is wording like &quot;Read before every session&quot; and deference to &quot;the user&#x27;s rule&quot;. No specific AI product is identified. Scheduled scanners were still running on 10 Dec.</p><p>- Wider campaign: the operator hunted merchants whose checkouts post card data to their own servers, using FOFA, PublicWWW and a residential proxy gateway (np.puls-proxy[.]com, ports 11000-11050). Results were thin because hosted payment fields leave nothing to steal. Confirmed hits: SQL injection at a Brazilian 🇧🇷 platform, a German 🇩🇪 retailer via Unzer for WooCommerce (CVE-2026-110009), and a leaked Google OAuth token. At BCheck, a NoSQL injection ({&quot;$ne&quot;:null}) plus a purchase-endpoint race condition yielded 155 full cards with PINs. A web shell on a compromised WordPress shop was found at wp-content/plugins/wp-cache-helper/wp-cache-helper.php. CVE-2026-103026 (Paymenter before 1.5.7) was also tested.</p><p>Takeaway: hunt for the operator&#x27;s behaviors listed in the report.<br>Web and app layer:</p><p>- POST /livewire/update with unusual snapshot payloads to login pages</p><p>- JSON login bodies containing MongoDB operators ne, gt or regex</p><p>Host and network layer:</p><p>- PHP or shell files written to /tmp and deleted within seconds on Laravel hosts</p><p>- Outbound HTTP PUT to unknown hosts on high ports</p><p>- Logs that shrink, or whose mtime does not match their last entry</p><p>- The User-Agent Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 with no AppleWebKit, the operator&#x27;s default string, used in 56 scripts</p><p>Then inventory old backups that still hold card data, and move Livewire to 3.6.4 or later. Issuers should treat every card in the Stormcheck, BCheck and Brazilian 🇧🇷 sets as compromised, including ones that tested dead. The indicator table is in the report, and the full TTI-AP-001 report adds a broader indicator set, a timeline and an ATT&amp;CK mapping.</p><p>#DFIR_Radar</p><p><a href="https://threatmon.io/stormcheck-card-checker-breach/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131525681364283827">View on X</a></p>]]></content:encoded>
+      <dc:creator>ThreatMon</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131525681364283827</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2131525681364283827">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 23:04:59 +0000</pubDate>
+      <guid isPermaLink="false">2131525681364283827</guid>
+    </item>
     <item>
       <title>Defending Your Directory: An Expert Guide to Securing Active Directory Against DCSync Attacks</title>
       <link>https://www.nccgroup.com/research/defending-your-directory-an-expert-guide-to-securing-active-directory-against-dcsync-attacks/</link>
@@ -2241,20 +2284,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129245037620027846">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 16:02:31 +0000</pubDate>
       <guid isPermaLink="false">2129245037620027846</guid>
-    </item>
-    <item>
-      <title>BreachForums Database Leak: What the bf.st Dump Reveals</title>
-      <link>https://socradar.io/blog/breachforums-database-leak-bf-st/</link>
-      <description>A rival forum admin leaked the bf[.]st BreachForums MariaDB dump, exposing 342,808 accounts, 98,569 with routable IPs. Treat forum claims as unverified and attribute by contact ID, not brand.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129199704080785428</description>
-      <content:encoded><![CDATA[<p>A rival forum admin leaked the bf[.]st BreachForums MariaDB dump, exposing 342,808 accounts, 98,569 with routable IPs. Treat forum claims as unverified and attribute by contact ID, not brand.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/breachforums-database-leak-bf-st/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129199704080785428">View on X</a></p>]]></content:encoded>
-      <dc:creator>SOCRadar</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129199704080785428</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129199704080785428">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 13:02:23 +0000</pubDate>
-      <guid isPermaLink="false">2129199704080785428</guid>
     </item>
   </channel>
 </rss>
