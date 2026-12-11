@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 10:02:58 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 11:03:55 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fortinet Fixes Critical FortiManager Flaw Exploited in the Wild</title>
+      <link>https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html</link>
+      <description>Fortinet FortiManager and FortiAnalyzer flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild via crafted HTTP(S) requests. Check for /tmp/a_auth_keys.bak using diagnose system filesystem list tmp, then patch.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131344217637343601</description>
+      <content:encoded><![CDATA[<p>Fortinet FortiManager and FortiAnalyzer flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild via crafted HTTP(S) requests. Check for /tmp/a_auth_keys.bak using diagnose system filesystem list tmp, then patch.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131344217637343601">View on X</a></p>]]></content:encoded>
+      <dc:creator>Security Affairs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131344217637343601</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131344217637343601">DFIR Radar</source>
+      <pubDate>Fri, 11 Dec 2026 11:03:55 +0000</pubDate>
+      <guid isPermaLink="false">2131344217637343601</guid>
+    </item>
     <item>
       <title>Update on the May 2026 GitHub security incident</title>
       <link>https://blog.github.com/security/update-on-the-may-2026-github-security-incident/</link>
@@ -2155,32 +2169,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129033603694944499">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 02:02:21 +0000</pubDate>
       <guid isPermaLink="false">2129033603694944499</guid>
-    </item>
-    <item>
-      <title>Introducing AWS Credential Daemon</title>
-      <link>https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/</link>
-      <description>AWS has open sourced AWS Credential Daemon (credsd), with preview AWS CLI integration, to move long-lived keys and session tokens out of plaintext ~/.aws/ files. The target is local AI coding agents, which inherit everything a developer's uid can read.
-
-- The problem: OS file permissions and DAC cannot tell a developer typing in a terminal from an agent running under the same uid. Extended sign-in sessions, now configurable up to 90 days for IAM users and roles, widen the window. The report names three risks: ambient authority beyond the task, prompt injection through untrusted inputs that leaks credentials from disk, and portable session files. A single copied file from ~/.aws/ can give an attacker replayable, persistent cloud access.
-
-- How it works: aws configure credential-daemon install registers a background service and links ~/.aws/credential-daemon.sock. On the next aws login, the CLI asks once whether to seal the session in the daemon. If you say yes, ~/.aws/config holds only credential_storage = daemon and credential_daemon = &lt;name&gt;, and the plaintext session file in ~/.aws/login/cache/ is deleted. Refresh tokens, signing keys, and static IAM keys are encrypted under a key in the macOS data protection keychain or a Linux TPM 2.0, and the daemon only returns sessions, never long-term credentials. aws sso login support is listed as coming soon. Existing static keys move with creds bootstrap and are exchanged for STS GetSessionToken credentials on demand.
-
-- Agent containment: Strands Box fetches credentials from credsd over a local Unix socket and SigV4-signs requests at the egress gateway. The agent only sees placeholder keys. GitHub tokens are injected as an Authorization: Bearer header at the gateway, so they never touch shell history or the sandbox. For agent credentials, credsd applies an inline scope-down at issuance through sts:GetScopedCredentials, so the session is already narrower than its role and nothing holding it can widen it.
-
-- Evidence you get: every credential request is logged locally with the kernel-reported uid, process ID, and executable path of the caller, and known agents are tagged. The report calls this best-effort telemetry that stays on the host. That makes it a triage item to collect before a laptop is reimaged. For reliable agent versus developer separation in CloudTrail, the report says to give the agent a dedicated IAM role paired with sts:GetScopedCredentials.
-
-- Gaps that matter in an investigation: leftover static keys in ~/.aws/credentials or exported in .bashrc and .zshrc are resolved first by AWS SDKs and remain readable by local agents. Old copies in backups or dotfiles stay valid until the key is rotated in IAM. An admin can choose a file backend that keeps the master key in a 0600 file, which depends on full-disk encryption such as LUKS or FileVault. During preview, SDK apps need a credential_process profile, and CLI integration covers macOS and Linux only.
-
-Takeaway: sweep developer endpoints for plaintext keys in ~/.aws/credentials and shell profiles, and treat any hit as a rotation event. On hosts running credsd, check credsd status for the storage backend and run creds list to see sealed credential names. During an incident, preserve the daemon's local audit log alongside CloudTrail, since it records the caller's uid, PID, and executable path and stays only on the host. credsd is Apache 2.0 licensed and the code is on the AWS Credential Daemon GitHub repository.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129019047245422881</description>
-      <content:encoded><![CDATA[<p>AWS has open sourced AWS Credential Daemon (credsd), with preview AWS CLI integration, to move long-lived keys and session tokens out of plaintext ~/.aws/ files. The target is local AI coding agents, which inherit everything a developer&#x27;s uid can read.</p><p>- The problem: OS file permissions and DAC cannot tell a developer typing in a terminal from an agent running under the same uid. Extended sign-in sessions, now configurable up to 90 days for IAM users and roles, widen the window. The report names three risks: ambient authority beyond the task, prompt injection through untrusted inputs that leaks credentials from disk, and portable session files. A single copied file from ~/.aws/ can give an attacker replayable, persistent cloud access.</p><p>- How it works: aws configure credential-daemon install registers a background service and links ~/.aws/credential-daemon.sock. On the next aws login, the CLI asks once whether to seal the session in the daemon. If you say yes, ~/.aws/config holds only credential_storage = daemon and credential_daemon = &lt;name&gt;, and the plaintext session file in ~/.aws/login/cache/ is deleted. Refresh tokens, signing keys, and static IAM keys are encrypted under a key in the macOS data protection keychain or a Linux TPM 2.0, and the daemon only returns sessions, never long-term credentials. aws sso login support is listed as coming soon. Existing static keys move with creds bootstrap and are exchanged for STS GetSessionToken credentials on demand.</p><p>- Agent containment: Strands Box fetches credentials from credsd over a local Unix socket and SigV4-signs requests at the egress gateway. The agent only sees placeholder keys. GitHub tokens are injected as an Authorization: Bearer header at the gateway, so they never touch shell history or the sandbox. For agent credentials, credsd applies an inline scope-down at issuance through sts:GetScopedCredentials, so the session is already narrower than its role and nothing holding it can widen it.</p><p>- Evidence you get: every credential request is logged locally with the kernel-reported uid, process ID, and executable path of the caller, and known agents are tagged. The report calls this best-effort telemetry that stays on the host. That makes it a triage item to collect before a laptop is reimaged. For reliable agent versus developer separation in CloudTrail, the report says to give the agent a dedicated IAM role paired with sts:GetScopedCredentials.</p><p>- Gaps that matter in an investigation: leftover static keys in ~/.aws/credentials or exported in .bashrc and .zshrc are resolved first by AWS SDKs and remain readable by local agents. Old copies in backups or dotfiles stay valid until the key is rotated in IAM. An admin can choose a file backend that keeps the master key in a 0600 file, which depends on full-disk encryption such as LUKS or FileVault. During preview, SDK apps need a credential_process profile, and CLI integration covers macOS and Linux only.</p><p>Takeaway: sweep developer endpoints for plaintext keys in ~/.aws/credentials and shell profiles, and treat any hit as a rotation event. On hosts running credsd, check credsd status for the storage backend and run creds list to see sealed credential names. During an incident, preserve the daemon&#x27;s local audit log alongside CloudTrail, since it records the caller&#x27;s uid, PID, and executable path and stays only on the host. credsd is Apache 2.0 licensed and the code is on the AWS Credential Daemon GitHub repository.</p><p>#DFIR_Radar</p><p><a href="https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129019047245422881">View on X</a></p>]]></content:encoded>
-      <dc:creator>AWS Security Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129019047245422881</comments>
-      <category>CLOUD SECURITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2129019047245422881">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 01:04:31 +0000</pubDate>
-      <guid isPermaLink="false">2129019047245422881</guid>
     </item>
   </channel>
 </rss>
