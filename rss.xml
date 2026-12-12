@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 05:06:34 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:07:39 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NemesIIS (CVE-2026-142748): Sophos Firewall Guidance</title>
+      <link>https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-firewall-guidance</link>
+      <description>NemesIIS (CVE-2026-142748) targets Microsoft IIS servers, and Sophos's firewall guidance tells defenders to look at inbound traffic since Dec 8. Its message: a quiet log does not mean a clean server, so review, don't just patch.
+
+The report is mostly about limiting exposure and catching post-exploitation. The exploit reportedly relies on very long URL paths, and the guidance assumes some IIS servers may already be compromised.
+
+- Exposure: Remove port forwards and NAT rules for IIS apps that don't need to be public. Put admin portals like Exchange, SharePoint and RD Web Access behind ZTNA or a VPN with MFA. Servers that can't be patched and rebooted in time, including Server 2012 and 2012 R2, should come off untrusted networks. Geoblocking countries with no business reason to reach your IIS servers cuts noise, but the report says it is not a substitute for patching.
+
+- Inspection: Terminate TLS on the WAF so requests can be inspected, and set a maximum URL length, since the exploit uses very long paths. The report notes firewall rules aren't evaluated for traffic to a WAF interface, so use a blackhole DNAT rule or the WAF's blocked-countries setting. Apply IPS to every rule allowing inbound traffic to IIS, set to drop rather than alert only. The report lists IPS signature IDs 2313414, 67593, 67594 and 67595, and says to confirm automatic signature updates are on.
+
+- Post-exploitation tells: The report flags any traffic to port 8008 as a sign of tunnelling out, and asks defenders to block outbound traffic from web servers by default, including raw IP addresses and high ports such as 8000 to 8999. Endpoint telemetry of w3wp.exe launching suspicious processes is the process-level signal to watch.
+
+- Containment: Keep IIS servers in their own DMZ and block RDP, SMB, RPC and SSH from them to the internal network. In the cloud, also block 169.254.169[.]254 so a compromised server can't reach the instance metadata service.
+
+- Logging: Turn on full logging on web rules and forward it to Sophos Central or a SIEM. Review inbound traffic since Dec 8, and if logs have rotated, fall back to NetFlow in Fusion. Logs are what let you scope the incident later, so preserve them before they age out.
+
+Takeaway: don't treat this as patch-and-move-on. Pull inbound web traffic to IIS since Dec 8 and look for abnormally long request paths. Hunt for w3wp.exe spawning child processes, and for any outbound connection from web servers to port 8008 or the 8000 to 8999 range. If you find one, preserve the IIS logs and a memory image before remediation. Then patch and reboot, or pull unpatchable hosts like Server 2012 and 2012 R2 off untrusted networks.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131632046975971810</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748) targets Microsoft IIS servers, and Sophos&#x27;s firewall guidance tells defenders to look at inbound traffic since Dec 8. Its message: a quiet log does not mean a clean server, so review, don&#x27;t just patch.</p><p>The report is mostly about limiting exposure and catching post-exploitation. The exploit reportedly relies on very long URL paths, and the guidance assumes some IIS servers may already be compromised.</p><p>- Exposure: Remove port forwards and NAT rules for IIS apps that don&#x27;t need to be public. Put admin portals like Exchange, SharePoint and RD Web Access behind ZTNA or a VPN with MFA. Servers that can&#x27;t be patched and rebooted in time, including Server 2012 and 2012 R2, should come off untrusted networks. Geoblocking countries with no business reason to reach your IIS servers cuts noise, but the report says it is not a substitute for patching.</p><p>- Inspection: Terminate TLS on the WAF so requests can be inspected, and set a maximum URL length, since the exploit uses very long paths. The report notes firewall rules aren&#x27;t evaluated for traffic to a WAF interface, so use a blackhole DNAT rule or the WAF&#x27;s blocked-countries setting. Apply IPS to every rule allowing inbound traffic to IIS, set to drop rather than alert only. The report lists IPS signature IDs 2313414, 67593, 67594 and 67595, and says to confirm automatic signature updates are on.</p><p>- Post-exploitation tells: The report flags any traffic to port 8008 as a sign of tunnelling out, and asks defenders to block outbound traffic from web servers by default, including raw IP addresses and high ports such as 8000 to 8999. Endpoint telemetry of w3wp.exe launching suspicious processes is the process-level signal to watch.</p><p>- Containment: Keep IIS servers in their own DMZ and block RDP, SMB, RPC and SSH from them to the internal network. In the cloud, also block 169.254.169[.]254 so a compromised server can&#x27;t reach the instance metadata service.</p><p>- Logging: Turn on full logging on web rules and forward it to Sophos Central or a SIEM. Review inbound traffic since Dec 8, and if logs have rotated, fall back to NetFlow in Fusion. Logs are what let you scope the incident later, so preserve them before they age out.</p><p>Takeaway: don&#x27;t treat this as patch-and-move-on. Pull inbound web traffic to IIS since Dec 8 and look for abnormally long request paths. Hunt for w3wp.exe spawning child processes, and for any outbound connection from web servers to port 8008 or the 8000 to 8999 range. If you find one, preserve the IIS logs and a memory image before remediation. Then patch and reboot, or pull unpatchable hosts like Server 2012 and 2012 R2 off untrusted networks.</p><p>#DFIR_Radar</p><p><a href="https://www.sophos.com/en-us/blog/nemesiis-cve-2026-142748-sophos-firewall-guidance">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131632046975971810">View on X</a></p>]]></content:encoded>
+      <dc:creator>Sophos News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131632046975971810</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131632046975971810">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 06:07:39 +0000</pubDate>
+      <guid isPermaLink="false">2131632046975971810</guid>
+    </item>
     <item>
       <title>Two new ways Elastic Defend protects endpoints: Linux ransomware behavior blocking and custom YARA memory scanning</title>
       <link>https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning</link>
@@ -2302,20 +2330,6 @@ Takeaway: Hunt scheduled tasks with Google or Microsoft updater names that fire 
       <source url="https://x.com/DFIR_Radar/status/2129864493689614799">DFIR Radar</source>
       <pubDate>Mon, 07 Dec 2026 09:04:01 +0000</pubDate>
       <guid isPermaLink="false">2129864493689614799</guid>
-    </item>
-    <item>
-      <title>FBI urges automated defenses against AI-powered cyberattacks</title>
-      <link>https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/</link>
-      <description>FBI warns of AI-automated ARTEX attacks on critical infrastructure, publishing 102 IPs and other IOCs. Hunt for accounts created seconds apart and artex-auth-pentest User-Agents, though attackers may change them.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129637532467929210</description>
-      <content:encoded><![CDATA[<p>FBI warns of AI-automated ARTEX attacks on critical infrastructure, publishing 102 IPs and other IOCs. Hunt for accounts created seconds apart and artex-auth-pentest User-Agents, though attackers may change them.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129637532467929210">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129637532467929210</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129637532467929210">DFIR Radar</source>
-      <pubDate>Sun, 06 Dec 2026 18:02:10 +0000</pubDate>
-      <guid isPermaLink="false">2129637532467929210</guid>
     </item>
   </channel>
 </rss>
