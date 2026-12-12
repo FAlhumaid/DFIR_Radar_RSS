@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:06:39 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 01:03:50 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance</title>
+      <link>https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/</link>
+      <description>CVE-2026-142748 (NemesIIS), an unauthenticated ASP.NET RCE, is under active exploitation, much of it by the ARTEX agentic framework. IIS bypass CVE-2026-105519, also actively exploited, got an out-of-band patch. Both patches need a full server reboot.
+
+- CVE-2026-142748 hits the ASP.NET runtime compilation pipeline on .NET Framework 3.5 and 4.x, and any existing .aspx page can be the target. Exchange and SharePoint are in scope. The request manipulates the path and carries inline VB fragments that shape the generated source. In the Exchange example, the POST goes to /EWS/(X(A))/ and the injected code exports the Exchange Auth Certificate (T1552.004), writing the result back in the HTTP response. Patched in the December 8, 2026 updates.
+
+- The host chain is the evidence. w3wp.exe launches vbc.exe, loads an App_Web_*.dll named for the target page (for example App_Web_default.aspx.*.dll), then spawns discovery commands: whoami, hostname, ipconfig, tasklist, netstat -ano, net user, route print (T1059.003). ARTEX writes its name and an intent number into commands. On one server, cmd /c echo artex-7421 ran about one second after vbc.exe.
+
+- ARTEX post-breach activity varied by server. Server A: over 21 minutes, machineKey config searches, password-hash queries, and probes of a local Azure Arc identity endpoint. Server B: HashiCorp Vault and connection-string hunting, then IPC, NETLOGON and SYSVOL access attempts. Server C: srv.exe tried to write sh.aspx under an Office Web Apps web root (T1505.003). Server D: PrintSpoofer and GodPotato, with the GodPotato activity blocked, plus Redis probes.
+
+- CVE-2026-105519 is an IIS flaw. Crafted cookieless path and query sequences make authorization and handler selection evaluate different paths. Depending on configuration, impact ranges from access-restriction bypass to information or source exposure, DoS, RCE, or machine-key extraction on classic ASP.NET. The example request is GET /app/(X(A))/secret/h.ashx/.../..?\..\...\WebResource.axd?id=7. It leaves no evidence on disk, so IIS request logs are the primary source. Microsoft is tracking active exploitation of it too, and assesses AOFs will highly likely be used to accelerate it. The OOB update of December 10 supersedes the December 8 Windows update, but does not replace the .NET Framework update for CVE-2026-142748.
+
+- Recovery caveats: restarting IIS or recycling app pools is not enough, so reboot the server. If compromise is suspected, treat machine keys as exposed and replace them. For a web farm, deploy one new pair to every node. Patching does not remove access gained with stolen keys.
+
+Takeaway: hunt for w3wp.exe running vbc.exe, loading App_Web_*.dll, then starting a child process within seconds. Legitimate compilation can match, so correlate with request logs. In IIS logs, look for (x(, /..?, %2e%2e and WebResource.axd, paired with unexpected access to protected pages or worker crashes. Also search command lines for artex markers. The report includes KQL hunting queries for both CVEs.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131555588806987821</description>
+      <content:encoded><![CDATA[<p>CVE-2026-142748 (NemesIIS), an unauthenticated ASP.NET RCE, is under active exploitation, much of it by the ARTEX agentic framework. IIS bypass CVE-2026-105519, also actively exploited, got an out-of-band patch. Both patches need a full server reboot.</p><p>- CVE-2026-142748 hits the ASP.NET runtime compilation pipeline on .NET Framework 3.5 and 4.x, and any existing .aspx page can be the target. Exchange and SharePoint are in scope. The request manipulates the path and carries inline VB fragments that shape the generated source. In the Exchange example, the POST goes to /EWS/(X(A))/ and the injected code exports the Exchange Auth Certificate (T1552.004), writing the result back in the HTTP response. Patched in the December 8, 2026 updates.</p><p>- The host chain is the evidence. w3wp.exe launches vbc.exe, loads an App_Web_*.dll named for the target page (for example App_Web_default.aspx.*.dll), then spawns discovery commands: whoami, hostname, ipconfig, tasklist, netstat -ano, net user, route print (T1059.003). ARTEX writes its name and an intent number into commands. On one server, cmd /c echo artex-7421 ran about one second after vbc.exe.</p><p>- ARTEX post-breach activity varied by server. Server A: over 21 minutes, machineKey config searches, password-hash queries, and probes of a local Azure Arc identity endpoint. Server B: HashiCorp Vault and connection-string hunting, then IPC, NETLOGON and SYSVOL access attempts. Server C: srv.exe tried to write sh.aspx under an Office Web Apps web root (T1505.003). Server D: PrintSpoofer and GodPotato, with the GodPotato activity blocked, plus Redis probes.</p><p>- CVE-2026-105519 is an IIS flaw. Crafted cookieless path and query sequences make authorization and handler selection evaluate different paths. Depending on configuration, impact ranges from access-restriction bypass to information or source exposure, DoS, RCE, or machine-key extraction on classic ASP.NET. The example request is GET /app/(X(A))/secret/h.ashx/.../..?\..\...\WebResource.axd?id=7. It leaves no evidence on disk, so IIS request logs are the primary source. Microsoft is tracking active exploitation of it too, and assesses AOFs will highly likely be used to accelerate it. The OOB update of December 10 supersedes the December 8 Windows update, but does not replace the .NET Framework update for CVE-2026-142748.</p><p>- Recovery caveats: restarting IIS or recycling app pools is not enough, so reboot the server. If compromise is suspected, treat machine keys as exposed and replace them. For a web farm, deploy one new pair to every node. Patching does not remove access gained with stolen keys.</p><p>Takeaway: hunt for w3wp.exe running vbc.exe, loading App_Web_*.dll, then starting a child process within seconds. Legitimate compilation can match, so correlate with request logs. In IIS logs, look for (x(, /..?, %2e%2e and WebResource.axd, paired with unexpected access to protected pages or worker crashes. Also search command lines for artex markers. The report includes KQL hunting queries for both CVEs.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131555588806987821">View on X</a></p>]]></content:encoded>
+      <dc:creator>Microsoft Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131555588806987821</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131555588806987821">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 01:03:50 +0000</pubDate>
+      <guid isPermaLink="false">2131555588806987821</guid>
+    </item>
     <item>
       <title>Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data</title>
       <link>https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html</link>
@@ -2282,20 +2308,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129275176781009133">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 18:02:17 +0000</pubDate>
       <guid isPermaLink="false">2129275176781009133</guid>
-    </item>
-    <item>
-      <title>Hackers exploit critical JetBrains TeamCity flaw one day after disclosure</title>
-      <link>https://securityaffairs.com/204721/hacking/hackers-exploit-critical-jetbrains-teamcity-flaw-one-day-after-disclosure.html</link>
-      <description>TeamCity CVE-2026-136858 (CVSS 9.1) was attacked one day after disclosure, letting attackers impersonate build agents. Check teamcity-server.log for mismatched authorization tokens, preserve logs, then patch.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129260045384769625</description>
-      <content:encoded><![CDATA[<p>TeamCity CVE-2026-136858 (CVSS 9.1) was attacked one day after disclosure, letting attackers impersonate build agents. Check teamcity-server.log for mismatched authorization tokens, preserve logs, then patch.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/204721/hacking/hackers-exploit-critical-jetbrains-teamcity-flaw-one-day-after-disclosure.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129260045384769625">View on X</a></p>]]></content:encoded>
-      <dc:creator>Security Affairs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129260045384769625</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2129260045384769625">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 17:02:09 +0000</pubDate>
-      <guid isPermaLink="false">2129260045384769625</guid>
     </item>
   </channel>
 </rss>
