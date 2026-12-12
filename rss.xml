@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 21:03:47 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 22:03:13 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries</title>
+      <link>https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/</link>
+      <description>NemesIIS (CVE-2026-142748) operator planted fileless loaders on 532 IIS servers in 56 countries, then went hands-on in 23 networks. Patching does not evict a loader that lives only in w3wp.exe memory.
+
+- Timeline: Microsoft shipped the fix on Dec 8. Targeted exploitation began Dec 9, and a mass run against 25,405 IIS endpoints followed Dec 10. The first loader was confirmed at 11:06 UTC. By the operator's 19:45 UTC liveness check, 576 of 594 loader endpoints still answered. The US 🇺🇸 had the most (155), then Iran 🇮🇷 (73) and China 🇨🇳 (59). 83 were Office Online Server farms, and RD Gateway, RD Web and OWA hosts were also hit. These are usually domain-joined, so one loader is a path into AD.
+
+- Loader mechanics: a marker GET returns an X-Marker header (zn or zc plus 8 characters). A POST then delivers a .NET assembly that runs inside w3wp.exe (T1620) and writes nothing to disk. It registers a hidden route, usually /a.aspx, that answers only when an X-K header is present. X-Op then selects info, run, file or a TCP relay. File-based webshell scans will miss it.
+
+- Hands-on track: 23 organizations lost domain credentials, LSASS memory, mailboxes, cloud keys or databases. These include three US 🇺🇸 federal civilian agencies, a federal IT and defense contractor, a US 🇺🇸 city agency and national bodies in four other countries. Footholds came from NemesIIS, SQL Server abuse, a vCenter upload flaw, a Cisco IOS XE flaw or stolen cloud tokens. The operator escalated with Potato-family tools, then ran DCSync (T1003.006), LSASS dumps (T1003.001), Kerberoasting (T1558.003) and ADCS ESC1 certificates (T1649). It tunneled with chisel and gost (T1572) and pulled 7-Zip archives of up to 1.5 GB. The files show collection, not later use.
+
+- ARTEX angle: the same Singapore 🇸🇬 server ran ARTEX, an open-source AI pentest platform backed by a DeepSeek model. Its agents ran 43 tasks against identifiable organizations, 20 aimed at US 🇺🇸 federal citizen-facing services. One pulled an inventory of 431 system accounts from a procurement portal without authentication. The intrusions themselves were worked by hand. The operator is unattributed (Chinese-language notes are not enough to name a group) and is separate from SOCRadar's earlier NemesIIS operator. Everything comes from the operator's own exposed /tmp and /root listings.
+
+- Host artifacts to sweep: C:\Windows\Temp\cs_sync.exe, cs.out, zcj_sam.hiv and zcj_sys.hiv. Also look for scheduled task SysSh2, SQL Agent job hwmjob, services named zc followed by 14 or more digits, and vcshell.jsp under /ui/resources/ on vCenter. In-memory route loader sync_status.exe SHA-256: f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79
+
+Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, then recycle every pool on exposed servers. Search IIS logs from Dec 4 onward for POSTs with an application/octet-stream body to the exploit URL pattern and for any request carrying X-K or X-Op headers. Check every node behind a load balancer. Where credentials were taken, reset krbtgt twice, revoke certificates issued since Dec 4, rotate instance-role keys, and review Entra sign-ins and Graph mail access. Host indicators, hashes and the ATT&amp;CK table are in the report. The IP list and exact exploit URL pattern are in SOCRadar's platform.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131872523281166543</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748) operator planted fileless loaders on 532 IIS servers in 56 countries, then went hands-on in 23 networks. Patching does not evict a loader that lives only in w3wp.exe memory.</p><p>- Timeline: Microsoft shipped the fix on Dec 8. Targeted exploitation began Dec 9, and a mass run against 25,405 IIS endpoints followed Dec 10. The first loader was confirmed at 11:06 UTC. By the operator&#x27;s 19:45 UTC liveness check, 576 of 594 loader endpoints still answered. The US 🇺🇸 had the most (155), then Iran 🇮🇷 (73) and China 🇨🇳 (59). 83 were Office Online Server farms, and RD Gateway, RD Web and OWA hosts were also hit. These are usually domain-joined, so one loader is a path into AD.</p><p>- Loader mechanics: a marker GET returns an X-Marker header (zn or zc plus 8 characters). A POST then delivers a .NET assembly that runs inside w3wp.exe (T1620) and writes nothing to disk. It registers a hidden route, usually /a.aspx, that answers only when an X-K header is present. X-Op then selects info, run, file or a TCP relay. File-based webshell scans will miss it.</p><p>- Hands-on track: 23 organizations lost domain credentials, LSASS memory, mailboxes, cloud keys or databases. These include three US 🇺🇸 federal civilian agencies, a federal IT and defense contractor, a US 🇺🇸 city agency and national bodies in four other countries. Footholds came from NemesIIS, SQL Server abuse, a vCenter upload flaw, a Cisco IOS XE flaw or stolen cloud tokens. The operator escalated with Potato-family tools, then ran DCSync (T1003.006), LSASS dumps (T1003.001), Kerberoasting (T1558.003) and ADCS ESC1 certificates (T1649). It tunneled with chisel and gost (T1572) and pulled 7-Zip archives of up to 1.5 GB. The files show collection, not later use.</p><p>- ARTEX angle: the same Singapore 🇸🇬 server ran ARTEX, an open-source AI pentest platform backed by a DeepSeek model. Its agents ran 43 tasks against identifiable organizations, 20 aimed at US 🇺🇸 federal citizen-facing services. One pulled an inventory of 431 system accounts from a procurement portal without authentication. The intrusions themselves were worked by hand. The operator is unattributed (Chinese-language notes are not enough to name a group) and is separate from SOCRadar&#x27;s earlier NemesIIS operator. Everything comes from the operator&#x27;s own exposed /tmp and /root listings.</p><p>- Host artifacts to sweep: C:\Windows\Temp\cs_sync.exe, cs.out, zcj_sam.hiv and zcj_sys.hiv. Also look for scheduled task SysSh2, SQL Agent job hwmjob, services named zc followed by 14 or more digits, and vcshell.jsp under /ui/resources/ on vCenter. In-memory route loader sync_status.exe SHA-256: f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79</p><p>Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, then recycle every pool on exposed servers. Search IIS logs from Dec 4 onward for POSTs with an application/octet-stream body to the exploit URL pattern and for any request carrying X-K or X-Op headers. Check every node behind a load balancer. Where credentials were taken, reset krbtgt twice, revoke certificates issued since Dec 4, rotate instance-role keys, and review Entra sign-ins and Graph mail access. Host indicators, hashes and the ATT&amp;CK table are in the report. The IP list and exact exploit URL pattern are in SOCRadar&#x27;s platform.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131872523281166543">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131872523281166543</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131872523281166543">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 22:03:13 +0000</pubDate>
+      <guid isPermaLink="false">2131872523281166543</guid>
+    </item>
     <item>
       <title>FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack</title>
       <link>https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/</link>
@@ -2189,41 +2215,6 @@ Takeaway: hold automated Terraform, provider, and Vault upgrades until HashiCorp
       <source url="https://x.com/DFIR_Radar/status/2130135844879040675">DFIR Radar</source>
       <pubDate>Tue, 08 Dec 2026 03:02:16 +0000</pubDate>
       <guid isPermaLink="false">2130135844879040675</guid>
-    </item>
-    <item>
-      <title>Kimsuky Attacks Targeting Japanese Organizations in 2026</title>
-      <link>https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html</link>
-      <description>Kimsuky targeted Japanese 🇯🇵 organizations in October 2026 with spoofed-sender spear-phishing that delivered a PDF-icon LNK. The chain of VBS and batch downloaders ends in a scheduled task that launches AnyDesk for hands-on remote control, per JPCERT/CC.
-
-- Delivery: the spear-phishing emails carry a link to a cloud storage service hosting a compressed archive. Inside is an LNK disguised with a PDF icon. The lure archive and shortcut are named 米中首脳会談への日本側の錯乱症.zip and .lnk. Running the LNK pulls a VBS file from an external source and runs it through cmd.exe.
-
-- Stage chaining: the VBS fetches a bat file that downloads and displays a decoy PDF, then copies the VBS into the Startup folder for persistence. From there the VBS periodically downloads and runs a bat file. The operator changes that bat only at specific times, and when it changes it points to a new download location. A clean fetch today does not mean the chain is dormant.
-
-- Final stage: the newest bat downloads six files, then loads bimage.vmd as an XML configuration file for Task Scheduler. That registers a task running a VBS (default_an.vbs). The VBS executes a PowerShell script (default_an.ps1), which launches AnyDesk (default_an.exe) so the attacker can control the host. AnyDesk config files service.conf and system.conf are also listed as IOCs.
-
-- Infrastructure: network IOCs include IPs such as 103.65.234[.]235, 103.77.242[.]187 and 124.46.130[.]180, plus hxxps://api.github[.]com/repos/bormanye/chseirfkks/, hxxps://api.github[.]com/repos/pcy55/asai/, hxxps://github[.]com/bormanye/chseirfkks/ and hxxps://gitlab[.]com/kickball12/bahubali/. Stage filenames include project.vbe, tmp.bat and any.bat.
-
-- Context: JPCERT/CC notes similar TTPs reported in South Korea 🇰🇷. It also cites Kimsuky abusing Chrome Remote Desktop as well as AnyDesk, and documents with suspicious embedded objects as another initial vector for AnyDesk-based control. The theme across these cases is legitimate remote access software used as the backdoor.
-
-Why it matters: there is no custom implant to signature here. The final payload is a legitimate remote access tool, so the evidence sits in the staging scripts and persistence, not in a malware family.
-
-Takeaway: IOCs are in the report, with network indicators in Appendix A and file names plus SHA256 hashes in Appendix B. Hunt for:
-
-1. An LNK launched from a user-downloaded archive that spawns cmd.exe and pulls a VBS.
-2. New VBS files in the Startup folder.
-3. A scheduled task created from an XML file named bimage.vmd.
-4. PowerShell started by a scheduled VBS that then launches AnyDesk, especially default_an.exe or AnyDesk running with service.conf and system.conf you did not deploy.
-
-If you find AnyDesk where it is not approved, treat the host as compromised, preserve the Startup folder, task definitions and the dropped scripts, and check egress for the listed IPs and GitHub/GitLab URLs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130120819690913936</description>
-      <content:encoded><![CDATA[<p>Kimsuky targeted Japanese 🇯🇵 organizations in October 2026 with spoofed-sender spear-phishing that delivered a PDF-icon LNK. The chain of VBS and batch downloaders ends in a scheduled task that launches AnyDesk for hands-on remote control, per JPCERT/CC.</p><p>- Delivery: the spear-phishing emails carry a link to a cloud storage service hosting a compressed archive. Inside is an LNK disguised with a PDF icon. The lure archive and shortcut are named 米中首脳会談への日本側の錯乱症.zip and .lnk. Running the LNK pulls a VBS file from an external source and runs it through cmd.exe.</p><p>- Stage chaining: the VBS fetches a bat file that downloads and displays a decoy PDF, then copies the VBS into the Startup folder for persistence. From there the VBS periodically downloads and runs a bat file. The operator changes that bat only at specific times, and when it changes it points to a new download location. A clean fetch today does not mean the chain is dormant.</p><p>- Final stage: the newest bat downloads six files, then loads bimage.vmd as an XML configuration file for Task Scheduler. That registers a task running a VBS (default_an.vbs). The VBS executes a PowerShell script (default_an.ps1), which launches AnyDesk (default_an.exe) so the attacker can control the host. AnyDesk config files service.conf and system.conf are also listed as IOCs.</p><p>- Infrastructure: network IOCs include IPs such as 103.65.234[.]235, 103.77.242[.]187 and 124.46.130[.]180, plus hxxps://api.github[.]com/repos/bormanye/chseirfkks/, hxxps://api.github[.]com/repos/pcy55/asai/, hxxps://github[.]com/bormanye/chseirfkks/ and hxxps://gitlab[.]com/kickball12/bahubali/. Stage filenames include project.vbe, tmp.bat and any.bat.</p><p>- Context: JPCERT/CC notes similar TTPs reported in South Korea 🇰🇷. It also cites Kimsuky abusing Chrome Remote Desktop as well as AnyDesk, and documents with suspicious embedded objects as another initial vector for AnyDesk-based control. The theme across these cases is legitimate remote access software used as the backdoor.</p><p>Why it matters: there is no custom implant to signature here. The final payload is a legitimate remote access tool, so the evidence sits in the staging scripts and persistence, not in a malware family.</p><p>Takeaway: IOCs are in the report, with network indicators in Appendix A and file names plus SHA256 hashes in Appendix B. Hunt for:</p><p>1. An LNK launched from a user-downloaded archive that spawns cmd.exe and pulls a VBS.<br>2. New VBS files in the Startup folder.<br>3. A scheduled task created from an XML file named bimage.vmd.<br>4. PowerShell started by a scheduled VBS that then launches AnyDesk, especially default_an.exe or AnyDesk running with service.conf and system.conf you did not deploy.</p><p>If you find AnyDesk where it is not approved, treat the host as compromised, preserve the Startup folder, task definitions and the dropped scripts, and check egress for the listed IPs and GitHub/GitLab URLs.</p><p>#DFIR_Radar</p><p><a href="https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130120819690913936">View on X</a></p>]]></content:encoded>
-      <dc:creator>JPCERT/CC Eyes</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130120819690913936</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2130120819690913936">DFIR Radar</source>
-      <pubDate>Tue, 08 Dec 2026 02:02:34 +0000</pubDate>
-      <guid isPermaLink="false">2130120819690913936</guid>
     </item>
   </channel>
 </rss>
