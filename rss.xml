@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 23:04:59 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:06:39 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data</title>
+      <link>https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html</link>
+      <description>Attackers are exploiting Vite flaw CVE-2026-140097 (CVSS 9.1) on exposed dev servers to run OS commands and drop a Rust loader that hides Havoc shellcode in a fake battery-chemistry TSV.
+
+- Entry point: CVE-2026-140097 is an improper escaping bug in Vite, the frontend build tool and dev server. A crafted HTTP request to the dev server gives arbitrary file read and remote code execution. Unit 42 says attackers abused virtual-module injection. Exploitation is active in the wild, and Vite shipped a fix last month. No actor is attributed.
+
+- Post-exploitation: after landing OS command execution, the operators run system recon and test outbound HTTP to 167.254.242[.]39:80 using both curl and PowerShell. They then pull down an executable named cellbudget.exe from the remote server and run it.
+
+- Loader: cellbudget.exe is Rust-compiled. It carries an embedded tab-separated file posing as battery-chemistry data, and the encrypted next-stage shellcode is extracted from it. The shellcode is decoded and executed in memory, ending in Havoc Demon. A loader that keeps its payload inside a plausible data file means little useful content sits on disk for static scanning.
+
+- C2 and injection: the implant talks to verify.windows-upgrade[.]app/api/v1/pods, a path chosen to look like Kubernetes API traffic. It beacons every 30 seconds on port 443 via WinHTTP. Over that channel it fetches shell.dll, which is loaded into a legitimate dllhost.exe through process hollowing. Unit 42 says the DLL's exact function is unknown.
+
+- Wider infrastructure: the same infrastructure hosted 80.exe, a dropper and installer for a kernel-mode driver, plus .bin files that are obfuscated builds of the GodPotato local privilege escalation utility. That suggests possible privilege escalation and kernel-driver tooling beyond the Havoc implant, though their use isn't confirmed.
+
+Takeaway: start by finding Vite dev servers reachable from outside, then look for curl or PowerShell spawned as children of the dev server process. Hunt for cellbudget.exe, 80.exe, shell.dll and the .bin GodPotato files. Look for a Windows host making regular 30-second HTTPS beacons to verify.windows-upgrade[.]app, or requests to a /api/v1/pods path on a host that is not a Kubernetes API. Check dllhost.exe for unexpected network connections or a hollowed image. Because the shellcode and Demon run in memory, capture memory from suspect hosts before reboot or cleanup. If 80.exe ran, check for newly installed kernel drivers. Then update Vite to the patched release.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131541199399891004</description>
+      <content:encoded><![CDATA[<p>Attackers are exploiting Vite flaw CVE-2026-140097 (CVSS 9.1) on exposed dev servers to run OS commands and drop a Rust loader that hides Havoc shellcode in a fake battery-chemistry TSV.</p><p>- Entry point: CVE-2026-140097 is an improper escaping bug in Vite, the frontend build tool and dev server. A crafted HTTP request to the dev server gives arbitrary file read and remote code execution. Unit 42 says attackers abused virtual-module injection. Exploitation is active in the wild, and Vite shipped a fix last month. No actor is attributed.</p><p>- Post-exploitation: after landing OS command execution, the operators run system recon and test outbound HTTP to 167.254.242[.]39:80 using both curl and PowerShell. They then pull down an executable named cellbudget.exe from the remote server and run it.</p><p>- Loader: cellbudget.exe is Rust-compiled. It carries an embedded tab-separated file posing as battery-chemistry data, and the encrypted next-stage shellcode is extracted from it. The shellcode is decoded and executed in memory, ending in Havoc Demon. A loader that keeps its payload inside a plausible data file means little useful content sits on disk for static scanning.</p><p>- C2 and injection: the implant talks to verify.windows-upgrade[.]app/api/v1/pods, a path chosen to look like Kubernetes API traffic. It beacons every 30 seconds on port 443 via WinHTTP. Over that channel it fetches shell.dll, which is loaded into a legitimate dllhost.exe through process hollowing. Unit 42 says the DLL&#x27;s exact function is unknown.</p><p>- Wider infrastructure: the same infrastructure hosted 80.exe, a dropper and installer for a kernel-mode driver, plus .bin files that are obfuscated builds of the GodPotato local privilege escalation utility. That suggests possible privilege escalation and kernel-driver tooling beyond the Havoc implant, though their use isn&#x27;t confirmed.</p><p>Takeaway: start by finding Vite dev servers reachable from outside, then look for curl or PowerShell spawned as children of the dev server process. Hunt for cellbudget.exe, 80.exe, shell.dll and the .bin GodPotato files. Look for a Windows host making regular 30-second HTTPS beacons to verify.windows-upgrade[.]app, or requests to a /api/v1/pods path on a host that is not a Kubernetes API. Check dllhost.exe for unexpected network connections or a hollowed image. Because the shellcode and Demon run in memory, capture memory from suspect hosts before reboot or cleanup. If 80.exe ran, check for newly installed kernel drivers. Then update Vite to the patched release.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131541199399891004">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131541199399891004</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131541199399891004">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 00:06:39 +0000</pubDate>
+      <guid isPermaLink="false">2131541199399891004</guid>
+    </item>
     <item>
       <title>Stolen Twice: Inside the Attack on the Stormcheck Card Checker</title>
       <link>https://threatmon.io/stormcheck-card-checker-breach/</link>
@@ -2270,20 +2296,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129260045384769625">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 17:02:09 +0000</pubDate>
       <guid isPermaLink="false">2129260045384769625</guid>
-    </item>
-    <item>
-      <title>GL.iNet admits using reverse shells on routers during breach response</title>
-      <link>https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</link>
-      <description>GL.iNet admits November 20 to 21 reverse shells to 170.39.226[.]219 were its own breach remediation. Check router logs for that window and port 5088 before attributing the shells to attackers.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129245037620027846</description>
-      <content:encoded><![CDATA[<p>GL.iNet admits November 20 to 21 reverse shells to 170.39.226[.]219 were its own breach remediation. Check router logs for that window and port 5088 before attributing the shells to attackers.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129245037620027846">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129245037620027846</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129245037620027846">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 16:02:31 +0000</pubDate>
-      <guid isPermaLink="false">2129245037620027846</guid>
     </item>
   </channel>
 </rss>
