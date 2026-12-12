@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 01:03:50 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 02:03:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NemesIIS (CVE-2026-142748): Remote code execution in IIS</title>
+      <link>https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/</link>
+      <description>NemesIIS (CVE-2026-142748, CVSS 9.8) is an unauthenticated IIS/ASP.NET RCE under active exploitation. One request can run code as the app pool identity, even when IIS returns an error.
+
+- How it works: ASP.NET compiles .aspx pages into a temp DLL loaded into w3wp.exe. For VB.NET, VBCodeGenerator.GenerateLinePragmaStart writes the unescaped, pre-normalization filename into an ExternalSource directive. Some Unicode characters pass path checks but read as quotes or line breaks to the VB.NET compiler, so attacker-controlled filename text becomes source code. A cookieless session URL rewriting bug makes Request.Path and Request.FilePath diverge. That lets it work on a default install, with no existing VB.NET page needed. Code can run before the PathInfo check throws an HttpException.
+
+- Related bug: CVE-2026-105519 is a separate high-severity IIS flaw. Differently written paths resolve to the same resource, so an unauthenticated user can bypass application access restrictions. It needs a specific app configuration. Microsoft shipped an out-of-band update on December 10, 2026.
+
+- In-the-wild tooling, implant 1: the exploit command pulls msedge.exe and saves it as C:\windows\Temp\svchost.exe. The attacker swapped the binary behind the download URL three times in 48 hours, each version with fewer VirusTotal detections. C2 is resolved via EtherHiding: the domain is read from a Polygon smart contract, so the attacker can repoint it. Persistence is a scheduled task, a Run key, and a --supervise watchdog mode. C2 domain: recorde.nameresolve[.]online.
+
+- Implant 2 and miners: 1.exe copies itself to C:\ProgramData\windows-check-tools.exe and beacons to 107.149.188[.]45. A watchdog.vbs script restarts it and a startup entry named GoogleUpdeter persists it. Another operator skips backdoors: a batch file fetches Node.js from Chinese 🇨🇳 mirrors, then MinerMonitor (C2 113.20.3[.]196), which installs XMRig, adds Windows Defender exclusions, and kills rival miners. XMRig loads the signed but vulnerable WinRing0x64.sys for kernel read/write to tune the CPU. Also seen: SweetPotato for local privilege escalation, a public ASP webshell, and Metasploit/Meterpreter tied to 196.251.102[.]210.
+
+- Hunt in IIS, reverse proxy, and WAF logs: encoded Unicode quotes (%E2%80%9C, %E2%80%9D, %EF%BC%82) combined with line separators (%E2%80%A8, %E2%80%A9). Also look for paths over roughly 150 to 260 characters with multi-dot segments (.../, ..../) or trailing-space traversal (..%20/). Watch for cookieless tokens like /(S(...))/ or /(X(...))/ paired with trailing /..? sequences or Windows/WinSxS and .aspx references. A log hit shows an attempt, not confirmed execution.
+
+Takeaway: on the host, alert on w3wp.exe spawning cmd.exe, powershell.exe, pwsh.exe, certutil.exe, mshta.exe, curl.exe, or whoami.exe. Legitimate ASP.NET apps rarely do that. Check exposed servers for the file paths, the GoogleUpdeter startup-registry entry, watchdog.vbs, Defender exclusions, and WinRing0x64.sys loads above. SHA-256 hashes and network IOCs are in the report's tables. Patching: install the December 10 out-of-band update, which supersedes the December 8 .NET Framework update and covers both CVEs. Reboot afterward, since restarting IIS is not enough.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131570549042073965</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748, CVSS 9.8) is an unauthenticated IIS/ASP.NET RCE under active exploitation. One request can run code as the app pool identity, even when IIS returns an error.</p><p>- How it works: ASP.NET compiles .aspx pages into a temp DLL loaded into w3wp.exe. For VB.NET, VBCodeGenerator.GenerateLinePragmaStart writes the unescaped, pre-normalization filename into an ExternalSource directive. Some Unicode characters pass path checks but read as quotes or line breaks to the VB.NET compiler, so attacker-controlled filename text becomes source code. A cookieless session URL rewriting bug makes Request.Path and Request.FilePath diverge. That lets it work on a default install, with no existing VB.NET page needed. Code can run before the PathInfo check throws an HttpException.</p><p>- Related bug: CVE-2026-105519 is a separate high-severity IIS flaw. Differently written paths resolve to the same resource, so an unauthenticated user can bypass application access restrictions. It needs a specific app configuration. Microsoft shipped an out-of-band update on December 10, 2026.</p><p>- In-the-wild tooling, implant 1: the exploit command pulls msedge.exe and saves it as C:\windows\Temp\svchost.exe. The attacker swapped the binary behind the download URL three times in 48 hours, each version with fewer VirusTotal detections. C2 is resolved via EtherHiding: the domain is read from a Polygon smart contract, so the attacker can repoint it. Persistence is a scheduled task, a Run key, and a --supervise watchdog mode. C2 domain: recorde.nameresolve[.]online.</p><p>- Implant 2 and miners: 1.exe copies itself to C:\ProgramData\windows-check-tools.exe and beacons to 107.149.188[.]45. A watchdog.vbs script restarts it and a startup entry named GoogleUpdeter persists it. Another operator skips backdoors: a batch file fetches Node.js from Chinese 🇨🇳 mirrors, then MinerMonitor (C2 113.20.3[.]196), which installs XMRig, adds Windows Defender exclusions, and kills rival miners. XMRig loads the signed but vulnerable WinRing0x64.sys for kernel read/write to tune the CPU. Also seen: SweetPotato for local privilege escalation, a public ASP webshell, and Metasploit/Meterpreter tied to 196.251.102[.]210.</p><p>- Hunt in IIS, reverse proxy, and WAF logs: encoded Unicode quotes (%E2%80%9C, %E2%80%9D, %EF%BC%82) combined with line separators (%E2%80%A8, %E2%80%A9). Also look for paths over roughly 150 to 260 characters with multi-dot segments (.../, ..../) or trailing-space traversal (..%20/). Watch for cookieless tokens like /(S(...))/ or /(X(...))/ paired with trailing /..? sequences or Windows/WinSxS and .aspx references. A log hit shows an attempt, not confirmed execution.</p><p>Takeaway: on the host, alert on w3wp.exe spawning cmd.exe, powershell.exe, pwsh.exe, certutil.exe, mshta.exe, curl.exe, or whoami.exe. Legitimate ASP.NET apps rarely do that. Check exposed servers for the file paths, the GoogleUpdeter startup-registry entry, watchdog.vbs, Defender exclusions, and WinRing0x64.sys loads above. SHA-256 hashes and network IOCs are in the report&#x27;s tables. Patching: install the December 10 out-of-band update, which supersedes the December 8 .NET Framework update and covers both CVEs. Reboot afterward, since restarting IIS is not enough.</p><p>#DFIR_Radar</p><p><a href="https://securitylabs.datadoghq.com/articles/nemesiis-exploitation-and-detection/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131570549042073965">View on X</a></p>]]></content:encoded>
+      <dc:creator>Datadog Security Labs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131570549042073965</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131570549042073965">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 02:03:16 +0000</pubDate>
+      <guid isPermaLink="false">2131570549042073965</guid>
+    </item>
     <item>
       <title>Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance</title>
       <link>https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/</link>
@@ -2294,20 +2320,6 @@ Takeaway: do not close a case because the CloudTrail noise was mostly AccessDeni
       <source url="https://x.com/DFIR_Radar/status/2129290300807954573">DFIR Radar</source>
       <pubDate>Sat, 05 Dec 2026 19:02:23 +0000</pubDate>
       <guid isPermaLink="false">2129290300807954573</guid>
-    </item>
-    <item>
-      <title>ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway</title>
-      <link>https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html</link>
-      <description>ARTEX's GitHub takedown backfired: 7,596 of 8,427 exposed consoles appeared afterward. Hunt behaviors, not indicators, such as sign-ins spaced exactly one second apart, back to August 2026.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129275176781009133</description>
-      <content:encoded><![CDATA[<p>ARTEX&#x27;s GitHub takedown backfired: 7,596 of 8,427 exposed consoles appeared afterward. Hunt behaviors, not indicators, such as sign-ins spaced exactly one second apart, back to August 2026.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129275176781009133">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129275176781009133</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2129275176781009133">DFIR Radar</source>
-      <pubDate>Sat, 05 Dec 2026 18:02:17 +0000</pubDate>
-      <guid isPermaLink="false">2129275176781009133</guid>
     </item>
   </channel>
 </rss>
