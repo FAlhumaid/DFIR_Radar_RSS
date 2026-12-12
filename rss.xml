@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 07:04:15 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:06:36 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Preventing Active NemesIIS (CVE-2026-142748) Exploitation with the Wiz Runtime Sensor</title>
+      <link>https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor</link>
+      <description>NemesIIS (CVE-2026-142748, CVSS 9.8) is under active exploitation on IIS, with attackers planting iisstart.aspx webshells and a SYSTEM task, IISCacheMaintenance. Hunt both, then patch and rotate machineKeys.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131661984739520838</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748, CVSS 9.8) is under active exploitation on IIS, with attackers planting iisstart.aspx webshells and a SYSTEM task, IISCacheMaintenance. Hunt both, then patch and rotate machineKeys.</p><p>#DFIR_Radar</p><p><a href="https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131661984739520838">View on X</a></p>]]></content:encoded>
+      <dc:creator>Wiz Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131661984739520838</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2131661984739520838">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 08:06:36 +0000</pubDate>
+      <guid isPermaLink="false">2131661984739520838</guid>
+    </item>
     <item>
       <title>TURNTAG by the Numbers: Internet Scan Data Versus Attacker Logs</title>
       <link>https://censys.com/blog/turntag-by-the-numbers-internet-scan-data-versus-attacker-logs/</link>
@@ -2294,30 +2308,6 @@ Takeaway: treat a CAS server as a credential tier, not just an app. Hunt for she
       <source url="https://x.com/DFIR_Radar/status/2129909307877495024">DFIR Radar</source>
       <pubDate>Mon, 07 Dec 2026 12:02:06 +0000</pubDate>
       <guid isPermaLink="false">2129909307877495024</guid>
-    </item>
-    <item>
-      <title>Analysis of the nginx2root Vulnerability and Attack Traces</title>
-      <link>https://asec.ahnlab.com/en/96989/</link>
-      <description>Nginx2root is a set of five nginx RCE flaws disclosed November 18, 2026, with public PoCs available. The researchers confirmed worker-privileged command execution for two of them. Xint's research chains worker code execution with a separate Linux kernel SCTP bug to reach root.
-
-- Scope: CVE-2026-123007 (HTTP/2 flow control integer underflow), CVE-2026-123633 (HTTP/2 use-after-free), CVE-2026-121810 (HTTP/3 QUIC stream use-after-free), CVE-2026-123634 (resolver use-after-free) and CVE-2026-113425 (mail proxy use-after-free). All five are rated CVSS 3.1 8.1 / 4.0 9.2 and fixed in nginx 1.31.9 (1.30.7 stable). CVE-2026-123007 needs only HTTP/2 enabled and affects every release since 1.9.5. The others need an upstream proxy config, a resolver with variable proxy_pass, or a mail proxy with auth_http. The report does not state in-the-wild exploitation.
-
-- CVE-2026-123007 mechanics: the attacker sets SETTINGS_INITIAL_WINDOW_SIZE to 0, refills via WINDOW_UPDATE, then cancels the stream. The unsent DATA length is added back to the connection window with no overflow check. That bypasses the upper-bound test, and repeated WINDOW_UPDATE frames push a huge copy length into memcpy() in the TLS output path, causing an OOB write. The traffic is TLS, but it shows GB-scale upload over a single connection (about 128 GB cumulative in testing). access.log shows many HEAD requests and 206 responses from one IP during the memory leak phase. error.log shows a worker exit on signal 6, plus SIGCHLD entries with the shell child's PID at notice, info or debug level.
-
-- The three drain and resolver use-after-frees: for CVE-2026-123633 and CVE-2026-121810, look in error.log for "worker_connections are not enough, reusing connections" followed by "worker process ... exited on signal 11 (core dumped)". For CVE-2026-123634, look for the alert "could not cancel &lt;domain&gt; resolving", then "http request count is zero while closing request", then signal 11. Patched 1.31.9 logs this situation only at debug level and does not crash, so seeing the alert on a vulnerable build means the path was reached. The researchers reproduced worker crashes with these PoCs, but not RCE. The slot warning also fires in normal traffic spikes, so what matters is the warning and crash recurring in quick succession.
-
-- CVE-2026-113425 (mail proxy, affects since 0.5.33) is the hardest to see. The mail module writes no access log, so error.log shows only a signal 11 worker exit. Corroborate with the kernel log (nginx segfault) and the Linux audit log (worker running commands via a shell). On the wire, look for a burst of IMAP CAPABILITY commands, a reset right after LOGIN, then nginx querying the auth server. In successful attacks, the first word of the executed command came back as a tag in the IMAP response. The researchers confirmed worker command execution for this CVE.
-
-Takeaway: the highest-value hunt is process lineage. An nginx worker spawning a shell is not normal and strongly suggests successful RCE. Exceptions are setups using exec in ngx_lua or nginx-rtmp, where you should baseline and flag only deviations. Add repeated worker exits on signals 6 and 11, single-IP HEAD and 206 bursts, and large uploads on one TLS connection (tune the threshold if big uploads are normal). Do not rely on application logs alone. Collect process lineage and kernel logs together, and plan for log collection failing under heavy traffic. Update to 1.31.9 or 1.30.7, starting with HTTP/2 hosts. If you cannot patch yet, disable unused HTTP/2 and HTTP/3, restrict mail proxy access to authentication use, minimize worker privileges, and check host kernel updates given the SCTP escalation chain.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129879333020000419</description>
-      <content:encoded><![CDATA[<p>Nginx2root is a set of five nginx RCE flaws disclosed November 18, 2026, with public PoCs available. The researchers confirmed worker-privileged command execution for two of them. Xint&#x27;s research chains worker code execution with a separate Linux kernel SCTP bug to reach root.</p><p>- Scope: CVE-2026-123007 (HTTP/2 flow control integer underflow), CVE-2026-123633 (HTTP/2 use-after-free), CVE-2026-121810 (HTTP/3 QUIC stream use-after-free), CVE-2026-123634 (resolver use-after-free) and CVE-2026-113425 (mail proxy use-after-free). All five are rated CVSS 3.1 8.1 / 4.0 9.2 and fixed in nginx 1.31.9 (1.30.7 stable). CVE-2026-123007 needs only HTTP/2 enabled and affects every release since 1.9.5. The others need an upstream proxy config, a resolver with variable proxy_pass, or a mail proxy with auth_http. The report does not state in-the-wild exploitation.</p><p>- CVE-2026-123007 mechanics: the attacker sets SETTINGS_INITIAL_WINDOW_SIZE to 0, refills via WINDOW_UPDATE, then cancels the stream. The unsent DATA length is added back to the connection window with no overflow check. That bypasses the upper-bound test, and repeated WINDOW_UPDATE frames push a huge copy length into memcpy() in the TLS output path, causing an OOB write. The traffic is TLS, but it shows GB-scale upload over a single connection (about 128 GB cumulative in testing). access.log shows many HEAD requests and 206 responses from one IP during the memory leak phase. error.log shows a worker exit on signal 6, plus SIGCHLD entries with the shell child&#x27;s PID at notice, info or debug level.</p><p>- The three drain and resolver use-after-frees: for CVE-2026-123633 and CVE-2026-121810, look in error.log for &quot;worker_connections are not enough, reusing connections&quot; followed by &quot;worker process ... exited on signal 11 (core dumped)&quot;. For CVE-2026-123634, look for the alert &quot;could not cancel &lt;domain&gt; resolving&quot;, then &quot;http request count is zero while closing request&quot;, then signal 11. Patched 1.31.9 logs this situation only at debug level and does not crash, so seeing the alert on a vulnerable build means the path was reached. The researchers reproduced worker crashes with these PoCs, but not RCE. The slot warning also fires in normal traffic spikes, so what matters is the warning and crash recurring in quick succession.</p><p>- CVE-2026-113425 (mail proxy, affects since 0.5.33) is the hardest to see. The mail module writes no access log, so error.log shows only a signal 11 worker exit. Corroborate with the kernel log (nginx segfault) and the Linux audit log (worker running commands via a shell). On the wire, look for a burst of IMAP CAPABILITY commands, a reset right after LOGIN, then nginx querying the auth server. In successful attacks, the first word of the executed command came back as a tag in the IMAP response. The researchers confirmed worker command execution for this CVE.</p><p>Takeaway: the highest-value hunt is process lineage. An nginx worker spawning a shell is not normal and strongly suggests successful RCE. Exceptions are setups using exec in ngx_lua or nginx-rtmp, where you should baseline and flag only deviations. Add repeated worker exits on signals 6 and 11, single-IP HEAD and 206 bursts, and large uploads on one TLS connection (tune the threshold if big uploads are normal). Do not rely on application logs alone. Collect process lineage and kernel logs together, and plan for log collection failing under heavy traffic. Update to 1.31.9 or 1.30.7, starting with HTTP/2 hosts. If you cannot patch yet, disable unused HTTP/2 and HTTP/3, restrict mail proxy access to authentication use, minimize worker privileges, and check host kernel updates given the SCTP escalation chain.</p><p>#DFIR_Radar</p><p><a href="https://asec.ahnlab.com/en/96989/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129879333020000419">View on X</a></p>]]></content:encoded>
-      <dc:creator>AhnLab ASEC</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129879333020000419</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2129879333020000419">DFIR Radar</source>
-      <pubDate>Mon, 07 Dec 2026 10:02:59 +0000</pubDate>
-      <guid isPermaLink="false">2129879333020000419</guid>
     </item>
   </channel>
 </rss>
