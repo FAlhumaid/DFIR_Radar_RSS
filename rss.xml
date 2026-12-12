@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 04:06:29 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 05:06:34 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Two new ways Elastic Defend protects endpoints: Linux ransomware behavior blocking and custom YARA memory scanning</title>
+      <link>https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning</link>
+      <description>Linux ransomware encryptors kill running VMs, then partially encrypt datastores. Write memory YARA rules on stable traits like C2 strings and config markers to catch fileless memfd_create implants.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131616674214470059</description>
+      <content:encoded><![CDATA[<p>Linux ransomware encryptors kill running VMs, then partially encrypt datastores. Write memory YARA rules on stable traits like C2 strings and config markers to catch fileless memfd_create implants.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131616674214470059">View on X</a></p>]]></content:encoded>
+      <dc:creator>Elastic Security Labs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2131616674214470059</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2131616674214470059">DFIR Radar</source>
+      <pubDate>Sat, 12 Dec 2026 05:06:34 +0000</pubDate>
+      <guid isPermaLink="false">2131616674214470059</guid>
+    </item>
     <item>
       <title>Inside an Exposed NemesIIS Workspace Targeting Government Systems</title>
       <link>https://www.infostealers.com/article/inside-an-exposed-nemesiis-workspace-targeting-government-systems/</link>
@@ -2302,34 +2316,6 @@ Takeaway: Hunt scheduled tasks with Google or Microsoft updater names that fire 
       <source url="https://x.com/DFIR_Radar/status/2129637532467929210">DFIR Radar</source>
       <pubDate>Sun, 06 Dec 2026 18:02:10 +0000</pubDate>
       <guid isPermaLink="false">2129637532467929210</guid>
-    </item>
-    <item>
-      <title>PSA: Supply Chain Compromise in ExtendThemes Ecosystem via Poisoned Notification Feeds</title>
-      <link>https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/</link>
-      <description>Poisoned ExtendThemes notification feeds pushed JavaScript into wp-admin through Kubio (80,000+ installs), creating rogue and hidden admins. Eight plugins are closed on WordPress[.]org. CVSS 5.4, no CVE assigned yet.
-
-- Delivery: No plugin file was modified. Attackers controlled records on two vendor feeds, kubiobuilder[.]com/wp-json/wp/v2/notification (ID 88002) and extendthemes[.]com/wp-json/extendthemes/v1/notifications (ID 88003). The message field is echoed through wpautop() with no escaping, so an img onerror payload loads hxxps://kiingxross[.]com/c-assets/loader.js in any logged-in user's browser. It only does damage when an admin loads a dashboard page. Kubio executed it. The four legacy plugins cached the notice but rejected it on a 01-01-1970 end date. Wordfence's lab showed a correctly dated notice would fire there too, and those plugins fetch over plain HTTP.
-
-- Chain 1, visible admins: The loader checks in at kiingxross[.]com/07ca0686dde1/wp-cron-health.php (xa=check), then scrapes the nonce from /wp-admin/user-new.php and creates admins with random 6 to 9 character lowercase usernames and free-mail addresses. One reporter site got four accounts in about 30 seconds. Credentials and the real login URL are sent to the C2 (xa=admin).
-
-- Chain 2, persistence: In parallel it uploads a fake plugin, "WP Object Cache Extension" 1.1.3 by "CachePress Team" (slug wp-object-cache-ext, md5 of the ZIP 6835de73b11a807f08d06f4b014b0602), via /wp-admin/update.php?action=upload-plugin. It is never activated. The loader then calls wp-content/plugins/wp-object-cache-ext/cache-rebuild.php (md5 8c3b89469d9d631db265e6a347c9ffa5), which creates a hidden admin with a service-like name (handler, support, backup). The email uses wp-mail[.]org, site-admin[.]net, wordpress[.]org or example[.]com, and the registration date is backdated before the oldest real user. Credentials are stored in plaintext in a non-autoloaded option named _wp_&lt;6 hex&gt;_hd.
-
-- Cloaking: cache-rebuild.php also drops a must-use plugin into wp-content/mu-plugins/ named from a pool of 19 legit-sounding names plus six hex characters. The code is gzinflate'd, XOR-encrypted and run with eval(), so every copy is unique and hash matching is useless. Timestamps are set to match wp-config.php. It strips the hidden user from queries, lowers the Users screen count by one, and removes the account from Wordfence's adminUserList.
-
-- Why logs mislead: Every request comes from the real admin's own browser session and IP. The fake plugin and cache-rebuild.php stay on disk, and any logged-in admin who requests that file gets the hidden credentials back. File integrity monitoring on Kubio would not have caught the initial delivery.
-
-Hunt: Check wp_users and wp_usermeta directly in the database, since the UI is cloaked and registration dates are backdated. Search wp_options for _wp_&lt;6 hex&gt;_hd, and look for wp-object-cache-ext even if inactive and for unexpected files in mu-plugins. Search transients (_transient_kubio_remote_notifications, _transient_&lt;template&gt;_notifications) for onerror or kiingxross. In access logs, look for 404s on /wp-admin/x from admin sessions followed by user-new.php, plugin-install.php?tab=upload, update.php?action=upload-plugin and the cache-rebuild.php request.
-
-If compromised: remove the accounts, fake plugin and mu-plugin, rotate all admin passwords, invalidate sessions, and regenerate the keys and salts in wp-config.php. Until verified fixes ship, block both feeds (for example a pre_http_request filter returning WP_Error), delete the cached transients, or deactivate the plugin. The full IOC list is in Wordfence's report. How the attackers gained control of the feeds is not established, and removal of the malicious notices from the vendor endpoints was unconfirmed at publication.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2129592361797787858</description>
-      <content:encoded><![CDATA[<p>Poisoned ExtendThemes notification feeds pushed JavaScript into wp-admin through Kubio (80,000+ installs), creating rogue and hidden admins. Eight plugins are closed on WordPress[.]org. CVSS 5.4, no CVE assigned yet.</p><p>- Delivery: No plugin file was modified. Attackers controlled records on two vendor feeds, kubiobuilder[.]com/wp-json/wp/v2/notification (ID 88002) and extendthemes[.]com/wp-json/extendthemes/v1/notifications (ID 88003). The message field is echoed through wpautop() with no escaping, so an img onerror payload loads hxxps://kiingxross[.]com/c-assets/loader.js in any logged-in user&#x27;s browser. It only does damage when an admin loads a dashboard page. Kubio executed it. The four legacy plugins cached the notice but rejected it on a 01-01-1970 end date. Wordfence&#x27;s lab showed a correctly dated notice would fire there too, and those plugins fetch over plain HTTP.</p><p>- Chain 1, visible admins: The loader checks in at kiingxross[.]com/07ca0686dde1/wp-cron-health.php (xa=check), then scrapes the nonce from /wp-admin/user-new.php and creates admins with random 6 to 9 character lowercase usernames and free-mail addresses. One reporter site got four accounts in about 30 seconds. Credentials and the real login URL are sent to the C2 (xa=admin).</p><p>- Chain 2, persistence: In parallel it uploads a fake plugin, &quot;WP Object Cache Extension&quot; 1.1.3 by &quot;CachePress Team&quot; (slug wp-object-cache-ext, md5 of the ZIP 6835de73b11a807f08d06f4b014b0602), via /wp-admin/update.php?action=upload-plugin. It is never activated. The loader then calls wp-content/plugins/wp-object-cache-ext/cache-rebuild.php (md5 8c3b89469d9d631db265e6a347c9ffa5), which creates a hidden admin with a service-like name (handler, support, backup). The email uses wp-mail[.]org, site-admin[.]net, wordpress[.]org or example[.]com, and the registration date is backdated before the oldest real user. Credentials are stored in plaintext in a non-autoloaded option named _wp_&lt;6 hex&gt;_hd.</p><p>- Cloaking: cache-rebuild.php also drops a must-use plugin into wp-content/mu-plugins/ named from a pool of 19 legit-sounding names plus six hex characters. The code is gzinflate&#x27;d, XOR-encrypted and run with eval(), so every copy is unique and hash matching is useless. Timestamps are set to match wp-config.php. It strips the hidden user from queries, lowers the Users screen count by one, and removes the account from Wordfence&#x27;s adminUserList.</p><p>- Why logs mislead: Every request comes from the real admin&#x27;s own browser session and IP. The fake plugin and cache-rebuild.php stay on disk, and any logged-in admin who requests that file gets the hidden credentials back. File integrity monitoring on Kubio would not have caught the initial delivery.</p><p>Hunt: Check wp_users and wp_usermeta directly in the database, since the UI is cloaked and registration dates are backdated. Search wp_options for _wp_&lt;6 hex&gt;_hd, and look for wp-object-cache-ext even if inactive and for unexpected files in mu-plugins. Search transients (_transient_kubio_remote_notifications, _transient_&lt;template&gt;_notifications) for onerror or kiingxross. In access logs, look for 404s on /wp-admin/x from admin sessions followed by user-new.php, plugin-install.php?tab=upload, update.php?action=upload-plugin and the cache-rebuild.php request.</p><p>If compromised: remove the accounts, fake plugin and mu-plugin, rotate all admin passwords, invalidate sessions, and regenerate the keys and salts in wp-config.php. Until verified fixes ship, block both feeds (for example a pre_http_request filter returning WP_Error), delete the cached transients, or deactivate the plugin. The full IOC list is in Wordfence&#x27;s report. How the attackers gained control of the feeds is not established, and removal of the malicious notices from the vendor endpoints was unconfirmed at publication.</p><p>#DFIR_Radar</p><p><a href="https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2129592361797787858">View on X</a></p>]]></content:encoded>
-      <dc:creator>Wordfence</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2129592361797787858</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2129592361797787858">DFIR Radar</source>
-      <pubDate>Sun, 06 Dec 2026 15:02:40 +0000</pubDate>
-      <guid isPermaLink="false">2129592361797787858</guid>
     </item>
   </channel>
 </rss>
