@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 16:04:40 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 18:03:01 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Contracon Ransomware Exposed: Affiliate Server Reveals Ties to The Gentlemen and Krybit</title>
+      <link>https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/</link>
+      <description>An exposed affiliate staging server reveals Contracon ESXi and Windows lockers rebuilt from The Gentlemen's code, plus a FortiGate backdoor that recreates itself daily after cleanup.
+
+- Access and exposure: SOCRadar found the operator held authenticated admin sessions on 238 FortiGate devices across 27 countries (316 cookie jars) and had exported 60 configs. fg_decrypt_74.py recovers VPN and LDAP secrets from them. Nine organizations had verified intrusions. The staging server 185.103.164[.]75 served /tmp with Python http.server, no authentication, so tooling, dumps and logs were open.
+
+- FortiGate persistence (T1136.001, T1098): a stitch called "Automatically Syncing" fires trigger "Forticloud-Sync" daily at 15:30 and recreates a super_admin account named forticloud-sync. 18 of 60 configs carry it. One device has a variant that fires an hour after any admin config change, restoring two super_admin accounts and re-enabling WAN HTTPS, SSH, SNMP and FortiManager. Config headers ending user=forticloud-sync show the backdoor account exported them. The pattern matches March 2025 Mora_001 reporting, at technique level only.
+
+- Hypervisor and backup attack: at an Indonesian 🇮🇩 airport operator, a FortiGate port forward exposed vCenter. The operator used the datastore /folder API with HTTP Range and PUT requests to patch a guest's shadow hash inside the VMDK, with no guest login and no power-off. For ESXi, esxi_ssh_enable.py turns on TSM-SSH through the vSphere API. deploy_sniff.sh sniffs vmk0 via a five-minute root cron job. blitz_local.sh runs the locker across 14 hosts, and push_banner.sh sets the ransom note on 29. Veeam (CVE-2024-40711, CVE-2023-27532) tooling was staged, and a Dell Unity array was exploited for command execution (assessed CVE-2025-36604) and used as a pivot.
+
+- Lockers and EDR killer (T1486): the ESXi locker matches a published Gentlemen sample at all 39 functions, differing only in build settings. Extension is .t3zkep, note is README-CONTRACON.txt, and it persists via /bin/.vmware-authd, /etc/rc.local.d/local.sh and an [@]reboot cron entry. The deployment scripts used --ultrafast, which encrypts about 1% of large files, so VM disk content may be recoverable with data-recovery tools. The Windows locker wipes event logs, Amcache, Prefetch, SRUM, ShimCache, BAM, TaskCache, ShellBags and RDP history before encrypting, and kills Process Explorer, Volatility and winpmem. edr.exe is a BYOVD killer with 60 embedded drivers, six byte-identical to The Gentlemen's suite including eb.sys, dropped as %TEMP%\&lt;number&gt;.tmp.
+
+- Exfiltration and attribution: the Krybit client kry.exe uploads to 65.108.233[.]211:8443 or Tor via /get_token, /check, /upload and /heartbeat, with YBRK-prefixed bodies. A command was prepared against Main Place Mall's (Malaysia 🇲🇾) domain controller, but no output was recovered, so execution is unconfirmed. SOCRadar calls this one affiliate using three ecosystems: tooling-level attribution, not operator identity.
+
+Takeaway: removing the stitch does not evict this actor. The report says to rebuild affected FortiGates and rotate admin, VPN and LDAP credentials. Hunt for forticloud-sync, stitches or triggers named Automatically Syncing or Forticloud-Sync, webhook actions posting to external hosts, and /logincheck logins from unfamiliar IPs. On ESXi, check the persistence paths above and root API calls that start SSH. Because the Windows locker wipes host artifacts, lean on off-host logs and SYSVOL for a "System Update" GPO. Key IOCs, hashes and an ATT&amp;CK table are in the report; the full IOC list is on the SOCRadar platform.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132174464351662231</description>
+      <content:encoded><![CDATA[<p>An exposed affiliate staging server reveals Contracon ESXi and Windows lockers rebuilt from The Gentlemen&#x27;s code, plus a FortiGate backdoor that recreates itself daily after cleanup.</p><p>- Access and exposure: SOCRadar found the operator held authenticated admin sessions on 238 FortiGate devices across 27 countries (316 cookie jars) and had exported 60 configs. fg_decrypt_74.py recovers VPN and LDAP secrets from them. Nine organizations had verified intrusions. The staging server 185.103.164[.]75 served /tmp with Python http.server, no authentication, so tooling, dumps and logs were open.</p><p>- FortiGate persistence (T1136.001, T1098): a stitch called &quot;Automatically Syncing&quot; fires trigger &quot;Forticloud-Sync&quot; daily at 15:30 and recreates a super_admin account named forticloud-sync. 18 of 60 configs carry it. One device has a variant that fires an hour after any admin config change, restoring two super_admin accounts and re-enabling WAN HTTPS, SSH, SNMP and FortiManager. Config headers ending user=forticloud-sync show the backdoor account exported them. The pattern matches March 2025 Mora_001 reporting, at technique level only.</p><p>- Hypervisor and backup attack: at an Indonesian 🇮🇩 airport operator, a FortiGate port forward exposed vCenter. The operator used the datastore /folder API with HTTP Range and PUT requests to patch a guest&#x27;s shadow hash inside the VMDK, with no guest login and no power-off. For ESXi, esxi_ssh_enable.py turns on TSM-SSH through the vSphere API. deploy_sniff.sh sniffs vmk0 via a five-minute root cron job. blitz_local.sh runs the locker across 14 hosts, and push_banner.sh sets the ransom note on 29. Veeam (CVE-2024-40711, CVE-2023-27532) tooling was staged, and a Dell Unity array was exploited for command execution (assessed CVE-2025-36604) and used as a pivot.</p><p>- Lockers and EDR killer (T1486): the ESXi locker matches a published Gentlemen sample at all 39 functions, differing only in build settings. Extension is .t3zkep, note is README-CONTRACON.txt, and it persists via /bin/.vmware-authd, /etc/rc.local.d/local.sh and an [@]reboot cron entry. The deployment scripts used --ultrafast, which encrypts about 1% of large files, so VM disk content may be recoverable with data-recovery tools. The Windows locker wipes event logs, Amcache, Prefetch, SRUM, ShimCache, BAM, TaskCache, ShellBags and RDP history before encrypting, and kills Process Explorer, Volatility and winpmem. edr.exe is a BYOVD killer with 60 embedded drivers, six byte-identical to The Gentlemen&#x27;s suite including eb.sys, dropped as %TEMP%\&lt;number&gt;.tmp.</p><p>- Exfiltration and attribution: the Krybit client kry.exe uploads to 65.108.233[.]211:8443 or Tor via /get_token, /check, /upload and /heartbeat, with YBRK-prefixed bodies. A command was prepared against Main Place Mall&#x27;s (Malaysia 🇲🇾) domain controller, but no output was recovered, so execution is unconfirmed. SOCRadar calls this one affiliate using three ecosystems: tooling-level attribution, not operator identity.</p><p>Takeaway: removing the stitch does not evict this actor. The report says to rebuild affected FortiGates and rotate admin, VPN and LDAP credentials. Hunt for forticloud-sync, stitches or triggers named Automatically Syncing or Forticloud-Sync, webhook actions posting to external hosts, and /logincheck logins from unfamiliar IPs. On ESXi, check the persistence paths above and root API calls that start SSH. Because the Windows locker wipes host artifacts, lean on off-host logs and SYSVOL for a &quot;System Update&quot; GPO. Key IOCs, hashes and an ATT&amp;CK table are in the report; the full IOC list is on the SOCRadar platform.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132174464351662231">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132174464351662231</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2132174464351662231">DFIR Radar</source>
+      <pubDate>Sun, 13 Dec 2026 18:03:01 +0000</pubDate>
+      <guid isPermaLink="false">2132174464351662231</guid>
+    </item>
     <item>
       <title>ArtexPot: Defensive Deception, (Sun, Dec 13th)</title>
       <link>https://isc.sans.edu/diary/rss/33618</link>
@@ -2117,20 +2143,6 @@ Takeaway: patch and restart, then verify the .NET Framework component package KB
       <source url="https://x.com/DFIR_Radar/status/2130483621630824597">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 02:04:13 +0000</pubDate>
       <guid isPermaLink="false">2130483621630824597</guid>
-    </item>
-    <item>
-      <title>New macOS malware hides remote access behind virtual display</title>
-      <link>https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/</link>
-      <description>LawfulRAT, a Rust macOS stealer posing as TradingView, hides remote browser control on an invisible virtual display. Hunt com[.]apple.updateservice/core, .zshrc edits, and global Git hooks for persistence.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130468057357459626</description>
-      <content:encoded><![CDATA[<p>LawfulRAT, a Rust macOS stealer posing as TradingView, hides remote browser control on an invisible virtual display. Hunt com[.]apple.updateservice/core, .zshrc edits, and global Git hooks for persistence.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130468057357459626">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130468057357459626</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2130468057357459626">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 01:02:22 +0000</pubDate>
-      <guid isPermaLink="false">2130468057357459626</guid>
     </item>
   </channel>
 </rss>
