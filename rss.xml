@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 14:03:15 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 15:03:21 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hostile Harbor Phishing Kit: Scripted Account Takeover</title>
+      <link>https://www.huntress.com/blog/hostile-harbor-phishing-kit</link>
+      <description>Hostile Harbor, an AitM phishing kit, registers its own authenticator named NO_DEVICE about 18 seconds after a victim approves MFA. Huntress ties it to more than 2,890 successful logins across 286 identities in 265 partner organizations.
+
+- Lure chain: some lures link to Microsoft's real authorize endpoint (login[.]microsoft[.]com) with prompt=none and the client_id of a disposable multitenant "lure app" the operator registered in their own tenant. Microsoft can't complete the request silently, so it returns AADSTS7000229 (active session) or AADSTS50058 (no session) and bounces the browser to the app's redirect URI, carrying the victim's Base64 email in state. The redirector (marutizeolite[.]com) forwards to the kit with ?emx=. Huntress ties 11 lure apps to incidents, each used up to about 14 days. This is not a Microsoft vulnerability. Microsoft documented it in March 2026 as OAuth redirection abuse. Other lures start on SendGrid, Smartsheet, Google Apps Script, and OneDrive.
+
+- Evading filters: the Cloudflare-fronted PHP landing page shows datacenter visitors fake 404 or real 500 errors, gates residential visitors with Turnstile, and sends anyone with devtools to decoy sites via href[.]li with devtools-detected. The password is relayed through a Proxy-Seller residential proxy in the victim's own city, held 10 minutes, so impossible-travel and location-based Conditional Access see nothing odd. The replay page moved from manlivep[.]org to deck-luck[.]com on December 2.
+
+- Scripted takeover (T1557, T1098.005): the MFA prompt is driven from the kit host, so the token is issued to the attacker. In sign-in logs that looks like a residential password sign-in followed by datacenter MFA. Then the kit opens My Signins, opens Account Controls V2 three to six seconds later, and registers an authenticator named NO_DEVICE (type 2, SoftwareTokenActivated) at about 18 seconds. It's a code-only TOTP with no phone behind it. 206 of 256 analyzed incidents followed this full path. Some also got "iPhone" or "iPad" authenticators.
+
+- Hand-off and cleanup (T1550.001, T1564.008): the stolen session is replayed from separate infrastructure, with a median of 3.5 minutes and a fastest of 18 seconds, hitting office[.]com from Hyonix, RouterHosting, and HostPapa. Next come Outlook on the web and inbox rules named ., .., or ... hiding mail from one outside domain. Infrastructure moved from 159.198.75[.]197 (Namecheap) to 2a02:4780:75:359a::1 (Hostinger). 800+ logins hit the new address between November 15 and 23. Huntress assesses moderate-to-high confidence that this is a variant of RedLogin (Push Security).
+
+Hunt: look for UserLoginFailed with error 7000229 for an app ID your tenant has never seen, from the user's usual IP and browser, 1 to 7 minutes before sign-ins from the kit host. Flag new software OATH or NO_DEVICE authenticators registered right after a datacenter My Sign-Ins session. Check mail gateway and click logs for oauth2/v2.0/authorize plus prompt=none, matched as separate pieces because padded slashes break full-path searches. Sweep for any identity that signed in from the listed kit hosts or relays.
+
+If you find a hit, a password reset alone is not enough. The report says unrevoked sessions were still replayed days later. Revoke all sessions and refresh tokens, remove unknown authentication methods, then reset the password. Clear the rules, check forwarding, and look for added devices and mail apps. Pull the full unified audit log including MailItemsAccessed to scope mailbox reads, and warn the victim's contacts. IOCs, lure app IDs, and ATT&amp;CK mapping are in the report. Block specific kit addresses, not shared VPN or WARP exits.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132491636731236704</description>
+      <content:encoded><![CDATA[<p>Hostile Harbor, an AitM phishing kit, registers its own authenticator named NO_DEVICE about 18 seconds after a victim approves MFA. Huntress ties it to more than 2,890 successful logins across 286 identities in 265 partner organizations.</p><p>- Lure chain: some lures link to Microsoft&#x27;s real authorize endpoint (login[.]microsoft[.]com) with prompt=none and the client_id of a disposable multitenant &quot;lure app&quot; the operator registered in their own tenant. Microsoft can&#x27;t complete the request silently, so it returns AADSTS7000229 (active session) or AADSTS50058 (no session) and bounces the browser to the app&#x27;s redirect URI, carrying the victim&#x27;s Base64 email in state. The redirector (marutizeolite[.]com) forwards to the kit with ?emx=. Huntress ties 11 lure apps to incidents, each used up to about 14 days. This is not a Microsoft vulnerability. Microsoft documented it in March 2026 as OAuth redirection abuse. Other lures start on SendGrid, Smartsheet, Google Apps Script, and OneDrive.</p><p>- Evading filters: the Cloudflare-fronted PHP landing page shows datacenter visitors fake 404 or real 500 errors, gates residential visitors with Turnstile, and sends anyone with devtools to decoy sites via href[.]li with devtools-detected. The password is relayed through a Proxy-Seller residential proxy in the victim&#x27;s own city, held 10 minutes, so impossible-travel and location-based Conditional Access see nothing odd. The replay page moved from manlivep[.]org to deck-luck[.]com on December 2.</p><p>- Scripted takeover (T1557, T1098.005): the MFA prompt is driven from the kit host, so the token is issued to the attacker. In sign-in logs that looks like a residential password sign-in followed by datacenter MFA. Then the kit opens My Signins, opens Account Controls V2 three to six seconds later, and registers an authenticator named NO_DEVICE (type 2, SoftwareTokenActivated) at about 18 seconds. It&#x27;s a code-only TOTP with no phone behind it. 206 of 256 analyzed incidents followed this full path. Some also got &quot;iPhone&quot; or &quot;iPad&quot; authenticators.</p><p>- Hand-off and cleanup (T1550.001, T1564.008): the stolen session is replayed from separate infrastructure, with a median of 3.5 minutes and a fastest of 18 seconds, hitting office[.]com from Hyonix, RouterHosting, and HostPapa. Next come Outlook on the web and inbox rules named ., .., or ... hiding mail from one outside domain. Infrastructure moved from 159.198.75[.]197 (Namecheap) to 2a02:4780:75:359a::1 (Hostinger). 800+ logins hit the new address between November 15 and 23. Huntress assesses moderate-to-high confidence that this is a variant of RedLogin (Push Security).</p><p>Hunt: look for UserLoginFailed with error 7000229 for an app ID your tenant has never seen, from the user&#x27;s usual IP and browser, 1 to 7 minutes before sign-ins from the kit host. Flag new software OATH or NO_DEVICE authenticators registered right after a datacenter My Sign-Ins session. Check mail gateway and click logs for oauth2/v2.0/authorize plus prompt=none, matched as separate pieces because padded slashes break full-path searches. Sweep for any identity that signed in from the listed kit hosts or relays.</p><p>If you find a hit, a password reset alone is not enough. The report says unrevoked sessions were still replayed days later. Revoke all sessions and refresh tokens, remove unknown authentication methods, then reset the password. Clear the rules, check forwarding, and look for added devices and mail apps. Pull the full unified audit log including MailItemsAccessed to scope mailbox reads, and warn the victim&#x27;s contacts. IOCs, lure app IDs, and ATT&amp;CK mapping are in the report. Block specific kit addresses, not shared VPN or WARP exits.</p><p>#DFIR_Radar</p><p><a href="https://www.huntress.com/blog/hostile-harbor-phishing-kit">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132491636731236704">View on X</a></p>]]></content:encoded>
+      <dc:creator>Huntress</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132491636731236704</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2132491636731236704">DFIR Radar</source>
+      <pubDate>Mon, 14 Dec 2026 15:03:21 +0000</pubDate>
+      <guid isPermaLink="false">2132491636731236704</guid>
+    </item>
     <item>
       <title>Detecting SilabRAT / SnappyClient C2 Traffic</title>
       <link>https://www.netresec.com/?page=Blog&amp;month=2026-12&amp;post=Detecting-SilabRAT-SnappyClient-C2-Traffic</link>
@@ -2192,20 +2218,6 @@ Takeaway: close the origin first. Allow only Cloudflare ranges, add Authenticate
       <source url="https://x.com/DFIR_Radar/status/2130724927862944217">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 18:03:05 +0000</pubDate>
       <guid isPermaLink="false">2130724927862944217</guid>
-    </item>
-    <item>
-      <title>New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs</title>
-      <link>https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html</link>
-      <description>Dragos links TURNTAG, a Python tool overwriting tags on 300+ exposed CompactLogix PLCs, to Struvite. Check tag values for altered alarm timers and forced bypass bits; enable CIP Security.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130710166521655462</description>
-      <content:encoded><![CDATA[<p>Dragos links TURNTAG, a Python tool overwriting tags on 300+ exposed CompactLogix PLCs, to Struvite. Check tag values for altered alarm timers and forced bypass bits; enable CIP Security.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130710166521655462">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130710166521655462</comments>
-      <category>ICS/OT SECURITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2130710166521655462">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 17:04:25 +0000</pubDate>
-      <guid isPermaLink="false">2130710166521655462</guid>
     </item>
   </channel>
 </rss>
