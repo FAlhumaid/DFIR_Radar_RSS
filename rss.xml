@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 08:06:10 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:02:42 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ho, Ho, Homoglyph Attacks, and How to Detect Them</title>
+      <link>https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4</link>
+      <description>Homoglyph lookalikes in process names slip past plain string matching, but Unicode's own confusables data can expose them. Detect FYI builds KQL functions that skeleton-normalize filenames and flag mixed-script names, such as a fake svchost.
+
+- Why it works: Unicode 18.0 has 310,341 assigned characters across 175 scripts, and many look identical to Latin letters. Attackers swap only one or two characters, for example Greek 🇬🇷 ο (U+03BF) for Latin o, or Cyrillic а (U+0430) in paypal. Invisible characters like the zero width space (U+200B) can hide in a name too. Whether the swap is visible depends on the font.
+
+- The method comes from Unicode Technical Standard #39. Build an internal skeleton by normalizing to NFD, dropping Default_Ignorable_Code_Point characters, mapping through confusables.txt, then normalizing to NFD again. Two strings with the same skeleton look alike. The standard version misses accented lookalikes (paypal vs pàypal gives different skeletons) and leaves the circled digit ① unchanged under NFD.
+
+- The report's CustomSkeleton function fixes both gaps. KQL has no recursion, so it runs four decomposition passes before the confusable mapping and four after. It also strips combining marks (Mn, Mc, Me). Mappings can expand a character: m maps to rn, so pậypal.com reduces to paypal.corn. The test set covers Cyrillic and Greek 🇬🇷 swaps, accents, fullwidth and math-alphabet letters, and zero-width characters. The Unicode data files (UnicodeData.txt, confusables.txt, DerivedCoreProperties.txt, Scripts.txt) are pulled at query time via externaldata.
+
+- AnalyzeScript adds a second signal. It lists the scripts in a string and the characters that have confusable mappings. AnalyzeHomoglyphs combines both functions into one output.
+
+- Scenario 1 runs against DeviceProcessEvents. It strips the extension from FileName, aggregates FolderPath, DeviceName, AccountName and first/last seen, then keeps names whose Scripts contain both Latin and Greek 🇬🇷, or both Latin and Cyrillic. It returned a filename that looks like svchost.exe but mixes Latin and Cyrillic characters. Scenario 2 groups by CustomSkeleton and keeps skeletons shared by two or more distinct names, which surfaces impersonators next to the real process.
+
+- Caveats the report states: mixed-script strings are not automatically malicious, since some languages legitimately mix scripts. Characters missing from the confusables data cause false negatives. The fixed number of decomposition passes makes it an approximation, not a full Unicode implementation. Changes to the Unicode files can alter results or break the function. The joins are heavy, so filter early.
+
+Takeaway: for a name like svchost, pull the code points, not the rendered text, and check script mix, FolderPath, and the account that launched it. Treat a skeleton collision between a known system binary and a different filename as a lead. The full KQL functions and both hunting queries are in the report. Tune the mixed-script filter for your environment's languages, and pin or monitor the Unicode file versions the function loads.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132400877927383113</description>
+      <content:encoded><![CDATA[<p>Homoglyph lookalikes in process names slip past plain string matching, but Unicode&#x27;s own confusables data can expose them. Detect FYI builds KQL functions that skeleton-normalize filenames and flag mixed-script names, such as a fake svchost.</p><p>- Why it works: Unicode 18.0 has 310,341 assigned characters across 175 scripts, and many look identical to Latin letters. Attackers swap only one or two characters, for example Greek 🇬🇷 ο (U+03BF) for Latin o, or Cyrillic а (U+0430) in paypal. Invisible characters like the zero width space (U+200B) can hide in a name too. Whether the swap is visible depends on the font.</p><p>- The method comes from Unicode Technical Standard #39. Build an internal skeleton by normalizing to NFD, dropping Default_Ignorable_Code_Point characters, mapping through confusables.txt, then normalizing to NFD again. Two strings with the same skeleton look alike. The standard version misses accented lookalikes (paypal vs pàypal gives different skeletons) and leaves the circled digit ① unchanged under NFD.</p><p>- The report&#x27;s CustomSkeleton function fixes both gaps. KQL has no recursion, so it runs four decomposition passes before the confusable mapping and four after. It also strips combining marks (Mn, Mc, Me). Mappings can expand a character: m maps to rn, so pậypal.com reduces to paypal.corn. The test set covers Cyrillic and Greek 🇬🇷 swaps, accents, fullwidth and math-alphabet letters, and zero-width characters. The Unicode data files (UnicodeData.txt, confusables.txt, DerivedCoreProperties.txt, Scripts.txt) are pulled at query time via externaldata.</p><p>- AnalyzeScript adds a second signal. It lists the scripts in a string and the characters that have confusable mappings. AnalyzeHomoglyphs combines both functions into one output.</p><p>- Scenario 1 runs against DeviceProcessEvents. It strips the extension from FileName, aggregates FolderPath, DeviceName, AccountName and first/last seen, then keeps names whose Scripts contain both Latin and Greek 🇬🇷, or both Latin and Cyrillic. It returned a filename that looks like svchost.exe but mixes Latin and Cyrillic characters. Scenario 2 groups by CustomSkeleton and keeps skeletons shared by two or more distinct names, which surfaces impersonators next to the real process.</p><p>- Caveats the report states: mixed-script strings are not automatically malicious, since some languages legitimately mix scripts. Characters missing from the confusables data cause false negatives. The fixed number of decomposition passes makes it an approximation, not a full Unicode implementation. Changes to the Unicode files can alter results or break the function. The joins are heavy, so filter early.</p><p>Takeaway: for a name like svchost, pull the code points, not the rendered text, and check script mix, FolderPath, and the account that launched it. Treat a skeleton collision between a known system binary and a different filename as a lead. The full KQL functions and both hunting queries are in the report. Tune the mixed-script filter for your environment&#x27;s languages, and pin or monitor the Unicode file versions the function loads.</p><p>#DFIR_Radar</p><p><a href="https://detect.fyi/ho-ho-homoglyph-attacks-and-how-to-detect-them-d998cb941992?source=rss----d5fd8f494f6a---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132400877927383113">View on X</a></p>]]></content:encoded>
+      <dc:creator>Detect FYI</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132400877927383113</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2132400877927383113">DFIR Radar</source>
+      <pubDate>Mon, 14 Dec 2026 09:02:42 +0000</pubDate>
+      <guid isPermaLink="false">2132400877927383113</guid>
+    </item>
     <item>
       <title>Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure</title>
       <link>https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html</link>
@@ -2164,20 +2192,6 @@ Takeaway: hunt for a service named SystemKiller, KSLDriver.sys in temp folders, 
       <source url="https://x.com/DFIR_Radar/status/2130634388018696704">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 12:03:18 +0000</pubDate>
       <guid isPermaLink="false">2130634388018696704</guid>
-    </item>
-    <item>
-      <title>NESTLE: TARGETED BY EMPERADOR &amp; THE CABAL RANSOMWARE</title>
-      <link>https://theravenfile.com/2026/12/09/nestle-targeted-by-emperador-the-cabal-ransomware/</link>
-      <description>Nestle appears on both Emperador and The Cabal leak sites, with Entra ID records and NestPay JWT logs exposed. Check access logs for unauthenticated /portal/secrets requests and rotate listed secrets.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130619196828439000</description>
-      <content:encoded><![CDATA[<p>Nestle appears on both Emperador and The Cabal leak sites, with Entra ID records and NestPay JWT logs exposed. Check access logs for unauthenticated /portal/secrets requests and rotate listed secrets.</p><p>#DFIR_Radar</p><p><a href="https://theravenfile.com/2026/12/09/nestle-targeted-by-emperador-the-cabal-ransomware/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130619196828439000">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Raven File</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130619196828439000</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2130619196828439000">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 11:02:56 +0000</pubDate>
-      <guid isPermaLink="false">2130619196828439000</guid>
     </item>
   </channel>
 </rss>
