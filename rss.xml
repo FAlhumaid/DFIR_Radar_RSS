@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 04:07:33 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:03:34 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>PSA: Supply Chain Compromise in Popup Maker via Poisoned Notification Feeds</title>
+      <link>https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/</link>
+      <description>Popup Maker's vendor notice feed was poisoned to serve JavaScript to wp-admin users on Core 1.17.1 to 1.24.0 (the plugin has 600,000+ installs). Update outside wp-admin, then hunt for hidden admins and planted plugins.
+
+- Mechanism: the official feed carried a malicious global notice, ID 491648. Popup Maker runs notice content through wp_kses(), but its custom allowlist permits script elements, so the inline script survived and loaded hxxps://wpopupmakerr[.]com/c-assets/loader.js, a look-alike of the vendor's domain. Execution needed a user with manage_options to open a wp-admin page showing the notice. Core 1.17.0 strips this exact script. Core 1.25.0 removed the remote request. Pro 1.2.2 does not mitigate it.
+
+- Loader behavior (Wordfence static analysis): it grabs the plugin-upload security token, downloads an attacker-selected ZIP, uploads or replaces the plugin, tries to activate it, calls its status endpoint, and sends the returned credentials and a passwordless login URL to the attacker. With a working file-manager endpoint and token, it also writes a PHP probe under wp-content/uploads.
+
+- Observed in the wild: a reporting agency saw six authenticated plugin-upload requests on a Core 1.20.5 site, each 3 to 8 seconds after an admin opened a wp-admin page, with no matching manual upload. The first was December 13, 2026 at 23:02 UTC. The resulting fake WP Uploads Manager plugin created hidden administrators and added passwordless login, file management, PHP execution, self-repair, and a credential beacon. Core files on affected 1.20.5 and 1.21.5 sites matched WordPress[.]org checksums, so checksum verification will not flag this. Failed logins using the stolen credentials came from 161.97.157[.]182 and 120.24.47[.]192, which are incident-specific indicators, not proof of attacker identity.
+
+- Artifacts to hunt: wp-content/plugins/wp-uploads-manager, xjox-*.php files, cron event xjox_hb, options matching xjox_[0-9a-f]{6}_cfg, and probe files wp-content/uploads/fz[0-9a-z]{6}.php. In the cached transient pum_plugin_notices (stored in wp_options as _transient_pum_plugin_notices without an external object cache), look for 491648, FZ_N10, pum-cache-repair-js, or wpopupmakerr[.]com. Also noted: wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php. The recovered loader SHA-256 is b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589. The loader accepts attacker-selected package details, so missing wp-uploads-manager artifacts do not clear a site. Finding the notice in the transient proves the feed reached the site, not that the script ran.
+
+- Status: as of December 14, 2026 at 03:58 UTC the official static feed still served notice 491648, as a Cloudflare cache hit with a 31 day max-age. The start of the feed compromise is unknown. The technique resembles the December 2026 ExtendThemes/Kubio notification-feed compromise, but the report has no evidence tying the two to one actor.
+
+Takeaway: do not open wp-admin to update. Use the hosting panel or wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0, then run wp --skip-plugins --skip-themes transient delete pum_plugin_notices and flush any persistent object cache. Updating does not remove planted accounts or files. Check admins and plugins outside wp-admin, since the backdoor hides both: wp --skip-plugins --skip-themes user list --role=administrator can help reveal admins hidden by an ordinary plugin; review the database if anything is unclear. In web logs, look for plugin-upload POSTs seconds after admin page loads. Preserve evidence, rotate WordPress and hosting credentials, revoke sessions, and regenerate the auth keys and salts. IOCs are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132340695562101189</description>
+      <content:encoded><![CDATA[<p>Popup Maker&#x27;s vendor notice feed was poisoned to serve JavaScript to wp-admin users on Core 1.17.1 to 1.24.0 (the plugin has 600,000+ installs). Update outside wp-admin, then hunt for hidden admins and planted plugins.</p><p>- Mechanism: the official feed carried a malicious global notice, ID 491648. Popup Maker runs notice content through wp_kses(), but its custom allowlist permits script elements, so the inline script survived and loaded hxxps://wpopupmakerr[.]com/c-assets/loader.js, a look-alike of the vendor&#x27;s domain. Execution needed a user with manage_options to open a wp-admin page showing the notice. Core 1.17.0 strips this exact script. Core 1.25.0 removed the remote request. Pro 1.2.2 does not mitigate it.</p><p>- Loader behavior (Wordfence static analysis): it grabs the plugin-upload security token, downloads an attacker-selected ZIP, uploads or replaces the plugin, tries to activate it, calls its status endpoint, and sends the returned credentials and a passwordless login URL to the attacker. With a working file-manager endpoint and token, it also writes a PHP probe under wp-content/uploads.</p><p>- Observed in the wild: a reporting agency saw six authenticated plugin-upload requests on a Core 1.20.5 site, each 3 to 8 seconds after an admin opened a wp-admin page, with no matching manual upload. The first was December 13, 2026 at 23:02 UTC. The resulting fake WP Uploads Manager plugin created hidden administrators and added passwordless login, file management, PHP execution, self-repair, and a credential beacon. Core files on affected 1.20.5 and 1.21.5 sites matched WordPress[.]org checksums, so checksum verification will not flag this. Failed logins using the stolen credentials came from 161.97.157[.]182 and 120.24.47[.]192, which are incident-specific indicators, not proof of attacker identity.</p><p>- Artifacts to hunt: wp-content/plugins/wp-uploads-manager, xjox-*.php files, cron event xjox_hb, options matching xjox_[0-9a-f]{6}_cfg, and probe files wp-content/uploads/fz[0-9a-z]{6}.php. In the cached transient pum_plugin_notices (stored in wp_options as _transient_pum_plugin_notices without an external object cache), look for 491648, FZ_N10, pum-cache-repair-js, or wpopupmakerr[.]com. Also noted: wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php. The recovered loader SHA-256 is b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589. The loader accepts attacker-selected package details, so missing wp-uploads-manager artifacts do not clear a site. Finding the notice in the transient proves the feed reached the site, not that the script ran.</p><p>- Status: as of December 14, 2026 at 03:58 UTC the official static feed still served notice 491648, as a Cloudflare cache hit with a 31 day max-age. The start of the feed compromise is unknown. The technique resembles the December 2026 ExtendThemes/Kubio notification-feed compromise, but the report has no evidence tying the two to one actor.</p><p>Takeaway: do not open wp-admin to update. Use the hosting panel or wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0, then run wp --skip-plugins --skip-themes transient delete pum_plugin_notices and flush any persistent object cache. Updating does not remove planted accounts or files. Check admins and plugins outside wp-admin, since the backdoor hides both: wp --skip-plugins --skip-themes user list --role=administrator can help reveal admins hidden by an ordinary plugin; review the database if anything is unclear. In web logs, look for plugin-upload POSTs seconds after admin page loads. Preserve evidence, rotate WordPress and hosting credentials, revoke sessions, and regenerate the auth keys and salts. IOCs are in the report.</p><p>#DFIR_Radar</p><p><a href="https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132340695562101189">View on X</a></p>]]></content:encoded>
+      <dc:creator>Wordfence</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132340695562101189</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2132340695562101189">DFIR Radar</source>
+      <pubDate>Mon, 14 Dec 2026 05:03:34 +0000</pubDate>
+      <guid isPermaLink="false">2132340695562101189</guid>
+    </item>
     <item>
       <title>The Spyware Supply Chain: behind Intellexa’s zero-day arsenal</title>
       <link>https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/</link>
@@ -2153,20 +2179,6 @@ Takeaway: patch and restart, then verify the .NET Framework component package KB
       <source url="https://x.com/DFIR_Radar/status/2130589138533646816">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 09:03:30 +0000</pubDate>
       <guid isPermaLink="false">2130589138533646816</guid>
-    </item>
-    <item>
-      <title>NemesIIS: The Path to RCE in Microsoft IIS</title>
-      <link>https://www.slcyber.io/research/nemesiis-writeup</link>
-      <description>CVE-2026-142748, actively exploited per GreyNoise, enables preauth RCE on stock IIS 10 plus ASP.NET via chained path traversal and VB.NET code injection through WinSxS default.aspx. Patch immediately; IOCs and PoC are in the report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130573885577875728</description>
-      <content:encoded><![CDATA[<p>CVE-2026-142748, actively exploited per GreyNoise, enables preauth RCE on stock IIS 10 plus ASP.NET via chained path traversal and VB.NET code injection through WinSxS default.aspx. Patch immediately; IOCs and PoC are in the report.</p><p>#DFIR_Radar</p><p><a href="https://www.slcyber.io/research/nemesiis-writeup">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130573885577875728">View on X</a></p>]]></content:encoded>
-      <dc:creator>Searchlight Labs (Assetnote)</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130573885577875728</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2130573885577875728">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 08:02:53 +0000</pubDate>
-      <guid isPermaLink="false">2130573885577875728</guid>
     </item>
   </channel>
 </rss>
