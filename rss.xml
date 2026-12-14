@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 18:03:01 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:03:01 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NemesIIS leads to multiple strains of ransomware</title>
+      <link>https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware</link>
+      <description>NemesIIS (CVE-2026-142748) on IIS now feeds at least two ransomware operations. Weaxor reached encryption about 22 hours after the first exploit request, and a separate .sorry strain ran inside MSBuild.exe.
+
+- Entry point: NemesIIS is an unauthenticated RCE in ASP.NET on .NET Framework under IIS. One crafted request path makes w3wp.exe compile and run attacker VB.NET code. The first sign is usually a burst of vbc.exe compiles under w3wp.exe, followed by launched commands. Fixed in the December 8, 2026 updates, in CISA KEV since December 9, and Windows Server 2012 R2 gets no fix. Sophos MDR saw activity on more than 1,600 IIS servers at more than 1,200 customers between December 8 and 13. Most of it stopped at recon, mining, or machine key theft.
+
+- Incident 1, Weaxor: a miner loader (install.ps1 from 45.39.198[.]18) came first, with the miner in C:\ProgramData\.k-&lt;IP&gt;_80\ restarted by a task named MicrosoftEdgeUpdateTask&lt;4 hex&gt;. Later, a no-argument notepad.exe under the app pool identity hosted an in-memory stager and called 192.163.172[.]224:36351. It then wrote C:\Windows\System32\svchost.&lt;5 random&gt;.exe and ran it as SYSTEM. Files became .rox, C:\bootmgr was encrypted, and IFEO MinimumStackCommitInBytes values were set to stop Synology, Baidu and Aliyun backup agents. The server that got ransomware ran end-of-life Server 2012 R2. A supported server received the same stager, but it was blocked.
+
+- Incident 2, .sorry: the IIS worker ran encoded PowerShell that tried to pull d.bat from 180.71.194[.]241:1999 (T1190), an address tied to a widespread miner cluster. No ransomware EXE hit disk. A hidden SYSTEM task under \Microsoft\Windows\DeviceHealth\ launched MSBuild.exe against C:\ProgramData\DeviceHealth_&lt;10 hex&gt;\project.xml (T1127.001). An inline C# task AES-decrypted payload.dat and loaded FileEncryptor20.dll via Assembly.Load, then deleted its own files and task. The payload stops SQL Server and MySQL, encrypts databases and backups first, writes a .tmpab copy, renames the original to .tmpac and the copy to .sorry, drops README[.]md, and beacons to 198.211.104[.]54. One MSBuild process hit at least 4,363 file targets in 30 minutes. The actor re-registered new tasks the next morning, with a byte-identical payload.dat in both folders.
+
+- Scope: both operators hit only the IIS servers they landed on. The report found no domain controller targeting, Group Policy pushes, or lateral movement in the reviewed telemetry. They did run recon, copy a certificate, and search for keys and password strings. Treat each hit server as fully burned: credentials, certificates and ASP.NET machine keys are gone.
+
+- Patching trap: seven of Organization A's servers had the update installed but not restarted, so they were still exploitable. One server kept compiling attacker code after two restarts until a third, and it was missing one of the December packages. Verify every package and the reboot, then confirm exploitation actually stopped.
+
+Takeaway: treat a miner-only NemesIIS hit as a ransomware precursor. Both chains began at cryptomining infrastructure, and ransomware followed within about a day. Hunt for the hand-off: w3wp.exe starting notepad.exe with no arguments, new svchost.&lt;5 chars&gt;.exe in System32, MSBuild.exe loading project files from C:\ProgramData\DeviceHealth_*, DeviceHealth tasks running MSBuild as SYSTEM, and README[.]md across SQL data and backup folders. Check IFEO on backup agents and keep backups offline or immutable. Hashes, IPs, paths and task names are in the report's IOC table, and more NemesIIS indicators are on the Sophos X-Ops GitHub IOC list.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132310357758599359</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748) on IIS now feeds at least two ransomware operations. Weaxor reached encryption about 22 hours after the first exploit request, and a separate .sorry strain ran inside MSBuild.exe.</p><p>- Entry point: NemesIIS is an unauthenticated RCE in ASP.NET on .NET Framework under IIS. One crafted request path makes w3wp.exe compile and run attacker VB.NET code. The first sign is usually a burst of vbc.exe compiles under w3wp.exe, followed by launched commands. Fixed in the December 8, 2026 updates, in CISA KEV since December 9, and Windows Server 2012 R2 gets no fix. Sophos MDR saw activity on more than 1,600 IIS servers at more than 1,200 customers between December 8 and 13. Most of it stopped at recon, mining, or machine key theft.</p><p>- Incident 1, Weaxor: a miner loader (install.ps1 from 45.39.198[.]18) came first, with the miner in C:\ProgramData\.k-&lt;IP&gt;_80\ restarted by a task named MicrosoftEdgeUpdateTask&lt;4 hex&gt;. Later, a no-argument notepad.exe under the app pool identity hosted an in-memory stager and called 192.163.172[.]224:36351. It then wrote C:\Windows\System32\svchost.&lt;5 random&gt;.exe and ran it as SYSTEM. Files became .rox, C:\bootmgr was encrypted, and IFEO MinimumStackCommitInBytes values were set to stop Synology, Baidu and Aliyun backup agents. The server that got ransomware ran end-of-life Server 2012 R2. A supported server received the same stager, but it was blocked.</p><p>- Incident 2, .sorry: the IIS worker ran encoded PowerShell that tried to pull d.bat from 180.71.194[.]241:1999 (T1190), an address tied to a widespread miner cluster. No ransomware EXE hit disk. A hidden SYSTEM task under \Microsoft\Windows\DeviceHealth\ launched MSBuild.exe against C:\ProgramData\DeviceHealth_&lt;10 hex&gt;\project.xml (T1127.001). An inline C# task AES-decrypted payload.dat and loaded FileEncryptor20.dll via Assembly.Load, then deleted its own files and task. The payload stops SQL Server and MySQL, encrypts databases and backups first, writes a .tmpab copy, renames the original to .tmpac and the copy to .sorry, drops README[.]md, and beacons to 198.211.104[.]54. One MSBuild process hit at least 4,363 file targets in 30 minutes. The actor re-registered new tasks the next morning, with a byte-identical payload.dat in both folders.</p><p>- Scope: both operators hit only the IIS servers they landed on. The report found no domain controller targeting, Group Policy pushes, or lateral movement in the reviewed telemetry. They did run recon, copy a certificate, and search for keys and password strings. Treat each hit server as fully burned: credentials, certificates and ASP.NET machine keys are gone.</p><p>- Patching trap: seven of Organization A&#x27;s servers had the update installed but not restarted, so they were still exploitable. One server kept compiling attacker code after two restarts until a third, and it was missing one of the December packages. Verify every package and the reboot, then confirm exploitation actually stopped.</p><p>Takeaway: treat a miner-only NemesIIS hit as a ransomware precursor. Both chains began at cryptomining infrastructure, and ransomware followed within about a day. Hunt for the hand-off: w3wp.exe starting notepad.exe with no arguments, new svchost.&lt;5 chars&gt;.exe in System32, MSBuild.exe loading project files from C:\ProgramData\DeviceHealth_*, DeviceHealth tasks running MSBuild as SYSTEM, and README[.]md across SQL data and backup folders. Check IFEO on backup agents and keep backups offline or immutable. Hashes, IPs, paths and task names are in the report&#x27;s IOC table, and more NemesIIS indicators are on the Sophos X-Ops GitHub IOC list.</p><p>#DFIR_Radar</p><p><a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132310357758599359">View on X</a></p>]]></content:encoded>
+      <dc:creator>Sophos News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132310357758599359</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2132310357758599359">DFIR Radar</source>
+      <pubDate>Mon, 14 Dec 2026 03:03:01 +0000</pubDate>
+      <guid isPermaLink="false">2132310357758599359</guid>
+    </item>
     <item>
       <title>Contracon Ransomware Exposed: Affiliate Server Reveals Ties to The Gentlemen and Krybit</title>
       <link>https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/</link>
@@ -2129,20 +2155,6 @@ Takeaway: patch and restart, then verify the .NET Framework component package KB
       <source url="https://x.com/DFIR_Radar/status/2130498275186704840">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 03:02:26 +0000</pubDate>
       <guid isPermaLink="false">2130498275186704840</guid>
-    </item>
-    <item>
-      <title>(TLP:CLEAR) WaterISAC Advisory: FBI Warns of Broader “Super Intelligence” AI-Automated Attacks; Updated ARTEX IOCs and TTPs</title>
-      <link>https://www.waterisac.org/tlpclear-waterisac-advisory-fbi-warns-of-broader-super-intelligence-ai-automated-attacks-updated-artex-iocs-and-ttps</link>
-      <description>FBI's updated PSA ties ARTEX to broader AI-automated attacks and adds new IOCs. Hunt for "artex" in user agents or file names, rapid account creation, and Playwright login testing.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130483621630824597</description>
-      <content:encoded><![CDATA[<p>FBI&#x27;s updated PSA ties ARTEX to broader AI-automated attacks and adds new IOCs. Hunt for &quot;artex&quot; in user agents or file names, rapid account creation, and Playwright login testing.</p><p>#DFIR_Radar</p><p><a href="https://www.waterisac.org/tlpclear-waterisac-advisory-fbi-warns-of-broader-super-intelligence-ai-automated-attacks-updated-artex-iocs-and-ttps">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130483621630824597">View on X</a></p>]]></content:encoded>
-      <dc:creator>WaterISAC</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130483621630824597</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2130483621630824597">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 02:04:13 +0000</pubDate>
-      <guid isPermaLink="false">2130483621630824597</guid>
     </item>
   </channel>
 </rss>
