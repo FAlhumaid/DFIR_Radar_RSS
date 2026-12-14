@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 15:03:21 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 16:04:22 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor</title>
+      <link>https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/</link>
+      <description>Microsoft unpacks ShadowWraith, a .NET backdoor from Russian 🇷🇺 state actor Secret Blizzard (Turla overlap) that compiles operator C# in memory, plus the FrostyStash and FrostyMorph tooling.
+
+Microsoft's December 11 reverse-engineering report ties ShadowWraith to Storm-2453, assessed with moderate confidence as a Secret Blizzard sub-cluster hitting networks in Asia and the Middle East. CISA and partners attribute Secret Blizzard to Center 16 of Russia's 🇷🇺 FSB. Targets are foreign ministries, embassies, government offices and defense organizations, with heavy focus on Ukraine 🇺🇦.
+
+- ShadowWraith is a 64-bit .NET backdoor with mangled, stripped symbols. Operators send C# source and the implant compiles and runs it in memory. One mode runs code once. The other takes a module name plus source starting with // Refs:, resolves references, compiles it into its own class and keeps it resident. Operators can list, add and remove modules, change the polling interval, add or remove transports, or issue RemovePersistence to erase the implant and its artifacts. Behavior on a host may look nothing like the analyzed samples.
+
+- C2 is layered inside HTTPS POST bodies shaped like 3=&lt;encoded_blob&gt; or p=3&amp;q=&lt;encoded_blob&gt;. Each message gets a fresh 32-byte AES key wrapped with RSA, a signed SHA-1 hash of the ciphertext, byte reversal, then an XOR with a random 51-byte value itself XORed with a transport key. The config is AES-encrypted with a hard-coded key and salt. One sample pointed at a WordPress plugin directory path on hxxp://ai104xrppc.smartrelease[.]jp, blending in with ordinary web traffic.
+
+- FrostyStash is the family Google Threat Intelligence Group named STOCKSTAY in June 2026, used by the sub-cluster behind the Kazuar botnet against Europe, Asia and South America. It runs as three hidden Windows Forms apps. Bridge coordinates and keeps a local SQLite database with tables Market, News and Trade. Network handles the WebSocket C2 and buffers messages until END_OF_MESSAGES. System does recon, recursive file discovery, ZIP staging, screenshots and process execution. They find each other with EnumWindows by window title and pass JSON via SendMessage with COPYDATASTRUCT. Microsoft's report does not cover initial access. Earlier STOCKSTAY research cited malicious RDP file phishing, a fake Ukrainian 🇺🇦 military pay calculator, a trojanized MSI and WinRAR flaw CVE-2025-8088.
+
+- FrostyMorph (also K1MORPHER) is the .NET obfuscation library shared by FrostyStash and Kazuar. It encodes values and decodes them at runtime with the Squirrel3 RNG, deriving the key from the assembly's ModuleVersionId, so static tools see scrambled data. Microsoft released a deobfuscator in its MIRAGE GitHub repo under projects/FrostyMorph/FrostyMorphDeobfuscator.
+
+Takeaway: a clean hash sweep proves little here. In-memory compiled payloads leave no file to hash, and environmental keying seen in STOCKSTAY operations can keep a config encrypted everywhere except the intended host. Hunt behavior instead. Analyst hunting suggestions (not Microsoft-published indicators): unsigned .NET processes with no visible window exchanging WM_COPYDATA messages, long-lived WebSocket connections to third-party hosting, and HTTPS POSTs to WordPress plugin paths from hosts with no reason to reach them.
+
+SHA-256 hashes for ShadowWraith and the FrostyStash components are in the report, for example ShadowWraith c215f5a83d31fcf0e4c09866676c553a934c0885aed6914c41cbce9b56bc7f16 and 5e83b384a2f3d824611152e9dc7e7537b8f97908a9e86920ad83ecffa8687b71. Defender detections include Backdoor:Win64/ShadowWraith.A!dha, Backdoor:MSIL/ShadowWraith.B!dha and HackTool:MSIL/FrostyMorph.A!dha, and the alert is "Secret Blizzard actor activity detected." Run the FrostyMorph deobfuscator against suspect samples.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132506993566822580</description>
+      <content:encoded><![CDATA[<p>Microsoft unpacks ShadowWraith, a .NET backdoor from Russian 🇷🇺 state actor Secret Blizzard (Turla overlap) that compiles operator C# in memory, plus the FrostyStash and FrostyMorph tooling.</p><p>Microsoft&#x27;s December 11 reverse-engineering report ties ShadowWraith to Storm-2453, assessed with moderate confidence as a Secret Blizzard sub-cluster hitting networks in Asia and the Middle East. CISA and partners attribute Secret Blizzard to Center 16 of Russia&#x27;s 🇷🇺 FSB. Targets are foreign ministries, embassies, government offices and defense organizations, with heavy focus on Ukraine 🇺🇦.</p><p>- ShadowWraith is a 64-bit .NET backdoor with mangled, stripped symbols. Operators send C# source and the implant compiles and runs it in memory. One mode runs code once. The other takes a module name plus source starting with // Refs:, resolves references, compiles it into its own class and keeps it resident. Operators can list, add and remove modules, change the polling interval, add or remove transports, or issue RemovePersistence to erase the implant and its artifacts. Behavior on a host may look nothing like the analyzed samples.</p><p>- C2 is layered inside HTTPS POST bodies shaped like 3=&lt;encoded_blob&gt; or p=3&amp;q=&lt;encoded_blob&gt;. Each message gets a fresh 32-byte AES key wrapped with RSA, a signed SHA-1 hash of the ciphertext, byte reversal, then an XOR with a random 51-byte value itself XORed with a transport key. The config is AES-encrypted with a hard-coded key and salt. One sample pointed at a WordPress plugin directory path on hxxp://ai104xrppc.smartrelease[.]jp, blending in with ordinary web traffic.</p><p>- FrostyStash is the family Google Threat Intelligence Group named STOCKSTAY in June 2026, used by the sub-cluster behind the Kazuar botnet against Europe, Asia and South America. It runs as three hidden Windows Forms apps. Bridge coordinates and keeps a local SQLite database with tables Market, News and Trade. Network handles the WebSocket C2 and buffers messages until END_OF_MESSAGES. System does recon, recursive file discovery, ZIP staging, screenshots and process execution. They find each other with EnumWindows by window title and pass JSON via SendMessage with COPYDATASTRUCT. Microsoft&#x27;s report does not cover initial access. Earlier STOCKSTAY research cited malicious RDP file phishing, a fake Ukrainian 🇺🇦 military pay calculator, a trojanized MSI and WinRAR flaw CVE-2025-8088.</p><p>- FrostyMorph (also K1MORPHER) is the .NET obfuscation library shared by FrostyStash and Kazuar. It encodes values and decodes them at runtime with the Squirrel3 RNG, deriving the key from the assembly&#x27;s ModuleVersionId, so static tools see scrambled data. Microsoft released a deobfuscator in its MIRAGE GitHub repo under projects/FrostyMorph/FrostyMorphDeobfuscator.</p><p>Takeaway: a clean hash sweep proves little here. In-memory compiled payloads leave no file to hash, and environmental keying seen in STOCKSTAY operations can keep a config encrypted everywhere except the intended host. Hunt behavior instead. Analyst hunting suggestions (not Microsoft-published indicators): unsigned .NET processes with no visible window exchanging WM_COPYDATA messages, long-lived WebSocket connections to third-party hosting, and HTTPS POSTs to WordPress plugin paths from hosts with no reason to reach them.</p><p>SHA-256 hashes for ShadowWraith and the FrostyStash components are in the report, for example ShadowWraith c215f5a83d31fcf0e4c09866676c553a934c0885aed6914c41cbce9b56bc7f16 and 5e83b384a2f3d824611152e9dc7e7537b8f97908a9e86920ad83ecffa8687b71. Defender detections include Backdoor:Win64/ShadowWraith.A!dha, Backdoor:MSIL/ShadowWraith.B!dha and HackTool:MSIL/FrostyMorph.A!dha, and the alert is &quot;Secret Blizzard actor activity detected.&quot; Run the FrostyMorph deobfuscator against suspect samples.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132506993566822580">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132506993566822580</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2132506993566822580">DFIR Radar</source>
+      <pubDate>Mon, 14 Dec 2026 16:04:22 +0000</pubDate>
+      <guid isPermaLink="false">2132506993566822580</guid>
+    </item>
     <item>
       <title>Hostile Harbor Phishing Kit: Scripted Account Takeover</title>
       <link>https://www.huntress.com/blog/hostile-harbor-phishing-kit</link>
@@ -2204,20 +2232,6 @@ Takeaway: close the origin first. Allow only Cloudflare ranges, add Authenticate
       <source url="https://x.com/DFIR_Radar/status/2130740019040227592">DFIR Radar</source>
       <pubDate>Wed, 09 Dec 2026 19:03:03 +0000</pubDate>
       <guid isPermaLink="false">2130740019040227592</guid>
-    </item>
-    <item>
-      <title>NemesIIS - Critical ASP.NET Remote Code Execution Vulnerability (CVE-2026-142748): Everything you need to know</title>
-      <link>https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability</link>
-      <description>CVE-2026-142748, a critical ASP.NET RCE, is under active exploitation within hours of disclosure. Hunt for w3wp.exe spawning vbc.exe, then cmd.exe or powershell.exe, since a 200 status alone proves nothing.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130724927862944217</description>
-      <content:encoded><![CDATA[<p>CVE-2026-142748, a critical ASP.NET RCE, is under active exploitation within hours of disclosure. Hunt for w3wp.exe spawning vbc.exe, then cmd.exe or powershell.exe, since a 200 status alone proves nothing.</p><p>#DFIR_Radar</p><p><a href="https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130724927862944217">View on X</a></p>]]></content:encoded>
-      <dc:creator>Wiz Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130724927862944217</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2130724927862944217">DFIR Radar</source>
-      <pubDate>Wed, 09 Dec 2026 18:03:05 +0000</pubDate>
-      <guid isPermaLink="false">2130724927862944217</guid>
     </item>
   </channel>
 </rss>
