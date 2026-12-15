@@ -5,8 +5,32 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 03:04:04 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 04:03:40 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>One extra file turns AWS HealthOmics MCP linting into code execution</title>
+      <link>https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134</link>
+      <description>One extra Python file in a workflow bundle turned AWS HealthOmics MCP Server linting into code execution. A bundle-root WDL[.]py or cwltool[.]py replaced the real validator and ran as the MCP server user, with that user's files and AWS credentials.
+
+- Affected: awslabs.aws-healthomics-mcp-server 0.0.9 through 0.1.9, tracked as CVE-2026-142134. The CNA rated it High, CVSS 3.1 7.8. The report is a researcher finding with a proof of concept that replayed a real test AWS session. It describes no in-the-wild exploitation. Only the customer-installed open source package is affected. The managed HealthOmics service is out of scope.
+
+- Root cause: the lint tool launches the validator by module name with the extracted bundle as the working directory: subprocess[.]run([sys.executable, "-m", "WDL", "check", main_file_path], cwd=tmp_path). The CWL path does the same with python -m cwltool --validate. Python searches the working directory before installed packages, so the attacker's WDL[.]py runs its top-level code instead of the validator. Path checks only confined where files were written. They still left that untrusted directory on the module search path.
+
+- Why it is easy to abuse: the behavior is deterministic, with no race and no path traversal. The bioinformatics workflow itself never runs. Output returns through the normal MCP tool response. The victim, or an agent following instructions it reads, only has to lint the crafted bundle. The payload inherits the MCP process's source code, config, tokens, local files, and AWS credentials. Cloud reach depends on the attached IAM policy and any outer sandbox. In versions 0.1.1 through 0.1.8, the lint tools were also reachable over network transports.
+
+- Forensic angle: the evidence lives in the supplied bundles and the server's linting activity. Check supplied bundle roots for WDL[.]py, cwltool[.]py, and directories named WDL or cwltool. Look for unexpected Python activity from workflow-linting temp directories, especially python -m WDL and python -m cwltool. The report warns that malicious module code can run without spawning a child process, so a clean process tree does not clear a host.
+
+Takeaway: upgrade to 0.1.10 or later. If you can't yet, set PYTHONSAFEPATH=1 in the MCP server environment (Python 3.11+), accept bundles only from trusted sources, and disable LintAHOWorkflowDefinition and LintAHOWorkflowBundle or require per-tool approval in the client. For hunting, the report includes an ES|QL query that correlates the file-to-linter handoff for both WDL and CWL module names. If a suspicious bundle was linted, treat the MCP server's AWS credentials as exposed and review their CloudTrail activity.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132688009833128314</description>
+      <content:encoded><![CDATA[<p>One extra Python file in a workflow bundle turned AWS HealthOmics MCP Server linting into code execution. A bundle-root WDL[.]py or cwltool[.]py replaced the real validator and ran as the MCP server user, with that user&#x27;s files and AWS credentials.</p><p>- Affected: awslabs.aws-healthomics-mcp-server 0.0.9 through 0.1.9, tracked as CVE-2026-142134. The CNA rated it High, CVSS 3.1 7.8. The report is a researcher finding with a proof of concept that replayed a real test AWS session. It describes no in-the-wild exploitation. Only the customer-installed open source package is affected. The managed HealthOmics service is out of scope.</p><p>- Root cause: the lint tool launches the validator by module name with the extracted bundle as the working directory: subprocess[.]run([sys.executable, &quot;-m&quot;, &quot;WDL&quot;, &quot;check&quot;, main_file_path], cwd=tmp_path). The CWL path does the same with python -m cwltool --validate. Python searches the working directory before installed packages, so the attacker&#x27;s WDL[.]py runs its top-level code instead of the validator. Path checks only confined where files were written. They still left that untrusted directory on the module search path.</p><p>- Why it is easy to abuse: the behavior is deterministic, with no race and no path traversal. The bioinformatics workflow itself never runs. Output returns through the normal MCP tool response. The victim, or an agent following instructions it reads, only has to lint the crafted bundle. The payload inherits the MCP process&#x27;s source code, config, tokens, local files, and AWS credentials. Cloud reach depends on the attached IAM policy and any outer sandbox. In versions 0.1.1 through 0.1.8, the lint tools were also reachable over network transports.</p><p>- Forensic angle: the evidence lives in the supplied bundles and the server&#x27;s linting activity. Check supplied bundle roots for WDL[.]py, cwltool[.]py, and directories named WDL or cwltool. Look for unexpected Python activity from workflow-linting temp directories, especially python -m WDL and python -m cwltool. The report warns that malicious module code can run without spawning a child process, so a clean process tree does not clear a host.</p><p>Takeaway: upgrade to 0.1.10 or later. If you can&#x27;t yet, set PYTHONSAFEPATH=1 in the MCP server environment (Python 3.11+), accept bundles only from trusted sources, and disable LintAHOWorkflowDefinition and LintAHOWorkflowBundle or require per-tool approval in the client. For hunting, the report includes an ES|QL query that correlates the file-to-linter handoff for both WDL and CWL module names. If a suspicious bundle was linted, treat the MCP server&#x27;s AWS credentials as exposed and review their CloudTrail activity.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132688009833128314">View on X</a></p>]]></content:encoded>
+      <dc:creator>Elastic Security Labs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132688009833128314</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2132688009833128314">DFIR Radar</source>
+      <pubDate>Tue, 15 Dec 2026 04:03:40 +0000</pubDate>
+      <guid isPermaLink="false">2132688009833128314</guid>
+    </item>
     <item>
       <title>Introducing Kangal: Open source macOS forensics for incident response and threat hunting</title>
       <link>https://securitylabs.datadoghq.com/articles/introducing-kangal-open-source-macos-forensics/</link>
@@ -2214,20 +2238,6 @@ Takeaway: the IOC table (SHA256s, filenames) and the ATT&amp;CK mapping are in t
       <source url="https://x.com/DFIR_Radar/status/2130936956389367969">DFIR Radar</source>
       <pubDate>Thu, 10 Dec 2026 08:05:36 +0000</pubDate>
       <guid isPermaLink="false">2130936956389367969</guid>
-    </item>
-    <item>
-      <title>Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</title>
-      <link>https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html</link>
-      <description>Russian 🇷🇺 state-aligned Caspian Raven hit 36 targets in Central Asia and the Caucasus via password spraying and reverse SSH tunnels. Hunt for cloudflared and Word startup-folder templates.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2130921771389812749</description>
-      <content:encoded><![CDATA[<p>Russian 🇷🇺 state-aligned Caspian Raven hit 36 targets in Central Asia and the Caucasus via password spraying and reverse SSH tunnels. Hunt for cloudflared and Word startup-folder templates.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2130921771389812749">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2130921771389812749</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2130921771389812749">DFIR Radar</source>
-      <pubDate>Thu, 10 Dec 2026 07:05:16 +0000</pubDate>
-      <guid isPermaLink="false">2130921771389812749</guid>
     </item>
   </channel>
 </rss>
