@@ -5,8 +5,32 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 09:03:11 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 10:03:26 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AI-Assisted Supply Chain Attack Hits Hundreds of Organizations Through DEUTZ Software</title>
+      <link>https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html</link>
+      <description>A hijacked DEUTZ SerDia update channel pushed credential stealers to 1,000+ devices at hundreds of orgs. Microsoft sees agentic tooling, possibly ARTEX, revising scripts seven times in under two hours.
+
+- Attack chain: attackers breached the hosting for the update channel of SerDia, the engine-diagnostic software from German 🇩🇪 maker DEUTZ AG. The installer at serdia.deutz[.]com looks clean, but the installed updater, DeutzUpdateTool.exe, pulls updates from deutz-diagnose[.]de. That site was compromised to host the malicious files and collect stolen credentials. First beacons landed at 19:00 UTC on December 2, and wider distribution began by 01:00 UTC on December 3. Field Effect reported it first.
+
+- Persistence is simple and survives a reinstall. The updater wrote scripts, a launcher, a shortcut and DLL helpers to the all-users Startup folder, plus one more script in a Group Policy startup path. At the next sign-in Explorer runs the launcher, which starts hidden PowerShell with ExecutionPolicy Bypass. Devices that received the payloads but have not signed in again still matter. Microsoft warns that reinstalling or updating the diagnostic software does not remove these components, and that legitimate Startup content should not be deleted just because it shares the directory.
+
+- Collection: seven numbered scripts, v8 through v14, arrived within 1 hour 43 minutes on December 3, the last three within about nine minutes. Targets include browser logins, session cookies and keys, Credential Manager and DPAPI files, SSH keys, AWS and Git credentials, vault tokens, and Kubernetes, Docker and npm configs. They also take PuTTY, WinSCP, AnyDesk and TeamViewer settings, VPN configuration, and Thunderbird and Outlook data. Everything is staged in C:\ProgramData\zz9911probe and posted in chunks to deutz-diagnose[.]de/zz9911b/c.php. Microsoft marks the upload step as configured but not confirmed.
+
+- The AI angle, with caveats: 9911 looks like an Intent ID, the sub-goal counter these frameworks use, and it appears in the staging folder, script names and collector path. Passive DNS later showed 9977, which Microsoft's own data has not confirmed. Words like probe and beacon, version strings such as t=v10, and done10.txt fit the pattern, and other confirmed ARTEX breaches use the same zz##### naming. But ARTEX was pulled from GitHub in October 2026 and still circulates via forks and private repos, and several unrelated actors use it. Finding ARTEX does not attribute a campaign, and iterative scripts alone do not prove an AI agent ran the operation.
+
+Takeaway: scope by device, not by payload. Check proxy logs for POSTs to the collector path. Sweep the all-users Startup folder, the Group Policy startup path and C:\ProgramData\zz9911probe. Domain contacts and done10.txt are not proof of data loss either way, so map each device to its accounts and stored secrets. Then rotate and revoke from a clean admin device, starting with privileged credentials, browser-stored passwords, cloud keys, Git, SSH and remote-access secrets. Revoke sessions and refresh tokens, since removing the payload does not invalidate stolen auth material. Review sign-ins, cloud API activity, source-control access and remote-access use after the exposure window. Rebuild confirmed compromised endpoints. Microsoft's report has the IOC list, Defender detections and hunting queries.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132778547878257014</description>
+      <content:encoded><![CDATA[<p>A hijacked DEUTZ SerDia update channel pushed credential stealers to 1,000+ devices at hundreds of orgs. Microsoft sees agentic tooling, possibly ARTEX, revising scripts seven times in under two hours.</p><p>- Attack chain: attackers breached the hosting for the update channel of SerDia, the engine-diagnostic software from German 🇩🇪 maker DEUTZ AG. The installer at serdia.deutz[.]com looks clean, but the installed updater, DeutzUpdateTool.exe, pulls updates from deutz-diagnose[.]de. That site was compromised to host the malicious files and collect stolen credentials. First beacons landed at 19:00 UTC on December 2, and wider distribution began by 01:00 UTC on December 3. Field Effect reported it first.</p><p>- Persistence is simple and survives a reinstall. The updater wrote scripts, a launcher, a shortcut and DLL helpers to the all-users Startup folder, plus one more script in a Group Policy startup path. At the next sign-in Explorer runs the launcher, which starts hidden PowerShell with ExecutionPolicy Bypass. Devices that received the payloads but have not signed in again still matter. Microsoft warns that reinstalling or updating the diagnostic software does not remove these components, and that legitimate Startup content should not be deleted just because it shares the directory.</p><p>- Collection: seven numbered scripts, v8 through v14, arrived within 1 hour 43 minutes on December 3, the last three within about nine minutes. Targets include browser logins, session cookies and keys, Credential Manager and DPAPI files, SSH keys, AWS and Git credentials, vault tokens, and Kubernetes, Docker and npm configs. They also take PuTTY, WinSCP, AnyDesk and TeamViewer settings, VPN configuration, and Thunderbird and Outlook data. Everything is staged in C:\ProgramData\zz9911probe and posted in chunks to deutz-diagnose[.]de/zz9911b/c.php. Microsoft marks the upload step as configured but not confirmed.</p><p>- The AI angle, with caveats: 9911 looks like an Intent ID, the sub-goal counter these frameworks use, and it appears in the staging folder, script names and collector path. Passive DNS later showed 9977, which Microsoft&#x27;s own data has not confirmed. Words like probe and beacon, version strings such as t=v10, and done10.txt fit the pattern, and other confirmed ARTEX breaches use the same zz##### naming. But ARTEX was pulled from GitHub in October 2026 and still circulates via forks and private repos, and several unrelated actors use it. Finding ARTEX does not attribute a campaign, and iterative scripts alone do not prove an AI agent ran the operation.</p><p>Takeaway: scope by device, not by payload. Check proxy logs for POSTs to the collector path. Sweep the all-users Startup folder, the Group Policy startup path and C:\ProgramData\zz9911probe. Domain contacts and done10.txt are not proof of data loss either way, so map each device to its accounts and stored secrets. Then rotate and revoke from a clean admin device, starting with privileged credentials, browser-stored passwords, cloud keys, Git, SSH and remote-access secrets. Revoke sessions and refresh tokens, since removing the payload does not invalidate stolen auth material. Review sign-ins, cloud API activity, source-control access and remote-access use after the exposure window. Rebuild confirmed compromised endpoints. Microsoft&#x27;s report has the IOC list, Defender detections and hunting queries.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/205569/ai/ai-assisted-supply-chain-attack-hits-hundreds-of-organizations-through-deutz-software.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132778547878257014">View on X</a></p>]]></content:encoded>
+      <dc:creator>Security Affairs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2132778547878257014</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2132778547878257014">DFIR Radar</source>
+      <pubDate>Tue, 15 Dec 2026 10:03:26 +0000</pubDate>
+      <guid isPermaLink="false">2132778547878257014</guid>
+    </item>
     <item>
       <title>Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT</title>
       <link>https://securelist.com/tr/valleyrat-targets-belarus/122281/</link>
@@ -2202,20 +2226,6 @@ Takeaway: on a suspect Mac, scope this as credential and session theft, not just
       <source url="https://x.com/DFIR_Radar/status/2131027768477725064">DFIR Radar</source>
       <pubDate>Thu, 10 Dec 2026 14:06:28 +0000</pubDate>
       <guid isPermaLink="false">2131027768477725064</guid>
-    </item>
-    <item>
-      <title>F5 Confirms Exploitation of BIG-IP APM RCE and AI Guardrails Flaw</title>
-      <link>https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/</link>
-      <description>F5 confirms exploitation of CVE-2026-145717 (CVSS 9.8), unauthenticated RCE in BIG-IP APM with a VDI profile, now in CISA KEV. Collect logs and check /etc/bigstart/scripts/ wocplugin changes before hotfixing.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131012385796481407</description>
-      <content:encoded><![CDATA[<p>F5 confirms exploitation of CVE-2026-145717 (CVSS 9.8), unauthenticated RCE in BIG-IP APM with a VDI profile, now in CISA KEV. Collect logs and check /etc/bigstart/scripts/ wocplugin changes before hotfixing.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131012385796481407">View on X</a></p>]]></content:encoded>
-      <dc:creator>SOCRadar</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131012385796481407</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131012385796481407">DFIR Radar</source>
-      <pubDate>Thu, 10 Dec 2026 13:05:20 +0000</pubDate>
-      <guid isPermaLink="false">2131012385796481407</guid>
     </item>
   </channel>
 </rss>
