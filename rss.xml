@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 02:05:37 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 03:05:14 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Your Cloudflare allowlist trusts every Cloudflare account</title>
+      <link>https://andreafortuna.org/2026/12/16/cloudflare-workers-waf-bypass/</link>
+      <description>Allowlisting Cloudflare IP ranges at your origin trusts every Cloudflare tenant, not just your zone. Profero reports attackers using free Workers to reach origins directly, skipping the WAF, rate limits and edge login.
+
+- The gap: Cloudflare's ranges are shared by all proxied hostnames, so the allowlist proves a request crossed Cloudflare's network, not that it came through your zone. An attacker deploys a Worker in their own free account (100,000 requests a day), points it at a hostname that resolves to your origin, and traffic arrives from an allowlisted address. Usable hostnames include DNS-only records, load balancer DNS names, names like origin or direct, historical DNS, or a record the attacker creates in their own zone. No Cloudflare vulnerability is involved. Certitude (Florian Schweitzer and Stefan Proksch) published "Using Cloudflare to bypass Cloudflare" in September 2023. What changed is operational use.
+
+- Second route: a Worker calls your public hostname, passing through your zone, but cross-zone Worker subrequests carry the fixed shared client address 2a06:98c0:3600::103. Allow or skip rules by source IP, reputation checks and per-IP rate limits behave differently for that traffic. Profero saw an existing allow rule let it straight through. Do not block that address wholesale, because your own Workers and legitimate third-party services use it too.
+
+- The cases: in the first, the attacker's Worker and the victim's own Workers arrived from the same shared address. Profero separated them in edge logs, since the attacker's requests had no parent request in the organization's zone. They hit an admin interface and an API on a non-standard port. In the second, about 12,000 requests hit a load balancer's origin hostname in roughly an hour, and around 250 succeeded, including account registrations and transactions. The edge login on the public name was never met, and Authenticated Origin Pulls was off on every zone. A secret header closed that origin, but a second origin behind a zone without the header rule stayed open. Profero also says the technique appears alongside the ARTEX, CAIRN and CyberStrikeAI frameworks and agent harnesses such as Hermes, with tooling changing its browser signature within minutes of blocks. That is one firm's casework, so scope is unknown.
+
+- Where the evidence lives: your edge analytics show nothing, so the origin logs are the record. Look for requests from Cloudflare addresses with no matching edge record, Host headers carrying load balancer DNS names or origin hostnames instead of your public name, and a CF-Worker header naming a zone that is not yours (Cloudflare sets it to the zone owning the Worker on every Worker subrequest). Client IP headers on direct-to-origin requests are attacker-controlled, so do not attribute from them.
+
+- Fix the trust, not just the filter: the global Authenticated Origin Pulls certificate is shared across all accounts and stops none of this. You need your own zone-level or per-hostname certificate, enforced with mutual TLS at the origin, since the dashboard toggle alone enforces nothing. Cloudflare Tunnel removes the inbound path entirely. At the edge, cf.worker.upstream_zone can block foreign Worker subrequests, allowing only an empty value and your own zones, but that closes only the through-zone route.
+
+Takeaway: join origin or load balancer logs against zone logs and hunt for Cloudflare-sourced requests with no edge record, and log CF-Worker at the origin. Inventory every hostname that resolves to an origin, including DNS-only records and non-standard ports. After each deployment, call the origin from outside your zone without a client certificate and expect a refusal.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133035691642605626</description>
+      <content:encoded><![CDATA[<p>Allowlisting Cloudflare IP ranges at your origin trusts every Cloudflare tenant, not just your zone. Profero reports attackers using free Workers to reach origins directly, skipping the WAF, rate limits and edge login.</p><p>- The gap: Cloudflare&#x27;s ranges are shared by all proxied hostnames, so the allowlist proves a request crossed Cloudflare&#x27;s network, not that it came through your zone. An attacker deploys a Worker in their own free account (100,000 requests a day), points it at a hostname that resolves to your origin, and traffic arrives from an allowlisted address. Usable hostnames include DNS-only records, load balancer DNS names, names like origin or direct, historical DNS, or a record the attacker creates in their own zone. No Cloudflare vulnerability is involved. Certitude (Florian Schweitzer and Stefan Proksch) published &quot;Using Cloudflare to bypass Cloudflare&quot; in September 2023. What changed is operational use.</p><p>- Second route: a Worker calls your public hostname, passing through your zone, but cross-zone Worker subrequests carry the fixed shared client address 2a06:98c0:3600::103. Allow or skip rules by source IP, reputation checks and per-IP rate limits behave differently for that traffic. Profero saw an existing allow rule let it straight through. Do not block that address wholesale, because your own Workers and legitimate third-party services use it too.</p><p>- The cases: in the first, the attacker&#x27;s Worker and the victim&#x27;s own Workers arrived from the same shared address. Profero separated them in edge logs, since the attacker&#x27;s requests had no parent request in the organization&#x27;s zone. They hit an admin interface and an API on a non-standard port. In the second, about 12,000 requests hit a load balancer&#x27;s origin hostname in roughly an hour, and around 250 succeeded, including account registrations and transactions. The edge login on the public name was never met, and Authenticated Origin Pulls was off on every zone. A secret header closed that origin, but a second origin behind a zone without the header rule stayed open. Profero also says the technique appears alongside the ARTEX, CAIRN and CyberStrikeAI frameworks and agent harnesses such as Hermes, with tooling changing its browser signature within minutes of blocks. That is one firm&#x27;s casework, so scope is unknown.</p><p>- Where the evidence lives: your edge analytics show nothing, so the origin logs are the record. Look for requests from Cloudflare addresses with no matching edge record, Host headers carrying load balancer DNS names or origin hostnames instead of your public name, and a CF-Worker header naming a zone that is not yours (Cloudflare sets it to the zone owning the Worker on every Worker subrequest). Client IP headers on direct-to-origin requests are attacker-controlled, so do not attribute from them.</p><p>- Fix the trust, not just the filter: the global Authenticated Origin Pulls certificate is shared across all accounts and stops none of this. You need your own zone-level or per-hostname certificate, enforced with mutual TLS at the origin, since the dashboard toggle alone enforces nothing. Cloudflare Tunnel removes the inbound path entirely. At the edge, cf.worker.upstream_zone can block foreign Worker subrequests, allowing only an empty value and your own zones, but that closes only the through-zone route.</p><p>Takeaway: join origin or load balancer logs against zone logs and hunt for Cloudflare-sourced requests with no edge record, and log CF-Worker at the origin. Inventory every hostname that resolves to an origin, including DNS-only records and non-standard ports. After each deployment, call the origin from outside your zone without a client certificate and expect a refusal.</p><p>#DFIR_Radar</p><p><a href="https://andreafortuna.org/2026/12/16/cloudflare-workers-waf-bypass/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133035691642605626">View on X</a></p>]]></content:encoded>
+      <dc:creator>Andrea Fortuna</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133035691642605626</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2133035691642605626">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 03:05:14 +0000</pubDate>
+      <guid isPermaLink="false">2133035691642605626</guid>
+    </item>
     <item>
       <title>Hello and Goodbye: Extracting WHfB Keys and PINs</title>
       <link>https://trustedsec.com/blog/hello-and-goodbye-extracting-whfb-keys-and-pins</link>
@@ -2187,20 +2213,6 @@ Takeaway: any controller reachable from the internet in July 2026 should have it
       <source url="https://x.com/DFIR_Radar/status/2131283864689504341">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 07:04:06 +0000</pubDate>
       <guid isPermaLink="false">2131283864689504341</guid>
-    </item>
-    <item>
-      <title>Fortinet warns of critical FortiManager flaw exploited in attacks</title>
-      <link>https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/</link>
-      <description>Fortinet FortiManager flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild and in CISA KEV, allowing unauthenticated code execution. Check /tmp/a_auth_keys.bak via diagnose system filesystem list tmp, then upgrade.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131269146478305371</description>
-      <content:encoded><![CDATA[<p>Fortinet FortiManager flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild and in CISA KEV, allowing unauthenticated code execution. Check /tmp/a_auth_keys.bak via diagnose system filesystem list tmp, then upgrade.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131269146478305371">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131269146478305371</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131269146478305371">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 06:05:37 +0000</pubDate>
-      <guid isPermaLink="false">2131269146478305371</guid>
     </item>
   </channel>
 </rss>
