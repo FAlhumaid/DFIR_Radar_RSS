@@ -5,8 +5,39 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 13:02:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:02:49 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>New evasion method spotted in PyPI: the malicious pickle in asyn-scan</title>
+      <link>https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/</link>
+      <description>Malicious asyn-scan releases on PyPI fetch a remote pickle that runs a shell command and installs atila, a Linux backdoor. It steals developer and cloud credentials plus browser data, takes commands over Telegram, and persists via cron. Pentesters are the target.
+
+- Delivery: asyn-scan poses as an async TCP port scanner. JFrog confirmed the loader in 1.4.0, 1.4.1, 1.4.2 and 1.4.3, with 1.4.0 through 1.4.2 uploaded December 15, 2026. It pulls dataset.pkl from a public Forgejo repo (hxxps://v17.next.forgejo[.]org/logical/agent/raw/branch/master/dataset.pkl) and feeds it straight to pickle.loads. The 274-byte pickle uses a GLOBAL opcode for subprocess.getoutput and REDUCE to run a command. That command saves install[.]sh to /tmp/install.sh via curl (redirects followed, cert checks off, wget fallback) and backgrounds it with Bash. The installer grabs atila, sets mode 777 and launches it.
+
+- Trigger: 1.4.0 and 1.4.1 start the downloader from the banner routine, but an absolute import of cdn breaks under the console entry point. 1.4.2 switches to a relative import and appends dt() to cdn[.]py, so importing asyn_scan.cli runs the loader before argument parsing. Even requesting help text can fire it if requests is installed, since the dependency is undeclared. Plain import asyn_scan does not trigger it, and there is no malicious install hook.
+
+- Backdoor: atila is a stripped x86-64 ELF built with PyInstaller on Python 3.6. Every 30 seconds it spawns workers for command handling, browser theft and secret collection. It polls Telegram getUpdates with offset=-1 and runs the newest message text through subprocess.getoutput, replying with sendMessage. There is no sender validation. Bot ID is 8788643517 and recipient chat ID is 7127446120.
+
+- Theft: the secret worker sends back AWS, Azure and Vault token files, SSH keys, Git credentials, npm, PyPI and Cargo configs, GitHub CLI auth, environment variables, .env files and the first 50 lines of Bash history. The dump worker downloads HackBrowserData v1.2.0 from GitHub, unpacks it to /tmp/.dump_dir, renames it hbd, runs it with JSON output and uploads results via sendDocument. Markers: /tmp/.file_secret and /tmp/.file_dump.
+
+- Persistence and scope: the cron worker runs crontab -, replacing the user's crontab with an entry that downloads and executes the installer every minute. Existing jobs may be gone. The SYN scan mode needs root, so victims may hand it full privileges. The payloads sit on a mutable master branch, so the hashes only reflect the December 15 snapshot. The repo owner is the same account that uploaded the package, and its history shows an intent to use PyArmor.
+
+Hashes (SHA256):
+dataset.pkl 92dcf9dda3b2aeee26fff24ca4a6efc6929f7bdea02a2b60604831f7f1e2cb56
+install[.]sh 340d32108f48a781cad59f138f941c89d0543fd849da43485b0fc8a945c6a426
+atila 36226d56df3e8ff3c3c4ae415e4ea43912093fe7db7eaf33e049a19105baaf43
+
+Takeaway: check pip history, lockfiles and mirrors for asyn-scan 1.4.x, then examine the invoking user's crontab (root's too) for a per-minute entry piping a remote installer into Bash. Preserve /tmp/install.sh, /tmp/atila, /tmp/.dump_dir/, /tmp/.file_dump and /tmp/.file_secret before killing the process. Hunt egress to api.telegram[.]org from dev and build hosts, and to the Forgejo paths above. Treat any host where the CLI ran as fully compromised, since Telegram gives arbitrary commands, and rotate credentials from a clean system. If you see pickles in pipelines, disassemble the opcodes without deserializing them. The IOC list is in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133201178569678940</description>
+      <content:encoded><![CDATA[<p>Malicious asyn-scan releases on PyPI fetch a remote pickle that runs a shell command and installs atila, a Linux backdoor. It steals developer and cloud credentials plus browser data, takes commands over Telegram, and persists via cron. Pentesters are the target.</p><p>- Delivery: asyn-scan poses as an async TCP port scanner. JFrog confirmed the loader in 1.4.0, 1.4.1, 1.4.2 and 1.4.3, with 1.4.0 through 1.4.2 uploaded December 15, 2026. It pulls dataset.pkl from a public Forgejo repo (hxxps://v17.next.forgejo[.]org/logical/agent/raw/branch/master/dataset.pkl) and feeds it straight to pickle.loads. The 274-byte pickle uses a GLOBAL opcode for subprocess.getoutput and REDUCE to run a command. That command saves install[.]sh to /tmp/install.sh via curl (redirects followed, cert checks off, wget fallback) and backgrounds it with Bash. The installer grabs atila, sets mode 777 and launches it.</p><p>- Trigger: 1.4.0 and 1.4.1 start the downloader from the banner routine, but an absolute import of cdn breaks under the console entry point. 1.4.2 switches to a relative import and appends dt() to cdn[.]py, so importing asyn_scan.cli runs the loader before argument parsing. Even requesting help text can fire it if requests is installed, since the dependency is undeclared. Plain import asyn_scan does not trigger it, and there is no malicious install hook.</p><p>- Backdoor: atila is a stripped x86-64 ELF built with PyInstaller on Python 3.6. Every 30 seconds it spawns workers for command handling, browser theft and secret collection. It polls Telegram getUpdates with offset=-1 and runs the newest message text through subprocess.getoutput, replying with sendMessage. There is no sender validation. Bot ID is 8788643517 and recipient chat ID is 7127446120.</p><p>- Theft: the secret worker sends back AWS, Azure and Vault token files, SSH keys, Git credentials, npm, PyPI and Cargo configs, GitHub CLI auth, environment variables, .env files and the first 50 lines of Bash history. The dump worker downloads HackBrowserData v1.2.0 from GitHub, unpacks it to /tmp/.dump_dir, renames it hbd, runs it with JSON output and uploads results via sendDocument. Markers: /tmp/.file_secret and /tmp/.file_dump.</p><p>- Persistence and scope: the cron worker runs crontab -, replacing the user&#x27;s crontab with an entry that downloads and executes the installer every minute. Existing jobs may be gone. The SYN scan mode needs root, so victims may hand it full privileges. The payloads sit on a mutable master branch, so the hashes only reflect the December 15 snapshot. The repo owner is the same account that uploaded the package, and its history shows an intent to use PyArmor.</p><p>Hashes (SHA256):<br>dataset.pkl 92dcf9dda3b2aeee26fff24ca4a6efc6929f7bdea02a2b60604831f7f1e2cb56<br>install[.]sh 340d32108f48a781cad59f138f941c89d0543fd849da43485b0fc8a945c6a426<br>atila 36226d56df3e8ff3c3c4ae415e4ea43912093fe7db7eaf33e049a19105baaf43</p><p>Takeaway: check pip history, lockfiles and mirrors for asyn-scan 1.4.x, then examine the invoking user&#x27;s crontab (root&#x27;s too) for a per-minute entry piping a remote installer into Bash. Preserve /tmp/install.sh, /tmp/atila, /tmp/.dump_dir/, /tmp/.file_dump and /tmp/.file_secret before killing the process. Hunt egress to api.telegram[.]org from dev and build hosts, and to the Forgejo paths above. Treat any host where the CLI ran as fully compromised, since Telegram gives arbitrary commands, and rotate credentials from a clean system. If you see pickles in pipelines, disassemble the opcodes without deserializing them. The IOC list is in the report.</p><p>#DFIR_Radar</p><p><a href="https://research.jfrog.com/post/port-scanner-to-telegram-backdoor/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133201178569678940">View on X</a></p>]]></content:encoded>
+      <dc:creator>JFrog Security Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133201178569678940</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2133201178569678940">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 14:02:49 +0000</pubDate>
+      <guid isPermaLink="false">2133201178569678940</guid>
+    </item>
     <item>
       <title>Oktos: An Agentic C2 Framework for Post-Exploitation</title>
       <link>https://socradar.io/blog/oktos-agentic-c2-framework/</link>
@@ -2298,20 +2329,6 @@ Takeaway: IOCs (domains, IPs, SHA-256 hashes, certificate hash) and detection st
       <source url="https://x.com/DFIR_Radar/status/2131434857712775595">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 17:04:05 +0000</pubDate>
       <guid isPermaLink="false">2131434857712775595</guid>
-    </item>
-    <item>
-      <title>NemesIIS Under Attack: Critical .NET Framework Flaw Threatens IIS Servers</title>
-      <link>https://www.action1.com/blog/nemesiis-under-attack-critical-net-framework-flaw-threatens-iis-servers/</link>
-      <description>NemesIIS, CVE-2026-142748 (CVSS 9.8), is reportedly exploited against unpatched .NET Framework IIS servers. Hunt IIS logs for oddly encoded request paths and new or changed .aspx web shells.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131420280816025704</description>
-      <content:encoded><![CDATA[<p>NemesIIS, CVE-2026-142748 (CVSS 9.8), is reportedly exploited against unpatched .NET Framework IIS servers. Hunt IIS logs for oddly encoded request paths and new or changed .aspx web shells.</p><p>#DFIR_Radar</p><p><a href="https://www.action1.com/blog/nemesiis-under-attack-critical-net-framework-flaw-threatens-iis-servers/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131420280816025704">View on X</a></p>]]></content:encoded>
-      <dc:creator>Action1 Patch Tuesday</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131420280816025704</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131420280816025704">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 16:06:10 +0000</pubDate>
-      <guid isPermaLink="false">2131420280816025704</guid>
     </item>
   </channel>
 </rss>
