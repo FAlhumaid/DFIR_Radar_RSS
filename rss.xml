@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 08:03:16 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:02:42 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution</title>
+      <link>https://securelist.com/python-pickle-exploitation/122317/</link>
+      <description>Malicious pickle files are still a working code execution vector. Kaspersky found Hugging Face models that open reverse shells on load, PyInstaller executables hiding pickled shellcode loaders, and droppers that deliver a PoeLLM miner. Detections peaked at 1,747 in August 2026.
+
+- Reverse shells in AI models: star23-baller13.tar.gz (MD5 24299F5060A6236FF88AB2057F37CCAE) is a PyTorch-style archive with fewer than 10,000 parameters, likely random filler. The payload sits in data.pkl, where pickletools shows the malicious string pushed to the stack and run by builtins.exec. The script connects to 136.243.156[.]120:53252 and hands received commands to a shell. On Unix-like systems it uses os.dup2 and pty.spawn to start sh. On Windows it uses subprocess with helper functions s2p and p2s to pipe data into powershell.exe. The author's other uploads were infected too, and other reverse shell endpoints are listed in the report.
+
+- PyInstaller loaders: sample 78AED7B0705EE345F927D96F0E2C6F81 unpacks to cs.pyc. That bytecode Base64-decodes a pickle, loads it with pickle.loads, and the pickle calls builtins.exec on a script that places shellcode in the current process's memory and starts a thread to run it. The shellcode pulls its payload from hxxp://125.34.198[.]147/XYFf. A variant (AE1B5A9A2AB8EE6CDD4C6F24F1F4105F) fetches AES-encrypted, Base64-encoded shellcode from hxxp://114.116.227[.]194:10000/1.txt and injects it into memory. In-memory loading lets it slip past file integrity checks. Some of these loaders' staging URLs in the IOC list use private-range addresses.
+
+- Linux shell dropper: pickle ED16139DACE781005041578AE0D760EF uses os.system to run a script that tries curl first, then falls back to Python. It downloads hxxp://5.78.73[.]122:81/private/bins.sh, saves it as /tmp/.9qi7xr, and runs it immediately. The end result is a PoeLLM-family crypto miner.
+
+- Python second-stage droppers: pickles using exec or eval fetch code from hxxps://eozlys11waso3oz.m.pipedream[.]net (F874AA1036DFE0CF6D9968E11943B012) and hxxps://tog[.]re/shuuush (07B9E2B8BE3BD690683EF0647C3B2034). Sample 024165B73797E5231A8802BB3CB96175 downloads an .exe from xj39k2update.pythonanywhere[.]com and launches it with subprocess.Popen. The hxxps://pastebin[.]com/raw/sVvZph7V sample (46D511A60A1877E1A26684338CF6A3D1) is a proof of concept with a non-malicious payload.
+
+- Scale, January to November 2026: detections on user devices ranged from 198 (29 unique files) in January to 1,747 (599 unique files) in August. February hit 1,361 detections, July 1,059 detections with 513 unique files, and November 1,026 detections with 288 unique files. Kaspersky detects every sample in the report as Trojan.Python.Agent.gen.
+
+Takeaway: never pickle.load a third-party model to inspect it. Disassemble it with pickletools and look for builtins.exec, eval, os.system, subprocess.Popen, or Base64-encoded strings in the opcode stream. For archives, extract and review data.pkl first. On endpoints, hunt for Python processes that spawn sh or powershell.exe, make outbound connections right after a model or PyInstaller app loads, or write hidden files like /tmp/.9qi7xr. Hashes, IPs, and URLs are listed in the report's IOC section.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133125651750076565</description>
+      <content:encoded><![CDATA[<p>Malicious pickle files are still a working code execution vector. Kaspersky found Hugging Face models that open reverse shells on load, PyInstaller executables hiding pickled shellcode loaders, and droppers that deliver a PoeLLM miner. Detections peaked at 1,747 in August 2026.</p><p>- Reverse shells in AI models: star23-baller13.tar.gz (MD5 24299F5060A6236FF88AB2057F37CCAE) is a PyTorch-style archive with fewer than 10,000 parameters, likely random filler. The payload sits in data.pkl, where pickletools shows the malicious string pushed to the stack and run by builtins.exec. The script connects to 136.243.156[.]120:53252 and hands received commands to a shell. On Unix-like systems it uses os.dup2 and pty.spawn to start sh. On Windows it uses subprocess with helper functions s2p and p2s to pipe data into powershell.exe. The author&#x27;s other uploads were infected too, and other reverse shell endpoints are listed in the report.</p><p>- PyInstaller loaders: sample 78AED7B0705EE345F927D96F0E2C6F81 unpacks to cs.pyc. That bytecode Base64-decodes a pickle, loads it with pickle.loads, and the pickle calls builtins.exec on a script that places shellcode in the current process&#x27;s memory and starts a thread to run it. The shellcode pulls its payload from hxxp://125.34.198[.]147/XYFf. A variant (AE1B5A9A2AB8EE6CDD4C6F24F1F4105F) fetches AES-encrypted, Base64-encoded shellcode from hxxp://114.116.227[.]194:10000/1.txt and injects it into memory. In-memory loading lets it slip past file integrity checks. Some of these loaders&#x27; staging URLs in the IOC list use private-range addresses.</p><p>- Linux shell dropper: pickle ED16139DACE781005041578AE0D760EF uses os.system to run a script that tries curl first, then falls back to Python. It downloads hxxp://5.78.73[.]122:81/private/bins.sh, saves it as /tmp/.9qi7xr, and runs it immediately. The end result is a PoeLLM-family crypto miner.</p><p>- Python second-stage droppers: pickles using exec or eval fetch code from hxxps://eozlys11waso3oz.m.pipedream[.]net (F874AA1036DFE0CF6D9968E11943B012) and hxxps://tog[.]re/shuuush (07B9E2B8BE3BD690683EF0647C3B2034). Sample 024165B73797E5231A8802BB3CB96175 downloads an .exe from xj39k2update.pythonanywhere[.]com and launches it with subprocess.Popen. The hxxps://pastebin[.]com/raw/sVvZph7V sample (46D511A60A1877E1A26684338CF6A3D1) is a proof of concept with a non-malicious payload.</p><p>- Scale, January to November 2026: detections on user devices ranged from 198 (29 unique files) in January to 1,747 (599 unique files) in August. February hit 1,361 detections, July 1,059 detections with 513 unique files, and November 1,026 detections with 288 unique files. Kaspersky detects every sample in the report as Trojan.Python.Agent.gen.</p><p>Takeaway: never pickle.load a third-party model to inspect it. Disassemble it with pickletools and look for builtins.exec, eval, os.system, subprocess.Popen, or Base64-encoded strings in the opcode stream. For archives, extract and review data.pkl first. On endpoints, hunt for Python processes that spawn sh or powershell.exe, make outbound connections right after a model or PyInstaller app loads, or write hidden files like /tmp/.9qi7xr. Hashes, IPs, and URLs are listed in the report&#x27;s IOC section.</p><p>#DFIR_Radar</p><p><a href="https://securelist.com/python-pickle-exploitation/122317/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133125651750076565">View on X</a></p>]]></content:encoded>
+      <dc:creator>Kaspersky SecureList</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133125651750076565</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2133125651750076565">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 09:02:42 +0000</pubDate>
+      <guid isPermaLink="false">2133125651750076565</guid>
+    </item>
     <item>
       <title>The DGA of DarkWatchman</title>
       <link>https://bin.re/blog/advent-of-dgas-day-15/</link>
@@ -2230,20 +2256,6 @@ Takeaway: IOCs (domains, IPs, SHA-256 hashes, certificate hash) and detection st
       <source url="https://x.com/DFIR_Radar/status/2131359237842288925">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 12:03:36 +0000</pubDate>
       <guid isPermaLink="false">2131359237842288925</guid>
-    </item>
-    <item>
-      <title>Fortinet Fixes Critical FortiManager Flaw Exploited in the Wild</title>
-      <link>https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html</link>
-      <description>Fortinet FortiManager and FortiAnalyzer flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild via crafted HTTP(S) requests. Check for /tmp/a_auth_keys.bak using diagnose system filesystem list tmp, then patch.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131344217637343601</description>
-      <content:encoded><![CDATA[<p>Fortinet FortiManager and FortiAnalyzer flaw CVE-2026-147577 (CVSS 9.6) is exploited in the wild via crafted HTTP(S) requests. Check for /tmp/a_auth_keys.bak using diagnose system filesystem list tmp, then patch.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131344217637343601">View on X</a></p>]]></content:encoded>
-      <dc:creator>Security Affairs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131344217637343601</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131344217637343601">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 11:03:55 +0000</pubDate>
-      <guid isPermaLink="false">2131344217637343601</guid>
     </item>
   </channel>
 </rss>
