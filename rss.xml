@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 06:03:41 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 07:03:11 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>VZLoader malware: How a fake FTK Imager download hides a backdoor</title>
+      <link>https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/</link>
+      <description>A fake FTK Imager from ftkcore[.]com ships a fully working forensic tool with one swapped file, libbfio.dll, that installs a backdoor Expel calls VZLoader. It finds its C2 through a DoH TXT lookup and runs modules written in custom bytecode.
+
+- Delivery: the download is a ZIP holding an ISO with a pre-extracted, portable FTK Imager. Exterro's real ISO has a digitally signed self-extracting installer. Every file matches the real software except libbfio.dll, so the tool works and nothing looks wrong. Expel's best guess is malvertising, and the site flipped between the real and backdoored builds in a way they could not explain.
+
+- Install chain: if FTK Imager.exe was launched from explorer.exe, the DLL copies adencrypt_gui.exe and its 13 dependencies, backdoored DLL included, to C:\ProgramData\AccessData\FTK Imager\ADEncryptService. It then creates a scheduled task that runs adencrypt_gui.exe --check at every logon with the account's highest privileges, waits 30 seconds, and runs the task itself. The --check argument suspends the main thread so no window appears. In the analyzed build, svchost.exe launched the process. Variants use task names ADForensic, ADServiceUpdateChecker, or ADForensicsValidator, and the arguments --update or --validate.
+
+- C2 resolution: a hard-coded bootstrap domain such as allhealthiness[.]com never carries C2 traffic. The backdoor asks Cloudflare's DoH resolver for its TXT record, which held betterofhealth[.]com, then opens a WebSocket to wss://betterofhealth[.]com:443/api/v3/information/geoip. Without TLS inspection that can read DoH, the lookup likely slips past DNS-based detections. The operators can repoint the backdoor by editing the TXT record, so blocking one C2 domain is short-lived. Expel knows of four bootstrap and C2 pairs.
+
+- Custom bytecode modules: modules are data files starting with the header CRIP, executed by a VM inside the DLL. Marcus Hutchins, contracting for Expel, reverse engineered the format, built a disassembler and decompiler, and used an emulator posing as an infected host to collect modules without running them. The VM reports every Windows API call (function name, DLL, return value, GetLastError code) back over the WebSocket. Because whatever a module does goes through Windows API calls, EDR can still get some visibility even when it cannot read the bytecode.
+
+- Module behavior: the first modules gather the computer name, username, and victim ID, and profile Active Directory and proxy settings. Later ones run commands such as cmdkey /list, with nearly a dozen near-identical variants, one with a typo. Expel cataloged at least 18 modules. Three clearly target credentials: an NTLM challenge harvester, a Kerberos TGT exporter for pass-the-ticket, and one using the technique behind ROADtoken. One incomplete module matched askWAM, which requests Entra ID access tokens for the current user without a prompt.
+
+- Attribution: unknown. A shortcut in the fake ISO leaked the internal project name PipeC2 and the developer's Windows username through a full desktop path.
+
+Takeaway: hunt endpoints for the ADEncryptService folder under C:\ProgramData\AccessData\FTK Imager, for scheduled tasks running adencrypt_gui.exe with --check, --update, or --validate, and for FTK Imager that arrived as a portable folder inside an ISO instead of Exterro's signed installer. Flag adencrypt_gui.exe only when it runs from that folder or with those arguments, since it is a legitimate file. On the network, look for WebSocket connections to the C2 domains and, with TLS inspection, TXT queries to Cloudflare DoH for the bootstrap domains. Look back to May 2026, or September 28, 2026 if logs are short. Treat any match as compromised: rebuild the host, then reset passwords and revoke sessions and tokens for the affected user. The full IOC list, including all domain pairs, WebSocket paths, and task names, is in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133095573846646794</description>
+      <content:encoded><![CDATA[<p>A fake FTK Imager from ftkcore[.]com ships a fully working forensic tool with one swapped file, libbfio.dll, that installs a backdoor Expel calls VZLoader. It finds its C2 through a DoH TXT lookup and runs modules written in custom bytecode.</p><p>- Delivery: the download is a ZIP holding an ISO with a pre-extracted, portable FTK Imager. Exterro&#x27;s real ISO has a digitally signed self-extracting installer. Every file matches the real software except libbfio.dll, so the tool works and nothing looks wrong. Expel&#x27;s best guess is malvertising, and the site flipped between the real and backdoored builds in a way they could not explain.</p><p>- Install chain: if FTK Imager.exe was launched from explorer.exe, the DLL copies adencrypt_gui.exe and its 13 dependencies, backdoored DLL included, to C:\ProgramData\AccessData\FTK Imager\ADEncryptService. It then creates a scheduled task that runs adencrypt_gui.exe --check at every logon with the account&#x27;s highest privileges, waits 30 seconds, and runs the task itself. The --check argument suspends the main thread so no window appears. In the analyzed build, svchost.exe launched the process. Variants use task names ADForensic, ADServiceUpdateChecker, or ADForensicsValidator, and the arguments --update or --validate.</p><p>- C2 resolution: a hard-coded bootstrap domain such as allhealthiness[.]com never carries C2 traffic. The backdoor asks Cloudflare&#x27;s DoH resolver for its TXT record, which held betterofhealth[.]com, then opens a WebSocket to wss://betterofhealth[.]com:443/api/v3/information/geoip. Without TLS inspection that can read DoH, the lookup likely slips past DNS-based detections. The operators can repoint the backdoor by editing the TXT record, so blocking one C2 domain is short-lived. Expel knows of four bootstrap and C2 pairs.</p><p>- Custom bytecode modules: modules are data files starting with the header CRIP, executed by a VM inside the DLL. Marcus Hutchins, contracting for Expel, reverse engineered the format, built a disassembler and decompiler, and used an emulator posing as an infected host to collect modules without running them. The VM reports every Windows API call (function name, DLL, return value, GetLastError code) back over the WebSocket. Because whatever a module does goes through Windows API calls, EDR can still get some visibility even when it cannot read the bytecode.</p><p>- Module behavior: the first modules gather the computer name, username, and victim ID, and profile Active Directory and proxy settings. Later ones run commands such as cmdkey /list, with nearly a dozen near-identical variants, one with a typo. Expel cataloged at least 18 modules. Three clearly target credentials: an NTLM challenge harvester, a Kerberos TGT exporter for pass-the-ticket, and one using the technique behind ROADtoken. One incomplete module matched askWAM, which requests Entra ID access tokens for the current user without a prompt.</p><p>- Attribution: unknown. A shortcut in the fake ISO leaked the internal project name PipeC2 and the developer&#x27;s Windows username through a full desktop path.</p><p>Takeaway: hunt endpoints for the ADEncryptService folder under C:\ProgramData\AccessData\FTK Imager, for scheduled tasks running adencrypt_gui.exe with --check, --update, or --validate, and for FTK Imager that arrived as a portable folder inside an ISO instead of Exterro&#x27;s signed installer. Flag adencrypt_gui.exe only when it runs from that folder or with those arguments, since it is a legitimate file. On the network, look for WebSocket connections to the C2 domains and, with TLS inspection, TXT queries to Cloudflare DoH for the bootstrap domains. Look back to May 2026, or September 28, 2026 if logs are short. Treat any match as compromised: rebuild the host, then reset passwords and revoke sessions and tokens for the affected user. The full IOC list, including all domain pairs, WebSocket paths, and task names, is in the report.</p><p>#DFIR_Radar</p><p><a href="https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133095573846646794">View on X</a></p>]]></content:encoded>
+      <dc:creator>Expel</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133095573846646794</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2133095573846646794">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 07:03:11 +0000</pubDate>
+      <guid isPermaLink="false">2133095573846646794</guid>
+    </item>
     <item>
       <title>COBA autumn campaign against Ukraine</title>
       <link>https://exatrack.com/publications/coba-autumn-campaign.html</link>
@@ -2204,20 +2232,6 @@ Takeaway: IOCs (domains, IPs, SHA-256 hashes, certificate hash) and detection st
       <source url="https://x.com/DFIR_Radar/status/2131328879973281971">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 10:02:58 +0000</pubDate>
       <guid isPermaLink="false">2131328879973281971</guid>
-    </item>
-    <item>
-      <title>Breaking the Document-Service Boundary: SSRF and Remote Code Execution in Zimbra (Part 3)</title>
-      <link>https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3</link>
-      <description>Rapid7 disclosed Zimbra OnlyOffice flaws, including CVE-2026-93643 (9.8 anonymous), giving RCE as zimbra via /downloadas. Hunt /zdocument downloadas savefromorigin or traversal formats and docbuilder requests; planted DSOs self-delete.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131314254427148477</description>
-      <content:encoded><![CDATA[<p>Rapid7 disclosed Zimbra OnlyOffice flaws, including CVE-2026-93643 (9.8 anonymous), giving RCE as zimbra via /downloadas. Hunt /zdocument downloadas savefromorigin or traversal formats and docbuilder requests; planted DSOs self-delete.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131314254427148477">View on X</a></p>]]></content:encoded>
-      <dc:creator>Rapid7 Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131314254427148477</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131314254427148477">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 09:04:51 +0000</pubDate>
-      <guid isPermaLink="false">2131314254427148477</guid>
     </item>
   </channel>
 </rss>
