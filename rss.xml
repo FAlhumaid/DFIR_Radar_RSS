@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 07:03:11 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 08:03:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The DGA of DarkWatchman</title>
+      <link>https://bin.re/blog/advent-of-dgas-day-15/</link>
+      <description>DarkWatchman's DGA sits behind six unpacking stages inside a trojanised school-robotics attendance app. A CRC-32 with a mangled polynomial yields 720 candidate C2 URLs per day, and every dated label starts with f.
+
+- The carrier is a .NET WinForms "Swartdogs Attendance" tracker (SHA256 903c2fec6a8f42547c6e3e66e5465fb1061c3e1d9aba8b6ca898dad587943490). Stage 0 pulls a PE out of bitmap pixels with no cipher. Stage 1 reads a second PNG and applies a three-byte XOR. Stage 2 uses ConfuserEx-style constant encryption and a rolling cipher, and its config shows a scheduled-task command, a Defender exclusion and process-hollowing targets (vbc.exe, MSBuild.exe).
+
+- Stage 3 is unobfuscated. It drops junk files in %TEMP% and three Base64 blobs under %LOCALAPPDATA% (AES-256-CBC, fixed key, zero IV): dynwrapx.dll (DynamicWrapperX, still AES ciphertext on disk), Data\127195602 (decrypted hex-encoded PowerShell keylogger) and Data\3610022385 (decrypted JScript loader). It launches the loader with wscript.exe /E:jscript. The loader stores a four-byte XOR key at HKCU\Software\Microsoft\Windows\DWM\fjhsfgds, then evals the decoded DarkWatchman backdoor.
+
+- The backdoor builds a bot id from the first eight characters of MachineGuid and copies itself to %LOCALAPPDATA% as &lt;id&gt;0.js. It also creates a hidden scheduled task, adds a Defender exclusion when elevated, resets restore points and wipes browser history and cookies. The keylogger has no network code: it logs into the registry and the backdoor ships the data. C2 is a WinHTTP POST to /index.php with X-Client-Id, X-Client-Controller and X-Client-Ut headers, plus X-Client-Sc when scards is stored. Commands return as HTTP status codes in the 820 to 840 range.
+
+- The DGA builds hxxps://sld+tld/index.php from six TLDs (.xyz, .cfd, .sbs, .fun, .space and .biz.ua) and 120 labels: 20 hard-coded plus 100 dated. Each dated label is the 8-character hex CRC-32 of the UTC date string (e.g. Fri,20Nov2026) + seed + counter. The default seed is 3a4752d2, and the C2 can replace it via the registry. The polynomial is the decimal constant 4550947623, which JScript truncates to 32 bits, so it is not the standard 0xEDB88320. Result: all dated labels start with f. That gives 720 URLs per day per seed, with no sleep between attempts, TLS errors ignored and only WinHTTP default timeouts.
+
+- Selection: retry the cached URL from the registry (up to five attempts), then walk label by label and TLD by TLD. The first host that answers a POST with exactly the bot id is accepted and cached. If nothing answers, the walk loops and re-reads seed and clock, so a C2-pushed seed applies on the next pass. One static domain, 4ad74aab[.]cfd, matches the DarkWatchman C2 listed in Intrinsec's "Trouble in the air" report, which gives no other DGA domain and no algorithm.
+
+DFIR takeaway: look for bursts of failed lookups to 8-character hex second-level domains, where dated ones start with f, from wscript.exe. On disk, check %LOCALAPPDATA% for dynwrapx.dll, the Data\ blobs and &lt;id&gt;0.js, plus the HKCU\Software\Microsoft\Windows\DWM\fjhsfgds value and a Defender exclusion. A POST to /index.php with X-Client-Id and X-Client-Controller headers is a strong network match. The report includes a Python reimplementation that prints all 720 names for any date or seed, so you can pre-generate and sweep DNS logs retroactively.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133110693519888728</description>
+      <content:encoded><![CDATA[<p>DarkWatchman&#x27;s DGA sits behind six unpacking stages inside a trojanised school-robotics attendance app. A CRC-32 with a mangled polynomial yields 720 candidate C2 URLs per day, and every dated label starts with f.</p><p>- The carrier is a .NET WinForms &quot;Swartdogs Attendance&quot; tracker (SHA256 903c2fec6a8f42547c6e3e66e5465fb1061c3e1d9aba8b6ca898dad587943490). Stage 0 pulls a PE out of bitmap pixels with no cipher. Stage 1 reads a second PNG and applies a three-byte XOR. Stage 2 uses ConfuserEx-style constant encryption and a rolling cipher, and its config shows a scheduled-task command, a Defender exclusion and process-hollowing targets (vbc.exe, MSBuild.exe).</p><p>- Stage 3 is unobfuscated. It drops junk files in %TEMP% and three Base64 blobs under %LOCALAPPDATA% (AES-256-CBC, fixed key, zero IV): dynwrapx.dll (DynamicWrapperX, still AES ciphertext on disk), Data\127195602 (decrypted hex-encoded PowerShell keylogger) and Data\3610022385 (decrypted JScript loader). It launches the loader with wscript.exe /E:jscript. The loader stores a four-byte XOR key at HKCU\Software\Microsoft\Windows\DWM\fjhsfgds, then evals the decoded DarkWatchman backdoor.</p><p>- The backdoor builds a bot id from the first eight characters of MachineGuid and copies itself to %LOCALAPPDATA% as &lt;id&gt;0.js. It also creates a hidden scheduled task, adds a Defender exclusion when elevated, resets restore points and wipes browser history and cookies. The keylogger has no network code: it logs into the registry and the backdoor ships the data. C2 is a WinHTTP POST to /index.php with X-Client-Id, X-Client-Controller and X-Client-Ut headers, plus X-Client-Sc when scards is stored. Commands return as HTTP status codes in the 820 to 840 range.</p><p>- The DGA builds hxxps://sld+tld/index.php from six TLDs (.xyz, .cfd, .sbs, .fun, .space and .biz.ua) and 120 labels: 20 hard-coded plus 100 dated. Each dated label is the 8-character hex CRC-32 of the UTC date string (e.g. Fri,20Nov2026) + seed + counter. The default seed is 3a4752d2, and the C2 can replace it via the registry. The polynomial is the decimal constant 4550947623, which JScript truncates to 32 bits, so it is not the standard 0xEDB88320. Result: all dated labels start with f. That gives 720 URLs per day per seed, with no sleep between attempts, TLS errors ignored and only WinHTTP default timeouts.</p><p>- Selection: retry the cached URL from the registry (up to five attempts), then walk label by label and TLD by TLD. The first host that answers a POST with exactly the bot id is accepted and cached. If nothing answers, the walk loops and re-reads seed and clock, so a C2-pushed seed applies on the next pass. One static domain, 4ad74aab[.]cfd, matches the DarkWatchman C2 listed in Intrinsec&#x27;s &quot;Trouble in the air&quot; report, which gives no other DGA domain and no algorithm.</p><p>DFIR takeaway: look for bursts of failed lookups to 8-character hex second-level domains, where dated ones start with f, from wscript.exe. On disk, check %LOCALAPPDATA% for dynwrapx.dll, the Data\ blobs and &lt;id&gt;0.js, plus the HKCU\Software\Microsoft\Windows\DWM\fjhsfgds value and a Defender exclusion. A POST to /index.php with X-Client-Id and X-Client-Controller headers is a strong network match. The report includes a Python reimplementation that prints all 720 names for any date or seed, so you can pre-generate and sweep DNS logs retroactively.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-15/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133110693519888728">View on X</a></p>]]></content:encoded>
+      <dc:creator>Johannes Bader</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133110693519888728</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2133110693519888728">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 08:03:16 +0000</pubDate>
+      <guid isPermaLink="false">2133110693519888728</guid>
+    </item>
     <item>
       <title>VZLoader malware: How a fake FTK Imager download hides a backdoor</title>
       <link>https://expel.com/blog/vzloader-backdoor-fake-ftk-imager/</link>
@@ -2218,20 +2244,6 @@ Takeaway: IOCs (domains, IPs, SHA-256 hashes, certificate hash) and detection st
       <source url="https://x.com/DFIR_Radar/status/2131344217637343601">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 11:03:55 +0000</pubDate>
       <guid isPermaLink="false">2131344217637343601</guid>
-    </item>
-    <item>
-      <title>Update on the May 2026 GitHub security incident</title>
-      <link>https://blog.github.com/security/update-on-the-may-2026-github-security-incident/</link>
-      <description>A malicious Nx Console v18.95.0 stole a GitHub CLI OAuth token, letting the attacker copy about 4,300 internal repos. Audit logs still showed secrets passed to deleted workflow runs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131328879973281971</description>
-      <content:encoded><![CDATA[<p>A malicious Nx Console v18.95.0 stole a GitHub CLI OAuth token, letting the attacker copy about 4,300 internal repos. Audit logs still showed secrets passed to deleted workflow runs.</p><p>#DFIR_Radar</p><p><a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131328879973281971">View on X</a></p>]]></content:encoded>
-      <dc:creator>GitHub Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131328879973281971</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2131328879973281971">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 10:02:58 +0000</pubDate>
-      <guid isPermaLink="false">2131328879973281971</guid>
     </item>
   </channel>
 </rss>
