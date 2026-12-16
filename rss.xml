@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:03:45 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 13:02:30 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Oktos: An Agentic C2 Framework for Post-Exploitation</title>
+      <link>https://socradar.io/blog/oktos-agentic-c2-framework/</link>
+      <description>Oktos, a Chinese-developed post-exploitation framework with a built-in MCP server and LLM integration, is now in real intrusions. SOCRadar reports use against Indonesian 🇮🇩 payment gateways and more than 60 e-commerce and gambling sites.
+
+- What it is: Oktos is an agentic C2 that works "inside out," after the foothold. Its teamserver binaries (v0.3.0, Go backend, Vue.js frontend) were released publicly in late July 2026, and the authors claim it was built 100% with AI. It generates Windows and Linux executables, shellcode, x64 DLLs, webshells and one-liners. C2 channels include HTTP/S, HTTP.sys, WebSockets, Alibaba Cloud OSS, Tencent Cloud COS, Redis and RabbitMQ, so beacon traffic can blend into cloud or enterprise service activity.
+
+- Evasion and agentic layer: On Windows it defaults to Beacon Object Files run in the agent's own process memory. Most commands spawn no child process, which sidesteps parent-child detection logic. Agents also offer sleep mask, heap encryption, dynamic API hashing, ETW and AMSI bypass, and JA3 spoofing. A built-in MCP server exposes the command suite to LLMs (Claude, GPT, DeepSeek, Kimi, MiMo). Operators get a per-session AI assistant and goal-driven orchestration for recon, privilege escalation and lateral movement. It also runs Cobalt Strike BOF plugins and stages iox, Stowaway, gost, fscan, gogo and Pillager.
+
+- Intrusion one, late September 2026: A Chinese-speaking actor left an open directory at 178.16.52[.]239:8000 tied to Indonesian 🇮🇩 payment gateway intrusions. The operator told Hermes, an AI agent framework, to drive Oktos through its MCP server to register compromised hosts, debug execution errors, and enumerate internal hosts, services and credentials. The IOC table links the open directory to an Oktos MCP instance at 158.94.209[.]99.
+
+- Intrusion two, early December 2026: Another open directory at 91.223.82[.]186:8899 exposed a campaign against more than 60 e-commerce and gambling sites. The actor uploaded ASP.NET downloaders (go.aspx and go3.aspx) that pull both Oktos and VShell agents onto the web servers. Staging URLs were hxxps://91.223.82[.]186/443u (Windows) and /443l (Linux). VShell staged from 91.223.82[.]229. The operator drove Oktos with small Python HTTP clients against its MCP server, and the directory held an oktos_sessions_online.csv.
+
+- Infrastructure: Oktos began showing in internet scans in early August 2026. SOCRadar counted 67 hosts, mostly in China 🇨🇳, the US 🇺🇸 and Hong Kong, usually exposing the default management interface on port 8080 and often hosted on GNET INC. and Cogent Communications.
+
+- Default HTTP C2 profile, which is the network detection angle since disk footprint is small: Registration is a POST with JSON keys session and block holding encrypted values, sent to /v1/init, /auth or /login. Beacons carry a Google referrer and the victim hostname in a Cookie header under SESSID. They rotate through /v1/status, /favicon.ico, /static/logo.png and /jquery-3.3.1.min.js, each with a timestamp parameter "_" and a 4-character "cb" parameter. Task output returns by POST with a JSON data key to /upload, /submit.php or /v1/data.
+
+Takeaway: Profiles are customizable, so treat the defaults as a starting point, not a guarantee. Hunt proxy and egress logs for static-looking paths such as favicon.ico or jquery requests that carry timestamp and cb parameters, a SESSID cookie holding a hostname, or JSON POSTs to the URIs above. On web servers, review ASP.NET files like go.aspx that fetch and execute remote binaries. Because BOFs avoid child processes, lean on memory-level, identity and egress telemetry. Watch for unusual Active Directory enumeration, lateral movement and exposed or hardcoded credentials in scripts and configs, since faster tasking compresses the timeline. The report has the full IOC table (IPs, URLs, SHA256s) and Athar fingerprint rules matching the console title and favicon hashes.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133186000998285328</description>
+      <content:encoded><![CDATA[<p>Oktos, a Chinese-developed post-exploitation framework with a built-in MCP server and LLM integration, is now in real intrusions. SOCRadar reports use against Indonesian 🇮🇩 payment gateways and more than 60 e-commerce and gambling sites.</p><p>- What it is: Oktos is an agentic C2 that works &quot;inside out,&quot; after the foothold. Its teamserver binaries (v0.3.0, Go backend, Vue.js frontend) were released publicly in late July 2026, and the authors claim it was built 100% with AI. It generates Windows and Linux executables, shellcode, x64 DLLs, webshells and one-liners. C2 channels include HTTP/S, HTTP.sys, WebSockets, Alibaba Cloud OSS, Tencent Cloud COS, Redis and RabbitMQ, so beacon traffic can blend into cloud or enterprise service activity.</p><p>- Evasion and agentic layer: On Windows it defaults to Beacon Object Files run in the agent&#x27;s own process memory. Most commands spawn no child process, which sidesteps parent-child detection logic. Agents also offer sleep mask, heap encryption, dynamic API hashing, ETW and AMSI bypass, and JA3 spoofing. A built-in MCP server exposes the command suite to LLMs (Claude, GPT, DeepSeek, Kimi, MiMo). Operators get a per-session AI assistant and goal-driven orchestration for recon, privilege escalation and lateral movement. It also runs Cobalt Strike BOF plugins and stages iox, Stowaway, gost, fscan, gogo and Pillager.</p><p>- Intrusion one, late September 2026: A Chinese-speaking actor left an open directory at 178.16.52[.]239:8000 tied to Indonesian 🇮🇩 payment gateway intrusions. The operator told Hermes, an AI agent framework, to drive Oktos through its MCP server to register compromised hosts, debug execution errors, and enumerate internal hosts, services and credentials. The IOC table links the open directory to an Oktos MCP instance at 158.94.209[.]99.</p><p>- Intrusion two, early December 2026: Another open directory at 91.223.82[.]186:8899 exposed a campaign against more than 60 e-commerce and gambling sites. The actor uploaded ASP.NET downloaders (go.aspx and go3.aspx) that pull both Oktos and VShell agents onto the web servers. Staging URLs were hxxps://91.223.82[.]186/443u (Windows) and /443l (Linux). VShell staged from 91.223.82[.]229. The operator drove Oktos with small Python HTTP clients against its MCP server, and the directory held an oktos_sessions_online.csv.</p><p>- Infrastructure: Oktos began showing in internet scans in early August 2026. SOCRadar counted 67 hosts, mostly in China 🇨🇳, the US 🇺🇸 and Hong Kong, usually exposing the default management interface on port 8080 and often hosted on GNET INC. and Cogent Communications.</p><p>- Default HTTP C2 profile, which is the network detection angle since disk footprint is small: Registration is a POST with JSON keys session and block holding encrypted values, sent to /v1/init, /auth or /login. Beacons carry a Google referrer and the victim hostname in a Cookie header under SESSID. They rotate through /v1/status, /favicon.ico, /static/logo.png and /jquery-3.3.1.min.js, each with a timestamp parameter &quot;_&quot; and a 4-character &quot;cb&quot; parameter. Task output returns by POST with a JSON data key to /upload, /submit.php or /v1/data.</p><p>Takeaway: Profiles are customizable, so treat the defaults as a starting point, not a guarantee. Hunt proxy and egress logs for static-looking paths such as favicon.ico or jquery requests that carry timestamp and cb parameters, a SESSID cookie holding a hostname, or JSON POSTs to the URIs above. On web servers, review ASP.NET files like go.aspx that fetch and execute remote binaries. Because BOFs avoid child processes, lean on memory-level, identity and egress telemetry. Watch for unusual Active Directory enumeration, lateral movement and exposed or hardcoded credentials in scripts and configs, since faster tasking compresses the timeline. The report has the full IOC table (IPs, URLs, SHA256s) and Athar fingerprint rules matching the console title and favicon hashes.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/oktos-agentic-c2-framework/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133186000998285328">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2133186000998285328</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2133186000998285328">DFIR Radar</source>
+      <pubDate>Wed, 16 Dec 2026 13:02:30 +0000</pubDate>
+      <guid isPermaLink="false">2133186000998285328</guid>
+    </item>
     <item>
       <title>Operation Fake Badge: From GitHub-Hosted Lures to Remote Access Infrastructure</title>
       <link>https://www.group-ib.com/blog/operation-fake-badge/</link>
@@ -2284,20 +2312,6 @@ Takeaway: IOCs (domains, IPs, SHA-256 hashes, certificate hash) and detection st
       <source url="https://x.com/DFIR_Radar/status/2131420280816025704">DFIR Radar</source>
       <pubDate>Fri, 11 Dec 2026 16:06:10 +0000</pubDate>
       <guid isPermaLink="false">2131420280816025704</guid>
-    </item>
-    <item>
-      <title>Exploited F5 BIG-IP APM Vulnerability: Who Needs to Act Now?</title>
-      <link>https://www.action1.com/blog/exploited-f5-big-ip-apm-vulnerability-who-needs-to-act-now/</link>
-      <description>Actively exploited CVE-2026-145717 (CVSS 9.8) lets attackers run code in F5 BIG-IP APM's TMM via VDI virtual servers. Check wocplugin scripts under /etc/bigstart/scripts/ and TMM SIGSEGV crashes at 0x4.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131405350809268474</description>
-      <content:encoded><![CDATA[<p>Actively exploited CVE-2026-145717 (CVSS 9.8) lets attackers run code in F5 BIG-IP APM&#x27;s TMM via VDI virtual servers. Check wocplugin scripts under /etc/bigstart/scripts/ and TMM SIGSEGV crashes at 0x4.</p><p>#DFIR_Radar</p><p><a href="https://www.action1.com/blog/exploited-f5-big-ip-apm-vulnerability-who-needs-to-act-now/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131405350809268474">View on X</a></p>]]></content:encoded>
-      <dc:creator>Action1 Patch Tuesday</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131405350809268474</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131405350809268474">DFIR Radar</source>
-      <pubDate>Fri, 11 Dec 2026 15:06:50 +0000</pubDate>
-      <guid isPermaLink="false">2131405350809268474</guid>
     </item>
   </channel>
 </rss>
