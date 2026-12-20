@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 18:05:20 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 19:05:40 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CA-26-056: Active Exploitation of NemesIIS (CVE-2026-142748)</title>
+      <link>https://www.deepwatch.com/labs/ca-26-056-active-exploitation-of-nemesiis-cve-2026-142748/</link>
+      <description>Deepwatch telemetry shows attempted exploitation of NemesIIS (CVE-2026-142748), a critical ASP.NET code-injection flaw needing one unauthenticated request. Fixes shipped December 8, 2026. Responders should hunt IIS logs and w3wp.exe child processes.
+
+Technical details:
+
+- Mechanism: The flaw is CWE-94 code injection in the classic ASP.NET dynamic compilation pipeline on .NET Framework, and no authentication is required (T1190). When ASP.NET compiles an .aspx page, it embeds the requested file path into the generated source. That attacker-controlled path content was not safely escaped before the December 2026 update, so crafted input reaches the compiler. A long encoded path closes a compiler directive, injects Visual Basic code, and lands in a predictable compressed .aspx file.
+
+- Evidence: Search IIS, HTTPERR, reverse-proxy, and WAF logs for unusually long URL paths carrying encoded Unicode quotation marks and line separators. Also hunt repeated parent-directory segments, cookieless-session tokens, and references to compressed ASP.NET WebAdmin paths under WinSxS. Decode URLs before matching, and expect exploit variants and background scanning noise. Response codes of 200, 400, 404, or 500 do not reliably distinguish failed attempts from successful compilation.
+
+- Detection: Prioritize w3wp.exe spawning cmd.exe, powershell.exe, or native tools such as whoami, hostname, ipconfig, tasklist, netstat -ano, net user, and route print (T1059.003). Hunt for w3wp.exe launching vbc.exe, especially repeated compiler starts aligned in time with suspicious requests. Legitimate ASP.NET compilation can also start vbc.exe, so correlation matters more than the process alone. Review file creation by IIS workers in Windows Temp, including o_&lt;six-character&gt;.txt files, and inspect web roots.
+
+- Scope: Fixed builds include 4.7.4152.0 for .NET Framework 4.6.2 through 4.7.2, 4.8.4813.0 for 4.8, and 4.8.9366.0 for 4.8.1. Researchers also reproduced the flaw on Windows Server 2012 and 2012 R2, which have no fix after extended support ended. Exposure is not limited to custom sites, because Exchange, SharePoint, RD Web Access, WSUS, and Citrix portals invoke classic ASP.NET. ASP.NET Core and .NET 5 or later are not affected, and Microsoft's Security Update Guide is the authoritative update path.
+
+- Attribution: No named intrusion set has been attributed, and the observed activity appears opportunistic and comes from multiple sources. Deepwatch and other security organizations reported exploitation attempts beginning December 9, 2026. Responders saw execution validation and discovery commands, but no lateral movement, credential access, or data theft is reported. Microsoft lists the issue as not exploited and it was not in CISA KEV, while Deepwatch rates it actively exploited.
+
+Takeaway: Verify the installed .NET Framework build, restart the server, and confirm the new build, since a pending reboot leaves vulnerable components loaded. On hosts exposed before patching, preserve IIS, HTTPERR, WAF, and EDR telemetry and correlate suspicious URIs with compiler starts and child processes. If compromise cannot be excluded, rotate application secrets, connection-string passwords, and ASP.NET machine keys after containment.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134726946554573006</description>
+      <content:encoded><![CDATA[<p>Deepwatch telemetry shows attempted exploitation of NemesIIS (CVE-2026-142748), a critical ASP.NET code-injection flaw needing one unauthenticated request. Fixes shipped December 8, 2026. Responders should hunt IIS logs and w3wp.exe child processes.</p><p>Technical details:</p><p>- Mechanism: The flaw is CWE-94 code injection in the classic ASP.NET dynamic compilation pipeline on .NET Framework, and no authentication is required (T1190). When ASP.NET compiles an .aspx page, it embeds the requested file path into the generated source. That attacker-controlled path content was not safely escaped before the December 2026 update, so crafted input reaches the compiler. A long encoded path closes a compiler directive, injects Visual Basic code, and lands in a predictable compressed .aspx file.</p><p>- Evidence: Search IIS, HTTPERR, reverse-proxy, and WAF logs for unusually long URL paths carrying encoded Unicode quotation marks and line separators. Also hunt repeated parent-directory segments, cookieless-session tokens, and references to compressed ASP.NET WebAdmin paths under WinSxS. Decode URLs before matching, and expect exploit variants and background scanning noise. Response codes of 200, 400, 404, or 500 do not reliably distinguish failed attempts from successful compilation.</p><p>- Detection: Prioritize w3wp.exe spawning cmd.exe, powershell.exe, or native tools such as whoami, hostname, ipconfig, tasklist, netstat -ano, net user, and route print (T1059.003). Hunt for w3wp.exe launching vbc.exe, especially repeated compiler starts aligned in time with suspicious requests. Legitimate ASP.NET compilation can also start vbc.exe, so correlation matters more than the process alone. Review file creation by IIS workers in Windows Temp, including o_&lt;six-character&gt;.txt files, and inspect web roots.</p><p>- Scope: Fixed builds include 4.7.4152.0 for .NET Framework 4.6.2 through 4.7.2, 4.8.4813.0 for 4.8, and 4.8.9366.0 for 4.8.1. Researchers also reproduced the flaw on Windows Server 2012 and 2012 R2, which have no fix after extended support ended. Exposure is not limited to custom sites, because Exchange, SharePoint, RD Web Access, WSUS, and Citrix portals invoke classic ASP.NET. ASP.NET Core and .NET 5 or later are not affected, and Microsoft&#x27;s Security Update Guide is the authoritative update path.</p><p>- Attribution: No named intrusion set has been attributed, and the observed activity appears opportunistic and comes from multiple sources. Deepwatch and other security organizations reported exploitation attempts beginning December 9, 2026. Responders saw execution validation and discovery commands, but no lateral movement, credential access, or data theft is reported. Microsoft lists the issue as not exploited and it was not in CISA KEV, while Deepwatch rates it actively exploited.</p><p>Takeaway: Verify the installed .NET Framework build, restart the server, and confirm the new build, since a pending reboot leaves vulnerable components loaded. On hosts exposed before patching, preserve IIS, HTTPERR, WAF, and EDR telemetry and correlate suspicious URIs with compiler starts and child processes. If compromise cannot be excluded, rotate application secrets, connection-string passwords, and ASP.NET machine keys after containment.</p><p>#DFIR_Radar</p><p><a href="https://www.deepwatch.com/labs/ca-26-056-active-exploitation-of-nemesiis-cve-2026-142748/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134726946554573006">View on X</a></p>]]></content:encoded>
+      <dc:creator>Deepwatch</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134726946554573006</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2134726946554573006">DFIR Radar</source>
+      <pubDate>Sun, 20 Dec 2026 19:05:40 +0000</pubDate>
+      <guid isPermaLink="false">2134726946554573006</guid>
+    </item>
     <item>
       <title>Rogue Admin Users in WordPress: How to Find, Remove &amp; Prevent Malicious Accounts</title>
       <link>https://blog.sucuri.net/2026/12/rogue-admin-users-in-wordpress-how-to-find-remove-prevent-malicious-accounts.html</link>
@@ -2387,20 +2415,6 @@ Header, path, file and hash tables plus ATT&amp;CK mappings are in the report. T
       <source url="https://x.com/DFIR_Radar/status/2131782264048546087">DFIR Radar</source>
       <pubDate>Sat, 12 Dec 2026 16:04:33 +0000</pubDate>
       <guid isPermaLink="false">2131782264048546087</guid>
-    </item>
-    <item>
-      <title>NemesIIS: Unauthenticated Remote Code Execution in ASP.NET on .NET Framework (IIS): 2026121022</title>
-      <link>https://btcirt.bt/nemesiis-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-iis-2026121022/</link>
-      <description>NemesIIS, CVE-2026-142748 (CVSS 9.8), is actively exploited and in CISA KEV: one unauthenticated request runs code in ASP.NET on IIS. Hunt w3wp.exe spawning cmd.exe or powershell.exe, then rotate machineKeys.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131736852134519113</description>
-      <content:encoded><![CDATA[<p>NemesIIS, CVE-2026-142748 (CVSS 9.8), is actively exploited and in CISA KEV: one unauthenticated request runs code in ASP.NET on IIS. Hunt w3wp.exe spawning cmd.exe or powershell.exe, then rotate machineKeys.</p><p>#DFIR_Radar</p><p><a href="https://btcirt.bt/nemesiis-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-iis-2026121022/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131736852134519113">View on X</a></p>]]></content:encoded>
-      <dc:creator>BtCIRT (Bhutan)</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131736852134519113</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131736852134519113">DFIR Radar</source>
-      <pubDate>Sat, 12 Dec 2026 13:04:06 +0000</pubDate>
-      <guid isPermaLink="false">2131736852134519113</guid>
     </item>
   </channel>
 </rss>
