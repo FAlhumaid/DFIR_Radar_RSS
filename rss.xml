@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:06:01 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 23:08:34 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Build a Targeted Timeline with Plaso</title>
+      <link>https://www.halkynconsulting.co.uk/a/2026/12/plaso-targeted-timeline/</link>
+      <description>A timestamp parsed in the wrong timezone at Plaso's log2timeline stage cannot be repaired later by changing the display timezone. The walkthrough shows how to scope evidence, export a bounded event window and reconcile it with its sources.
+
+Technical details:
+
+- Scoping: Keep the evidence copy and the analysis output in separate directories, and never write the Plaso storage file inside the evidence input tree. The documented basic invocation is log2timeline.py --storage-file /analysis/case01.plaso /evidence/case01-copy. Record filenames and hashes in case notes, but treat them as proof of what was processed, not proof that acquisition was complete. Include an ordinary administrative action near the event of interest so you have something to disprove.
+
+- Processing record: pinfo.py inspects sessions, source information, event counts and warnings, and pinfo.py -v adds processing detail. Compare those against your acquisition manifest, because a successfully created storage file does not prove every collected file was parsed correctly. A large event count is not a quality measure either, since several timestamps can describe one underlying object. Investigate each warning in context, as an unsupported format, damaged record or permission problem may explain a missing period.
+
+- Timezone: Source interpretation and output display are separate decisions, and a timestamp with an explicit offset is not the same as a local one without it. Use -z only for source values lacking timezone information, and never add -z Europe/London just because the investigation happens in Britain. The host may have run on UTC, another region or an incorrect clock, so write down the basis for any assumption. Changing the display timezone later cannot repair a timestamp parsed wrong at extraction.
+
+- Bounded export: Run psort.py -o list to see the available output modules before choosing one. Then export a half-open window with psort.py -o dynamic --output-time-zone UTC -w /analysis/case01-window.csv and the filter timestamp &gt;= DATETIME("2026-11-20T10:00:00") and timestamp &lt; DATETIME("2026-11-20T10:10:00"). Confirm the installed version's datetime handling against a known event, and keep the exact expression in your notes. Inspect events at both boundaries so an off-by-one assumption does not become a gap.
+
+- Validation: Take one event back to its source record and confirm what its timestamp means, its message and its origin. Then pick a neighbouring event that seems to support the same account and decide whether it is independent evidence or the same activity restated. A file modification time can place an object near a login without showing that the logged-in user changed it. A missing log entry may reflect retention, collection scope or a parsing failure.
+
+Takeaway: Retain the Plaso storage file, the CSV export, the exact command record and any unresolved warnings together, so another analyst can reproduce the selection and see where interpretation begins. Reconcile the export against psort's processing counters, and write down the basis for every timezone assumption. Finish with a bounded observation: which sources hold relevant events, what period they cover, and which explanation remains plausible.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134788072701108531</description>
+      <content:encoded><![CDATA[<p>A timestamp parsed in the wrong timezone at Plaso&#x27;s log2timeline stage cannot be repaired later by changing the display timezone. The walkthrough shows how to scope evidence, export a bounded event window and reconcile it with its sources.</p><p>Technical details:</p><p>- Scoping: Keep the evidence copy and the analysis output in separate directories, and never write the Plaso storage file inside the evidence input tree. The documented basic invocation is log2timeline.py --storage-file /analysis/case01.plaso /evidence/case01-copy. Record filenames and hashes in case notes, but treat them as proof of what was processed, not proof that acquisition was complete. Include an ordinary administrative action near the event of interest so you have something to disprove.</p><p>- Processing record: pinfo.py inspects sessions, source information, event counts and warnings, and pinfo.py -v adds processing detail. Compare those against your acquisition manifest, because a successfully created storage file does not prove every collected file was parsed correctly. A large event count is not a quality measure either, since several timestamps can describe one underlying object. Investigate each warning in context, as an unsupported format, damaged record or permission problem may explain a missing period.</p><p>- Timezone: Source interpretation and output display are separate decisions, and a timestamp with an explicit offset is not the same as a local one without it. Use -z only for source values lacking timezone information, and never add -z Europe/London just because the investigation happens in Britain. The host may have run on UTC, another region or an incorrect clock, so write down the basis for any assumption. Changing the display timezone later cannot repair a timestamp parsed wrong at extraction.</p><p>- Bounded export: Run psort.py -o list to see the available output modules before choosing one. Then export a half-open window with psort.py -o dynamic --output-time-zone UTC -w /analysis/case01-window.csv and the filter timestamp &gt;= DATETIME(&quot;2026-11-20T10:00:00&quot;) and timestamp &lt; DATETIME(&quot;2026-11-20T10:10:00&quot;). Confirm the installed version&#x27;s datetime handling against a known event, and keep the exact expression in your notes. Inspect events at both boundaries so an off-by-one assumption does not become a gap.</p><p>- Validation: Take one event back to its source record and confirm what its timestamp means, its message and its origin. Then pick a neighbouring event that seems to support the same account and decide whether it is independent evidence or the same activity restated. A file modification time can place an object near a login without showing that the logged-in user changed it. A missing log entry may reflect retention, collection scope or a parsing failure.</p><p>Takeaway: Retain the Plaso storage file, the CSV export, the exact command record and any unresolved warnings together, so another analyst can reproduce the selection and see where interpretation begins. Reconcile the export against psort&#x27;s processing counters, and write down the basis for every timezone assumption. Finish with a bounded observation: which sources hold relevant events, what period they cover, and which explanation remains plausible.</p><p>#DFIR_Radar</p><p><a href="https://www.halkynconsulting.co.uk/a/2026/12/plaso-targeted-timeline/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134788072701108531">View on X</a></p>]]></content:encoded>
+      <dc:creator>Halkyn Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134788072701108531</comments>
+      <category>FORENSICS</category>
+      <source url="https://x.com/DFIR_Radar/status/2134788072701108531">DFIR Radar</source>
+      <pubDate>Sun, 20 Dec 2026 23:08:34 +0000</pubDate>
+      <guid isPermaLink="false">2134788072701108531</guid>
+    </item>
     <item>
       <title>CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)</title>
       <link>https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/</link>
@@ -2411,20 +2439,6 @@ Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, th
       <source url="https://x.com/DFIR_Radar/status/2131827604332085753">DFIR Radar</source>
       <pubDate>Sat, 12 Dec 2026 19:04:43 +0000</pubDate>
       <guid isPermaLink="false">2131827604332085753</guid>
-    </item>
-    <item>
-      <title>Check-In to Compromise: Inside an AI-Assisted Criminal Operation Targeting the Hospitality Industry</title>
-      <link>https://www.cloudsek.com/blog/ai-assisted-hospitality-cyberattack-hotel-booking-payment-card-data</link>
-      <description>CloudSEK found an exposed attacker server with Strix AI tooling targeting hospitality platforms in Italy 🇮🇹 and Brazil 🇧🇷. Audit SQL Server Extended Events sessions that record card numbers in query text.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131812780324057185</description>
-      <content:encoded><![CDATA[<p>CloudSEK found an exposed attacker server with Strix AI tooling targeting hospitality platforms in Italy 🇮🇹 and Brazil 🇧🇷. Audit SQL Server Extended Events sessions that record card numbers in query text.</p><p>#DFIR_Radar</p><p><a href="https://www.cloudsek.com/blog/ai-assisted-hospitality-cyberattack-hotel-booking-payment-card-data">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131812780324057185">View on X</a></p>]]></content:encoded>
-      <dc:creator>CloudSEK</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131812780324057185</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2131812780324057185">DFIR Radar</source>
-      <pubDate>Sat, 12 Dec 2026 18:05:49 +0000</pubDate>
-      <guid isPermaLink="false">2131812780324057185</guid>
     </item>
   </channel>
 </rss>
