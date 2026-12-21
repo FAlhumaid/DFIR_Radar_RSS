@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 16:04:10 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:07:37 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access</title>
+      <link>https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access</link>
+      <description>Rapid7's review of AI-enabled ARTEX files found scripts importing targets in batches of 500 and counting credentials hourly. It hit admin interfaces, Docker, cloud and n8n secrets, with no confirmed compromise or attribution.
+
+Technical details:
+
+- Mechanism: The operator feeds targets through the Coolify script imp_coolify.py, which normalizes hosts, removes duplicates and posts scope in batches of 500 to the ARTEX API. Scripts then change PostgreSQL settings for task concurrency and worker counts to keep more work running at once. A progress script queries task status, recent findings, credentials, assets and service health, and counts credentials created in the last hour. Rapid7 reads this as a throughput pipeline, not proof that every configured worker or task actually ran.
+
+- Artifacts: The collection includes an n8n credential export with 174 records tied to 14 container identifiers, covering AI providers, Google OAuth, email, databases, GitHub and messaging. Those records carry source container identifiers, credential types, names, data and encryption-key material. A script searches task directories /opt/artex/data/tasks/772 and /opt/artex/data/tasks/1619 for Anthropic token patterns and de-duplicates matches. Rapid7 says the route into these n8n instances is not established, not a Coolify-to-n8n chain.
+
+- Detection: For cloud, correlate one principal from an unfamiliar source enumerating ListUsers, ListGroupsForUser and ListAccessKeys, then calling CreateAccessKey, UpdateLoginProfile or AttachUserPolicy. For container hosts, join reverse-proxy, endpoint and runtime logs to spot a new Docker or containerd action after an admin request. Escalate on privileged containers, host root mounts, /var/run/docker.sock mounts or host PID namespace use. Also watch Vault-style secret reads by one identity and later SaaS or AI-provider logins.
+
+- Cloud access: The files include AWS key pairs and Python scripts for IAM inventory, CloudTrail event searches and Bedrock model tests. One script lists users, access keys, groups and attached policies, then flags identities with AdministratorAccess but Rapid7 calls its output a partial permissions view. The Bedrock matrix sends minimal prompts to DeepSeek R1, Llama 3.3 70B, Mistral Pixtral Large, Claude Sonnet 5 and Amazon Nova. Rapid7 treats these as attempted checks, not proof that any call succeeded or that a model drove an intrusion.
+
+- Attribution: Rapid7 flags one operator-specific clue, a proxy-pool filter that drops China-allocated IPs using APNIC China 🇨🇳 ranges cached in cn_nets.txt. It calls this a hypothesis, not enough to identify the operator or name a state, and notes Chinese-language 🇨🇳 material is expected in a China-developed toolkit. The 310 secret candidates are unvalidated and may include truncated, revoked or placeholder values, or the operator's own keys. Rapid7 did not run captured code or authenticate with any recovered value.
+
+Takeaway: Treat a workflow-platform breach as a cross-service credential incident. Preserve application, proxy, database, runtime, host and identity logs, then disable exposed keys and revoke sessions through each owner's control plane. Record owner, service, privilege, exposure time and revocation status for each key, then review cloud, repository, vault and identity trails for new roles.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135074725722312967</description>
+      <content:encoded><![CDATA[<p>Rapid7&#x27;s review of AI-enabled ARTEX files found scripts importing targets in batches of 500 and counting credentials hourly. It hit admin interfaces, Docker, cloud and n8n secrets, with no confirmed compromise or attribution.</p><p>Technical details:</p><p>- Mechanism: The operator feeds targets through the Coolify script imp_coolify.py, which normalizes hosts, removes duplicates and posts scope in batches of 500 to the ARTEX API. Scripts then change PostgreSQL settings for task concurrency and worker counts to keep more work running at once. A progress script queries task status, recent findings, credentials, assets and service health, and counts credentials created in the last hour. Rapid7 reads this as a throughput pipeline, not proof that every configured worker or task actually ran.</p><p>- Artifacts: The collection includes an n8n credential export with 174 records tied to 14 container identifiers, covering AI providers, Google OAuth, email, databases, GitHub and messaging. Those records carry source container identifiers, credential types, names, data and encryption-key material. A script searches task directories /opt/artex/data/tasks/772 and /opt/artex/data/tasks/1619 for Anthropic token patterns and de-duplicates matches. Rapid7 says the route into these n8n instances is not established, not a Coolify-to-n8n chain.</p><p>- Detection: For cloud, correlate one principal from an unfamiliar source enumerating ListUsers, ListGroupsForUser and ListAccessKeys, then calling CreateAccessKey, UpdateLoginProfile or AttachUserPolicy. For container hosts, join reverse-proxy, endpoint and runtime logs to spot a new Docker or containerd action after an admin request. Escalate on privileged containers, host root mounts, /var/run/docker.sock mounts or host PID namespace use. Also watch Vault-style secret reads by one identity and later SaaS or AI-provider logins.</p><p>- Cloud access: The files include AWS key pairs and Python scripts for IAM inventory, CloudTrail event searches and Bedrock model tests. One script lists users, access keys, groups and attached policies, then flags identities with AdministratorAccess but Rapid7 calls its output a partial permissions view. The Bedrock matrix sends minimal prompts to DeepSeek R1, Llama 3.3 70B, Mistral Pixtral Large, Claude Sonnet 5 and Amazon Nova. Rapid7 treats these as attempted checks, not proof that any call succeeded or that a model drove an intrusion.</p><p>- Attribution: Rapid7 flags one operator-specific clue, a proxy-pool filter that drops China-allocated IPs using APNIC China 🇨🇳 ranges cached in cn_nets.txt. It calls this a hypothesis, not enough to identify the operator or name a state, and notes Chinese-language 🇨🇳 material is expected in a China-developed toolkit. The 310 secret candidates are unvalidated and may include truncated, revoked or placeholder values, or the operator&#x27;s own keys. Rapid7 did not run captured code or authenticate with any recovered value.</p><p>Takeaway: Treat a workflow-platform breach as a cross-service credential incident. Preserve application, proxy, database, runtime, host and identity logs, then disable exposed keys and revoke sessions through each owner&#x27;s control plane. Record owner, service, privilege, exposure time and revocation status for each key, then review cloud, repository, vault and identity trails for new roles.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135074725722312967">View on X</a></p>]]></content:encoded>
+      <dc:creator>Rapid7 Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135074725722312967</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2135074725722312967">DFIR Radar</source>
+      <pubDate>Mon, 21 Dec 2026 18:07:37 +0000</pubDate>
+      <guid isPermaLink="false">2135074725722312967</guid>
+    </item>
     <item>
       <title>Investigating Windows code tampering in ntdll.dll with Elastic Defend</title>
       <link>https://www.elastic.co/security-labs/blog/ntdll-code-tampering-elastic-defend</link>
@@ -2597,20 +2625,6 @@ Takeaway: removing the stitch does not evict this actor. The report says to rebu
       <source url="https://x.com/DFIR_Radar/status/2132144678770225445">DFIR Radar</source>
       <pubDate>Sun, 13 Dec 2026 16:04:40 +0000</pubDate>
       <guid isPermaLink="false">2132144678770225445</guid>
-    </item>
-    <item>
-      <title>Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts</title>
-      <link>https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html</link>
-      <description>CVE-2026-142748 (CVSS 9.8), NemesIIS in .NET Framework on IIS, is under mass exploitation, with actors stealing machine keys and dropping web shells. Patch, then rotate machineKey and hunt w3wp.exe-spawned commands.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132053769370378411</description>
-      <content:encoded><![CDATA[<p>CVE-2026-142748 (CVSS 9.8), NemesIIS in .NET Framework on IIS, is under mass exploitation, with actors stealing machine keys and dropping web shells. Patch, then rotate machineKey and hunt w3wp.exe-spawned commands.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132053769370378411">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132053769370378411</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2132053769370378411">DFIR Radar</source>
-      <pubDate>Sun, 13 Dec 2026 10:03:25 +0000</pubDate>
-      <guid isPermaLink="false">2132053769370378411</guid>
     </item>
   </channel>
 </rss>
