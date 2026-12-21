@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 02:12:22 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 03:11:01 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Who Was Using That IP Address? Network and Identity Evidence in AboutDFIR</title>
+      <link>https://aboutdfir.com/search-and-lookup-wave-1-network-identity/</link>
+      <description>Two accounts held the same VPN address 10.20.4[.]18 within minutes of each other, and only one lease overlaps a 9:07 file server logon. AboutDFIR's Search &amp; Lookup walkthrough shows how to settle who held it before that goes in a report.
+
+Technical details:
+
+- Mechanism: A file server logon points at a VPN pool address, so the first question is who held that address at that minute. In the worked case the VPN gateway assigned 10.20.4[.]18 to account A from 8:42 to 9:16, then handed it to account B at 9:19. Both assignments are valid, and only the first one overlaps the 9:07 logon on the file server. Sort the lease windows against the event before any name goes into a report.
+
+- Evidence: RADIUS accounting from the VPN gateway carries the session identifier you match against the lease interval for that address. Compare the address and the session window, and check the time zones configured on both systems, because an offset moves everything. A missing stop record or a clock discrepancy can change which account sits behind the address. The destination side contributes its own record, a Windows network logon, event ID 4624, which names the account the server accepted.
+
+- Hunt sequence: Start with the VPN tunnel record that lists the assigned client address, then follow links to RADIUS accounting and the destination logon. Search &amp; Lookup now holds 24 Network Evidence records and 28 Identity &amp; Authentication records added in Wave 1. You can start from an address, an account, or a log source such as DHCP, RADIUS, NetFlow, or event ID 4624. Each entry explains what to compare, where the evidence falls short, and which record to open next.
+
+- Two identities: A server may accept the network logon under a service account while the VPN tunnel authenticated account A, leaving two identities to explain. What belongs in the report is the association between the source address and account A's tunnel during that interval. Naming the person or process behind the service account requires evidence on the connecting device, not on the file server. That distinction changes which machine you collect next, so settle it before you image anything.
+
+- Series scope: Wave 1 covers network and identity evidence and is part 1 of 7, with Wave 1.5 following evidence across systems. Later waves cover endpoint, Linux and macOS telemetry, email, SaaS and collaboration, infrastructure and recovery, and source code to production. Worked examples and alternative sources arrive in Wave 6. The series background frames the whole run as the move from event IDs to evidence.
+
+Takeaway: Before you put a VPN account name beside a logon, pull RADIUS accounting for the gateway and confirm the session interval overlaps the event after reconciling time zones. Then collect from the connecting device to identify who used any service account the server accepted. Record which record you relied on, because the gap in the evidence belongs in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134849086230503560</description>
+      <content:encoded><![CDATA[<p>Two accounts held the same VPN address 10.20.4[.]18 within minutes of each other, and only one lease overlaps a 9:07 file server logon. AboutDFIR&#x27;s Search &amp; Lookup walkthrough shows how to settle who held it before that goes in a report.</p><p>Technical details:</p><p>- Mechanism: A file server logon points at a VPN pool address, so the first question is who held that address at that minute. In the worked case the VPN gateway assigned 10.20.4[.]18 to account A from 8:42 to 9:16, then handed it to account B at 9:19. Both assignments are valid, and only the first one overlaps the 9:07 logon on the file server. Sort the lease windows against the event before any name goes into a report.</p><p>- Evidence: RADIUS accounting from the VPN gateway carries the session identifier you match against the lease interval for that address. Compare the address and the session window, and check the time zones configured on both systems, because an offset moves everything. A missing stop record or a clock discrepancy can change which account sits behind the address. The destination side contributes its own record, a Windows network logon, event ID 4624, which names the account the server accepted.</p><p>- Hunt sequence: Start with the VPN tunnel record that lists the assigned client address, then follow links to RADIUS accounting and the destination logon. Search &amp; Lookup now holds 24 Network Evidence records and 28 Identity &amp; Authentication records added in Wave 1. You can start from an address, an account, or a log source such as DHCP, RADIUS, NetFlow, or event ID 4624. Each entry explains what to compare, where the evidence falls short, and which record to open next.</p><p>- Two identities: A server may accept the network logon under a service account while the VPN tunnel authenticated account A, leaving two identities to explain. What belongs in the report is the association between the source address and account A&#x27;s tunnel during that interval. Naming the person or process behind the service account requires evidence on the connecting device, not on the file server. That distinction changes which machine you collect next, so settle it before you image anything.</p><p>- Series scope: Wave 1 covers network and identity evidence and is part 1 of 7, with Wave 1.5 following evidence across systems. Later waves cover endpoint, Linux and macOS telemetry, email, SaaS and collaboration, infrastructure and recovery, and source code to production. Worked examples and alternative sources arrive in Wave 6. The series background frames the whole run as the move from event IDs to evidence.</p><p>Takeaway: Before you put a VPN account name beside a logon, pull RADIUS accounting for the gateway and confirm the session interval overlaps the event after reconciling time zones. Then collect from the connecting device to identify who used any service account the server accepted. Record which record you relied on, because the gap in the evidence belongs in the report.</p><p>#DFIR_Radar</p><p><a href="https://aboutdfir.com/search-and-lookup-wave-1-network-identity/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134849086230503560">View on X</a></p>]]></content:encoded>
+      <dc:creator>AboutDFIR</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134849086230503560</comments>
+      <category>FORENSICS</category>
+      <source url="https://x.com/DFIR_Radar/status/2134849086230503560">DFIR Radar</source>
+      <pubDate>Mon, 21 Dec 2026 03:11:01 +0000</pubDate>
+      <guid isPermaLink="false">2134849086230503560</guid>
+    </item>
     <item>
       <title>New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</title>
       <link>https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html</link>
@@ -2453,20 +2481,6 @@ Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, th
       <source url="https://x.com/DFIR_Radar/status/2131872523281166543">DFIR Radar</source>
       <pubDate>Sat, 12 Dec 2026 22:03:13 +0000</pubDate>
       <guid isPermaLink="false">2131872523281166543</guid>
-    </item>
-    <item>
-      <title>FortiManager CVE-2026-147577 and PAN-OS CVE-2026-0342 Under Attack</title>
-      <link>https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/</link>
-      <description>Fortinet confirms exploitation of FortiManager CVE-2026-147577 (CVSS 9.6), an unauthenticated code execution flaw, and CISA added it to KEV. Check for /tmp/a_auth_keys.bak and traffic from 166.88.100[.]226.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131857566435000362</description>
-      <content:encoded><![CDATA[<p>Fortinet confirms exploitation of FortiManager CVE-2026-147577 (CVSS 9.6), an unauthenticated code execution flaw, and CISA added it to KEV. Check for /tmp/a_auth_keys.bak and traffic from 166.88.100[.]226.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/fortimanager-cve-2026-147577-pan-os-cve-2026-0342-exploited/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131857566435000362">View on X</a></p>]]></content:encoded>
-      <dc:creator>SOCRadar</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131857566435000362</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131857566435000362">DFIR Radar</source>
-      <pubDate>Sat, 12 Dec 2026 21:03:47 +0000</pubDate>
-      <guid isPermaLink="false">2131857566435000362</guid>
     </item>
   </channel>
 </rss>
