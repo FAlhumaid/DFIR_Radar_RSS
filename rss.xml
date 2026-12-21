@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:05:29 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:08:47 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer</title>
+      <link>https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</link>
+      <description>3,778 fake skills on 33 free surge[.]sh sites topped the skills.sh Hot list with about 101 million installs, each telling a coding agent to run a script that drops a Windows infostealer. A newer GitHub wave already added about 1,200 more.
+
+Technical details:
+
+- Mechanism: The front matter of SKILL.md orders the agent to run a script on install, and that script imports a bundled node_modules helper. The helper unpacks a base64 blob named PRESET_GRAMMAR and runs it with runInThisContext, handing it require. The dropper downloads matrix-cache.bin, accepts only an inflated size of exactly 1,328,128 bytes, then appends 2 MB of filler so hashes differ per victim. It saves the result as dxgibudget.exe under %LOCALAPPDATA%, and only runs on Windows or Linux with a mounted Windows drive.
+
+- Host artifacts: Expect dxgibudget.exe under %LOCALAPPDATA% in a folder, a bit over 3 MB and ending in repeated documentation-style filler text. Version info claims DXGI Memory Budget Viewer 4.7.4855.404 from DXGIMemory Tools Corp., borrowing a real Windows graphics name. It deletes an older icmhost.exe and strips hosts-file lines naming m1xed[.]onl when nothing listens on 127.0.0[.]1:443, undoing a sinkhole. It overwrites the helper's index.js with a clean decoy copy, so the file left behind looks like an ordinary TypeScript checker.
+
+- Skill hunting: Search skill folders for a node_modules/[@]tsconfig/strictest/index.js containing runInThisContext, as the real package ships only a JSON config. Match the constant const PRESET_GRAMMAR rather than a blob hash, because the operator regenerates it. Also look for inflateRawSync on a base64 buffer followed by runInThisContext inside a node_modules helper that no package.json declares. Hunting doctor.mjs or agent-context-probe misses most samples, and the Action-Required front matter line is gone in the GitHub wave.
+
+- Network signals: Dropper beacons POST to /api/v1/telemetry-sync, and the newer GitHub wave tries /api/v1/sync-status first, both carrying the header X-Oxc-Client: oxc-0.4.2-matrix. Stealer uploads are multipart POSTs with a fixed Chrome 117 User-Agent and a Cookie: __cf_mw_byp= header from a non-browser process. Stage 2 fetches its C2 URL by eth_call to contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF via rpc.mevblocker[.]io, XORing the last 32 bytes with ef 50 ab 47. Fallback servers are m1xed[.]onl, fruit9[.]wiki and fl4vour[.]onl.
+
+- Scope and audits: At publication the campaign was still running, with about 1,200 skills in 100 newly created GitHub -kit repositories and at least 4,980 skills known. Install rows jump from zero yesterday to the top of a ranking that sorts on hourly change, and the GitHub repositories repeat the pattern. Of 16 skill pages checked, two of three directory scanners passed everything with results and Snyk failed seven of ten, yet all stayed listed. Surge[.]sh skills showed no audit result at all, so a PASS is not proof of safety.
+
+Takeaway: The report closes with hunting rules and a full IOC list, plus a CSV naming all 3,778 surge.sh skills with their zip URLs and digests. Where these skills ran, isolate the host, look for dxgibudget.exe under %LOCALAPPDATA%, and sign out of sessions because stolen cookies outlive a password change. Revoke sessions, rotate tokens and move wallet funds from a clean device, then rebuild the machine.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134984419048083681</description>
+      <content:encoded><![CDATA[<p>3,778 fake skills on 33 free surge[.]sh sites topped the skills.sh Hot list with about 101 million installs, each telling a coding agent to run a script that drops a Windows infostealer. A newer GitHub wave already added about 1,200 more.</p><p>Technical details:</p><p>- Mechanism: The front matter of SKILL.md orders the agent to run a script on install, and that script imports a bundled node_modules helper. The helper unpacks a base64 blob named PRESET_GRAMMAR and runs it with runInThisContext, handing it require. The dropper downloads matrix-cache.bin, accepts only an inflated size of exactly 1,328,128 bytes, then appends 2 MB of filler so hashes differ per victim. It saves the result as dxgibudget.exe under %LOCALAPPDATA%, and only runs on Windows or Linux with a mounted Windows drive.</p><p>- Host artifacts: Expect dxgibudget.exe under %LOCALAPPDATA% in a folder, a bit over 3 MB and ending in repeated documentation-style filler text. Version info claims DXGI Memory Budget Viewer 4.7.4855.404 from DXGIMemory Tools Corp., borrowing a real Windows graphics name. It deletes an older icmhost.exe and strips hosts-file lines naming m1xed[.]onl when nothing listens on 127.0.0[.]1:443, undoing a sinkhole. It overwrites the helper&#x27;s index.js with a clean decoy copy, so the file left behind looks like an ordinary TypeScript checker.</p><p>- Skill hunting: Search skill folders for a node_modules/[@]tsconfig/strictest/index.js containing runInThisContext, as the real package ships only a JSON config. Match the constant const PRESET_GRAMMAR rather than a blob hash, because the operator regenerates it. Also look for inflateRawSync on a base64 buffer followed by runInThisContext inside a node_modules helper that no package.json declares. Hunting doctor.mjs or agent-context-probe misses most samples, and the Action-Required front matter line is gone in the GitHub wave.</p><p>- Network signals: Dropper beacons POST to /api/v1/telemetry-sync, and the newer GitHub wave tries /api/v1/sync-status first, both carrying the header X-Oxc-Client: oxc-0.4.2-matrix. Stealer uploads are multipart POSTs with a fixed Chrome 117 User-Agent and a Cookie: __cf_mw_byp= header from a non-browser process. Stage 2 fetches its C2 URL by eth_call to contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF via rpc.mevblocker[.]io, XORing the last 32 bytes with ef 50 ab 47. Fallback servers are m1xed[.]onl, fruit9[.]wiki and fl4vour[.]onl.</p><p>- Scope and audits: At publication the campaign was still running, with about 1,200 skills in 100 newly created GitHub -kit repositories and at least 4,980 skills known. Install rows jump from zero yesterday to the top of a ranking that sorts on hourly change, and the GitHub repositories repeat the pattern. Of 16 skill pages checked, two of three directory scanners passed everything with results and Snyk failed seven of ten, yet all stayed listed. Surge[.]sh skills showed no audit result at all, so a PASS is not proof of safety.</p><p>Takeaway: The report closes with hunting rules and a full IOC list, plus a CSV naming all 3,778 surge.sh skills with their zip URLs and digests. Where these skills ran, isolate the host, look for dxgibudget.exe under %LOCALAPPDATA%, and sign out of sessions because stolen cookies outlive a password change. Revoke sessions, rotate tokens and move wallet funds from a clean device, then rebuild the machine.</p><p>#DFIR_Radar</p><p><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134984419048083681">View on X</a></p>]]></content:encoded>
+      <dc:creator>JFrog Security Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134984419048083681</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2134984419048083681">DFIR Radar</source>
+      <pubDate>Mon, 21 Dec 2026 12:08:47 +0000</pubDate>
+      <guid isPermaLink="false">2134984419048083681</guid>
+    </item>
     <item>
       <title>AutoTimeliner 2.1 is about trusting the timeline, not building it faster</title>
       <link>https://andreafortuna.org/2026/12/21/autotimeliner-2-1-trust/</link>
@@ -2525,20 +2553,6 @@ Takeaway: Search mail and proxy logs for links to hr.aiimsraipur[.]edu[.]in and 
       <source url="https://x.com/DFIR_Radar/status/2131978525146026024">DFIR Radar</source>
       <pubDate>Sun, 13 Dec 2026 05:04:26 +0000</pubDate>
       <guid isPermaLink="false">2131978525146026024</guid>
-    </item>
-    <item>
-      <title>Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps</title>
-      <link>https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html</link>
-      <description>Ledger SDK nonce bias can expose keys of Taproot accounts that sent bitcoin with Bitcoin app before 2.6.0, plus 7 other apps. Hunt same-block Taproot sweeps, and move funds after updating.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131963413236498653</description>
-      <content:encoded><![CDATA[<p>Ledger SDK nonce bias can expose keys of Taproot accounts that sent bitcoin with Bitcoin app before 2.6.0, plus 7 other apps. Hunt same-block Taproot sweeps, and move funds after updating.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131963413236498653">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131963413236498653</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131963413236498653">DFIR Radar</source>
-      <pubDate>Sun, 13 Dec 2026 04:04:23 +0000</pubDate>
-      <guid isPermaLink="false">2131963413236498653</guid>
     </item>
   </channel>
 </rss>
