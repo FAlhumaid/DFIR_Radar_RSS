@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 01:10:45 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 02:12:22 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</title>
+      <link>https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html</link>
+      <description>Elastic sinkholed three domains from SUOMIRAT's domain generation algorithm and saw beacon traffic from 170 unique IPs across 10 countries. The Rust backdoor is delivered via ClickFix on hacked WordPress sites and adds a worming module.
+
+Technical details:
+
+- Delivery: KongTuke is a traffic distribution system that has pivoted from fake browser updates to ClickFix lures on infected websites. The site compromise starts in a supply chain attack that alters JavaScript files from a trusted widget provider. If the visitor is a WordPress administrator, the attack installs a plugin named wmedia-optimizer to inject JavaScript into every visitor. That malicious plugin injects arbitrary JavaScript into every visitor, copies itself to the must-use plugin directory, and hides its presence from the site owner.
+
+- ClickFix chain: KongTuke fingerprints each visitor, then the ClickFix paste-and-run command fetches a bootstrap batch script from the /ue/c/&lt;identifier&gt; route. That script uses curl to pull a legitimate signed executable from /ue/x/&lt;identifier&gt; and the SUOMIRAT payload from /ue/b/&lt;identifier&gt;. Some implants load JavaScript from an external host, while others use a first-party path such as /asset-cache/fjs. In that case, the compromised website proxies those requests to the adversary, so the content appears to originate from the infected site.
+
+- Loader and modes: The loader DLL decrypts, decompresses, and manually maps an embedded Rust agent into memory, so the agent never touches disk as a file. A legitimately signed Embarcadero binary acts as the host executable on the victim host and runs the loader DLL. SUOMI_AGENT=1 unpacks and starts the embedded agent in the current process, while SUOMI_BROWSER=1 runs it in a suspended headless browser. With neither flag enabled, the loader enters the child-process watchdog, and SUOMI_WORKER=1 puts child processes into a task loop.
+
+- Config and artifacts: The loader reads its campaign token and C2 host from runtime environment variables before it starts any C2 communication. Without a valid configuration, it uses a domain generation algorithm to initiate command-and-control. It creates mutexes named suomi_com_guard_ and suomi_wd_guard_ prefixed to the computer name to ensure only one instance of the malware is running. The watchdog component spawns child processes and spoofs their parent, while persistence can use the Startup folder, scheduled tasks, or Group Policy.
+
+- Monitoring and worm: A Node.js monitoring component watches for NodeSnake and Interlock RAT implants linked to the Hive0163 extortion actor tracked by IBM X-Force. A dedicated operator task runs network reconnaissance and enumerates SMB-reachable hosts before staging the payload on a writable share. It then modifies existing scripts with .bat, .cmd, .ps1, .vbs, .vbe, .js, or .jse extensions to invoke the malware. Elastic saw no worm activity in its telemetry, but the feature is operator-driven and does not run automatically on infection.
+
+Action: Hunt for the suomi_com_guard_ and suomi_wd_guard_ mutexes on the host and for the /ue/c/, /ue/x/, and /ue/b/ URL paths in proxy logs before remediation. Check WordPress must-use plugins for wmedia-optimizer and review host environments for the SUOMI_AGENT, SUOMI_BROWSER, and SUOMI_WORKER variables. Elastic's December 1, 2026 sinkhole disrupted both payload delivery and existing C2 sessions.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134834327464587754</description>
+      <content:encoded><![CDATA[<p>Elastic sinkholed three domains from SUOMIRAT&#x27;s domain generation algorithm and saw beacon traffic from 170 unique IPs across 10 countries. The Rust backdoor is delivered via ClickFix on hacked WordPress sites and adds a worming module.</p><p>Technical details:</p><p>- Delivery: KongTuke is a traffic distribution system that has pivoted from fake browser updates to ClickFix lures on infected websites. The site compromise starts in a supply chain attack that alters JavaScript files from a trusted widget provider. If the visitor is a WordPress administrator, the attack installs a plugin named wmedia-optimizer to inject JavaScript into every visitor. That malicious plugin injects arbitrary JavaScript into every visitor, copies itself to the must-use plugin directory, and hides its presence from the site owner.</p><p>- ClickFix chain: KongTuke fingerprints each visitor, then the ClickFix paste-and-run command fetches a bootstrap batch script from the /ue/c/&lt;identifier&gt; route. That script uses curl to pull a legitimate signed executable from /ue/x/&lt;identifier&gt; and the SUOMIRAT payload from /ue/b/&lt;identifier&gt;. Some implants load JavaScript from an external host, while others use a first-party path such as /asset-cache/fjs. In that case, the compromised website proxies those requests to the adversary, so the content appears to originate from the infected site.</p><p>- Loader and modes: The loader DLL decrypts, decompresses, and manually maps an embedded Rust agent into memory, so the agent never touches disk as a file. A legitimately signed Embarcadero binary acts as the host executable on the victim host and runs the loader DLL. SUOMI_AGENT=1 unpacks and starts the embedded agent in the current process, while SUOMI_BROWSER=1 runs it in a suspended headless browser. With neither flag enabled, the loader enters the child-process watchdog, and SUOMI_WORKER=1 puts child processes into a task loop.</p><p>- Config and artifacts: The loader reads its campaign token and C2 host from runtime environment variables before it starts any C2 communication. Without a valid configuration, it uses a domain generation algorithm to initiate command-and-control. It creates mutexes named suomi_com_guard_ and suomi_wd_guard_ prefixed to the computer name to ensure only one instance of the malware is running. The watchdog component spawns child processes and spoofs their parent, while persistence can use the Startup folder, scheduled tasks, or Group Policy.</p><p>- Monitoring and worm: A Node.js monitoring component watches for NodeSnake and Interlock RAT implants linked to the Hive0163 extortion actor tracked by IBM X-Force. A dedicated operator task runs network reconnaissance and enumerates SMB-reachable hosts before staging the payload on a writable share. It then modifies existing scripts with .bat, .cmd, .ps1, .vbs, .vbe, .js, or .jse extensions to invoke the malware. Elastic saw no worm activity in its telemetry, but the feature is operator-driven and does not run automatically on infection.</p><p>Action: Hunt for the suomi_com_guard_ and suomi_wd_guard_ mutexes on the host and for the /ue/c/, /ue/x/, and /ue/b/ URL paths in proxy logs before remediation. Check WordPress must-use plugins for wmedia-optimizer and review host environments for the SUOMI_AGENT, SUOMI_BROWSER, and SUOMI_WORKER variables. Elastic&#x27;s December 1, 2026 sinkhole disrupted both payload delivery and existing C2 sessions.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134834327464587754">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134834327464587754</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2134834327464587754">DFIR Radar</source>
+      <pubDate>Mon, 21 Dec 2026 02:12:22 +0000</pubDate>
+      <guid isPermaLink="false">2134834327464587754</guid>
+    </item>
     <item>
       <title>Backdoored PHP Obfuscator, (Sun, Nov 29th)</title>
       <link>https://isc.sans.edu/diary/rss/33556</link>
@@ -2439,20 +2467,6 @@ Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, th
       <source url="https://x.com/DFIR_Radar/status/2131857566435000362">DFIR Radar</source>
       <pubDate>Sat, 12 Dec 2026 21:03:47 +0000</pubDate>
       <guid isPermaLink="false">2131857566435000362</guid>
-    </item>
-    <item>
-      <title>[MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS (09 décembre 2026)</title>
-      <link>https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/</link>
-      <description>NemesIIS (CVE-2026-142748) and IIS flaw CVE-2026-105519 are actively exploited against Windows IIS/ASP.NET. Patch, then rotate ASP.NET machine keys and restart, since stolen keys let attackers return after cleanup.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131842657668276287</description>
-      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748) and IIS flaw CVE-2026-105519 are actively exploited against Windows IIS/ASP.NET. Patch, then rotate ASP.NET machine keys and restart, since stolen keys let attackers return after cleanup.</p><p>#DFIR_Radar</p><p><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131842657668276287">View on X</a></p>]]></content:encoded>
-      <dc:creator>CERT-FR (ANSSI)</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131842657668276287</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131842657668276287">DFIR Radar</source>
-      <pubDate>Sat, 12 Dec 2026 20:04:32 +0000</pubDate>
-      <guid isPermaLink="false">2131842657668276287</guid>
     </item>
   </channel>
 </rss>
