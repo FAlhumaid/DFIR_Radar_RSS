@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 23:08:34 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 01:10:45 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Backdoored PHP Obfuscator, (Sun, Nov 29th)</title>
+      <link>https://isc.sans.edu/diary/rss/33556</link>
+      <description>A web-based PHP obfuscator called obfuscator[.]tools does more than obfuscate: the code it returns carries a hidden upload backdoor and posts every protected page's URL to siyahi[.]top. The original snippet still runs at the bottom, so the page looks healthy.
+
+Technical details:
+
+- Mechanism: The tool's Legacy STT option wraps submitted code in gzinflate and base64_decode called through eval, which is ordinary obfuscation on its own. The unexpected part is a second block that posts the page's full URL, built from the host and request URI, to hxxps://siyahi[.]top/ghost/ in a file_url field. The caller's own code sits at the bottom of the file and still executes, so the page renders normally. Nothing on the rendered page signals the extra outbound request.
+
+- Deobfuscation: Swap eval for print on a copy of the returned file, and the hidden layer renders without executing. The decoded block builds a form-encoded POST body and sends it to the address decoded from a hardcoded base64 string. Diffing that output against the snippet you submitted confirms tampering and recovers the callback URL. Keep the diff with the sample, because it documents exactly what the tool inserted.
+
+- Backdoor: A request carrying the mrz URL parameter triggers the added branch, which reads the address in the file parameter and writes that content to mrz.php in the same directory. A successful write prints File : mrz.php Success ! back to the caller. Ordinary visitors never trip it, and the report does not state which directory mrz.php is written to, so search broadly when hunting.
+
+- Observed abuse: The researcher's collector logged an upload request on 30/Nov/2026 at 05:03:25 UTC from 54.38.58[.]236, a known VPN endpoint. The file parameter pointed at a WordPress path, /wp-content/themes/faith-theme/languages/LEVIATHAN/haxorcgiapi/, on betelgoldap.pl and saved sitemap.php. That file was an older PHP webshell whose header credits Solevisible/Alfa-Team. No attempt to access the shell has appeared yet, which leaves time to hunt the same pattern.
+
+- Infrastructure: siyahi[.]top appears to be a compromised construction company site, though the report notes the default mailing address and boilerplate look could be a decoy meant to survive cursory inspection. Either way the host is attacker-controlled collection, so block it and alert on POSTs to the /ghost/ path. The one logged upload came from a desktop Chrome user agent, so do not rely on user agent strings alone. Include the parameter that carries the page URL in any hunt query.
+
+Takeaway: Hunt web-accessible PHP files for the mrz parameter branch and for any mrz.php left behind, then review access logs for requests carrying mrz and file= and for outbound POSTs to siyahi[.]top. The report includes the decoded payload and the observed upload request line, so match against both. Remove and replace any file that passed through obfuscator[.]tools with clean code.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134818821173309742</description>
+      <content:encoded><![CDATA[<p>A web-based PHP obfuscator called obfuscator[.]tools does more than obfuscate: the code it returns carries a hidden upload backdoor and posts every protected page&#x27;s URL to siyahi[.]top. The original snippet still runs at the bottom, so the page looks healthy.</p><p>Technical details:</p><p>- Mechanism: The tool&#x27;s Legacy STT option wraps submitted code in gzinflate and base64_decode called through eval, which is ordinary obfuscation on its own. The unexpected part is a second block that posts the page&#x27;s full URL, built from the host and request URI, to hxxps://siyahi[.]top/ghost/ in a file_url field. The caller&#x27;s own code sits at the bottom of the file and still executes, so the page renders normally. Nothing on the rendered page signals the extra outbound request.</p><p>- Deobfuscation: Swap eval for print on a copy of the returned file, and the hidden layer renders without executing. The decoded block builds a form-encoded POST body and sends it to the address decoded from a hardcoded base64 string. Diffing that output against the snippet you submitted confirms tampering and recovers the callback URL. Keep the diff with the sample, because it documents exactly what the tool inserted.</p><p>- Backdoor: A request carrying the mrz URL parameter triggers the added branch, which reads the address in the file parameter and writes that content to mrz.php in the same directory. A successful write prints File : mrz.php Success ! back to the caller. Ordinary visitors never trip it, and the report does not state which directory mrz.php is written to, so search broadly when hunting.</p><p>- Observed abuse: The researcher&#x27;s collector logged an upload request on 30/Nov/2026 at 05:03:25 UTC from 54.38.58[.]236, a known VPN endpoint. The file parameter pointed at a WordPress path, /wp-content/themes/faith-theme/languages/LEVIATHAN/haxorcgiapi/, on betelgoldap.pl and saved sitemap.php. That file was an older PHP webshell whose header credits Solevisible/Alfa-Team. No attempt to access the shell has appeared yet, which leaves time to hunt the same pattern.</p><p>- Infrastructure: siyahi[.]top appears to be a compromised construction company site, though the report notes the default mailing address and boilerplate look could be a decoy meant to survive cursory inspection. Either way the host is attacker-controlled collection, so block it and alert on POSTs to the /ghost/ path. The one logged upload came from a desktop Chrome user agent, so do not rely on user agent strings alone. Include the parameter that carries the page URL in any hunt query.</p><p>Takeaway: Hunt web-accessible PHP files for the mrz parameter branch and for any mrz.php left behind, then review access logs for requests carrying mrz and file= and for outbound POSTs to siyahi[.]top. The report includes the decoded payload and the observed upload request line, so match against both. Remove and replace any file that passed through obfuscator[.]tools with clean code.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33556">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134818821173309742">View on X</a></p>]]></content:encoded>
+      <dc:creator>SANS ISC</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2134818821173309742</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2134818821173309742">DFIR Radar</source>
+      <pubDate>Mon, 21 Dec 2026 01:10:45 +0000</pubDate>
+      <guid isPermaLink="false">2134818821173309742</guid>
+    </item>
     <item>
       <title>Build a Targeted Timeline with Plaso</title>
       <link>https://www.halkynconsulting.co.uk/a/2026/12/plaso-targeted-timeline/</link>
@@ -2425,20 +2453,6 @@ Takeaway: capture a w3wp.exe memory image BEFORE recycling application pools, th
       <source url="https://x.com/DFIR_Radar/status/2131842657668276287">DFIR Radar</source>
       <pubDate>Sat, 12 Dec 2026 20:04:32 +0000</pubDate>
       <guid isPermaLink="false">2131842657668276287</guid>
-    </item>
-    <item>
-      <title>Testing ubiquitous binary formats, Part 1: zlib(s)</title>
-      <link>https://projectzero.google/2026/12/ubiquitous-binary-zlib.html</link>
-      <description>Project Zero found CVE-2026-28920, an apple-zlib uninitialized heap read reachable via Safari WebSocket permessage-deflate, unstopped by MIE. Update to 26.5; inspect WebSocket traffic for 32768-distance back-references.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2131827604332085753</description>
-      <content:encoded><![CDATA[<p>Project Zero found CVE-2026-28920, an apple-zlib uninitialized heap read reachable via Safari WebSocket permessage-deflate, unstopped by MIE. Update to 26.5; inspect WebSocket traffic for 32768-distance back-references.</p><p>#DFIR_Radar</p><p><a href="https://projectzero.google/2026/12/ubiquitous-binary-zlib.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2131827604332085753">View on X</a></p>]]></content:encoded>
-      <dc:creator>Google Project Zero</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2131827604332085753</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2131827604332085753">DFIR Radar</source>
-      <pubDate>Sat, 12 Dec 2026 19:04:43 +0000</pubDate>
-      <guid isPermaLink="false">2131827604332085753</guid>
     </item>
   </channel>
 </rss>
