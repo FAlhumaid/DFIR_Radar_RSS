@@ -5,8 +5,38 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 19:02:29 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:02:11 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Threat Hunters Notebook: How ‘Stack Strings’ Work</title>
+      <link>https://www.reversinglabs.com/blog/threat-hunters-notebook-how-stack-strings-work</link>
+      <description>ValleyRAT hides its URL fragments as stack strings, building names like "VirtualAlloc" byte by byte with 0xc6 and 0xc7 mov-immediate opcodes, so the plain text exists only in memory. Static string extraction comes back empty.
+
+Technical details:
+
+- Stack strings split a string into single-character immediate moves written to individual stack offsets from ebp, so the null-terminated result materializes only at runtime. In the report's worked example, mov byte ptr [ebp-disp], 0x56 assembles to 0xc6 (mov r/m8, imm8), ModR/M byte 0x45, and an 8-bit signed displacement 0x8c, moving the ASCII "V" straight from the instruction, with nothing readable in the opcode bytes or the disassembly.
+
+- The obfuscation layers change how those bytes look without changing the mechanic. Instruction order can be scrambled because only the byte and its stack slot matter, 32-bit displacements appear where the ModR/M bits flip the displacement width, immediates become 4-byte doublewords, and wide strings store two bytes per character. The report demonstrates the reordered "VirtualAlloc" build in x64dbg and shows the decoded result printed to stdout, and shows how emitting variants of the mov via a disassembler's Python API reveals the encoding shifts.
+
+- The in-the-wild example is ValleyRAT (sample 0211c040edcbe0bfcc4b021e1a6304c359e46540e2a1ca53e6a30f6e3ed2d52a), which stores wide strings in doubleword immediate operands with 8-bit displacements. The fragments include "." and "/" characters, a strong tell for URL construction. A decompiler view in Binary Ninja reconstructs the whole string from HLIL, and the capa report entry points to the exact function where the routine sits.
+
+- Framing follows the report: stack strings are MBC B0032.017 and MITRE ATT&amp;CK T1027, executable code obfuscation used for anti-static analysis under defense evasion.
+
+- Triage stack the report lays out: push samples through capa and FLOSS to flag suspicious basic blocks, use decompiler intermediate language to rebuild fragmented strings, and build YARA rules around the 0xc6 and 0xc7 immediate-to-memory mov variants seen in these routines.
+
+- Because the characters must resolve into a contiguous plain-text string in memory before the API call can use it, static triage should be paired with runtime memory scanning during sandbox detonation or debugging. Separately, ReversingLabs reports identifying a Python attack script tied to the recent Node.js V8 JSON.parse remote code execution vulnerability.
+
+Action: When static strings come back thin on a Windows PE, detonate it, dump memory, and look for the contiguous buffer behind the API call rather than trusting a clean-looking file. Tune YARA to the 0xc6 and 0xc7 immediate-to-memory mov patterns and confirm candidates with capa or FLOSS before closing the case.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135465942263972320</description>
+      <content:encoded><![CDATA[<p>ValleyRAT hides its URL fragments as stack strings, building names like &quot;VirtualAlloc&quot; byte by byte with 0xc6 and 0xc7 mov-immediate opcodes, so the plain text exists only in memory. Static string extraction comes back empty.</p><p>Technical details:</p><p>- Stack strings split a string into single-character immediate moves written to individual stack offsets from ebp, so the null-terminated result materializes only at runtime. In the report&#x27;s worked example, mov byte ptr [ebp-disp], 0x56 assembles to 0xc6 (mov r/m8, imm8), ModR/M byte 0x45, and an 8-bit signed displacement 0x8c, moving the ASCII &quot;V&quot; straight from the instruction, with nothing readable in the opcode bytes or the disassembly.</p><p>- The obfuscation layers change how those bytes look without changing the mechanic. Instruction order can be scrambled because only the byte and its stack slot matter, 32-bit displacements appear where the ModR/M bits flip the displacement width, immediates become 4-byte doublewords, and wide strings store two bytes per character. The report demonstrates the reordered &quot;VirtualAlloc&quot; build in x64dbg and shows the decoded result printed to stdout, and shows how emitting variants of the mov via a disassembler&#x27;s Python API reveals the encoding shifts.</p><p>- The in-the-wild example is ValleyRAT (sample 0211c040edcbe0bfcc4b021e1a6304c359e46540e2a1ca53e6a30f6e3ed2d52a), which stores wide strings in doubleword immediate operands with 8-bit displacements. The fragments include &quot;.&quot; and &quot;/&quot; characters, a strong tell for URL construction. A decompiler view in Binary Ninja reconstructs the whole string from HLIL, and the capa report entry points to the exact function where the routine sits.</p><p>- Framing follows the report: stack strings are MBC B0032.017 and MITRE ATT&amp;CK T1027, executable code obfuscation used for anti-static analysis under defense evasion.</p><p>- Triage stack the report lays out: push samples through capa and FLOSS to flag suspicious basic blocks, use decompiler intermediate language to rebuild fragmented strings, and build YARA rules around the 0xc6 and 0xc7 immediate-to-memory mov variants seen in these routines.</p><p>- Because the characters must resolve into a contiguous plain-text string in memory before the API call can use it, static triage should be paired with runtime memory scanning during sandbox detonation or debugging. Separately, ReversingLabs reports identifying a Python attack script tied to the recent Node.js V8 JSON.parse remote code execution vulnerability.</p><p>Action: When static strings come back thin on a Windows PE, detonate it, dump memory, and look for the contiguous buffer behind the API call rather than trusting a clean-looking file. Tune YARA to the 0xc6 and 0xc7 immediate-to-memory mov patterns and confirm candidates with capa or FLOSS before closing the case.</p><p>#DFIR_Radar</p><p><a href="https://www.reversinglabs.com/blog/threat-hunters-notebook-how-stack-strings-work">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135465942263972320">View on X</a></p>]]></content:encoded>
+      <dc:creator>ReversingLabs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135465942263972320</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2135465942263972320">DFIR Radar</source>
+      <pubDate>Tue, 22 Dec 2026 20:02:11 +0000</pubDate>
+      <guid isPermaLink="false">2135465942263972320</guid>
+    </item>
     <item>
       <title>Lessons from the front lines: Defending against AI-powered cyber attacks</title>
       <link>https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/</link>
@@ -2637,20 +2667,6 @@ Takeaway: Treat any internet-reachable Vite dev server as potentially compromise
       <source url="https://x.com/DFIR_Radar/status/2132658100016431579">DFIR Radar</source>
       <pubDate>Tue, 15 Dec 2026 02:04:49 +0000</pubDate>
       <guid isPermaLink="false">2132658100016431579</guid>
-    </item>
-    <item>
-      <title>Hackers poison Popup Maker plugin feed to backdoor WordPress websites</title>
-      <link>https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</link>
-      <description>Poisoned Popup Maker notice feed ran JavaScript in admin sessions, installing rogue plugin WP Uploads Manager via wpopupmakerr[.]com. Updating to 1.25.0 doesn't clean up: hunt that plugin and hidden admins.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132643111129977017</description>
-      <content:encoded><![CDATA[<p>Poisoned Popup Maker notice feed ran JavaScript in admin sessions, installing rogue plugin WP Uploads Manager via wpopupmakerr[.]com. Updating to 1.25.0 doesn&#x27;t clean up: hunt that plugin and hidden admins.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132643111129977017">View on X</a></p>]]></content:encoded>
-      <dc:creator>Bleeping Computer</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132643111129977017</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2132643111129977017">DFIR Radar</source>
-      <pubDate>Tue, 15 Dec 2026 01:05:15 +0000</pubDate>
-      <guid isPermaLink="false">2132643111129977017</guid>
     </item>
   </channel>
 </rss>
