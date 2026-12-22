@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 21:03:13 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:01:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ivanti ITSM cloud incident: Entra app access via shared secrets</title>
+      <link>https://expel.com/blog/ivanti-itsm-incident-entra-app-access/</link>
+      <description>Ivanti says a database of credentials shared with its cloud ITSM was accessed, and those client secrets signed in to customer Microsoft Entra apps with no interactive login and no MFA.
+
+Technical details:
+
+- Attack path: existing application credentials such as client secrets shared with Ivanti ITSM signed in to the Microsoft Entra apps tied to Ivanti integrations as app-only tokens. Ivanti confirmed the credential database was accessed and suspended access to all cloud ITSM environments. First activity was December 17, 2026 in one environment and December 20, 2026 in others. Ivanti attributes the activity to automated AI-driven tooling including ARTEX, and Microsoft Threat Intelligence attributes it to Storm-3429.
+
+- Expel's tenant timeline, all UTC on December 20, 2026. Between 01:36 and 01:41, service principal sign-ins from Tencent Cloud addresses, and in one investigation other attacker addresses tried invalid secrets in the same second. Between 01:53 and 01:55, about 17 minutes after sign-in, the same two Graph requests appeared across three investigations: GET /v1.0/organization?$select=id,displayName,verifiedDomains,countryLetterCode,createdDateTime and GET /v1.0/users?top=1&amp;count=true. Where response codes were logged, both succeeded.
+
+- Mailbox harvest between 18:21 and 18:27 from 101.32.207[.]229. One investigation logged 11 searches and 53 message reads that all returned HTTP 200, with 25 further requests refused HTTP 403. The search string was ?search="password" OR "secret" OR vpn OR sql OR "connection string" OR "api key" OR "passwd"&amp;top=10&amp;select=subject,from,receivedDateTime,body, followed by GET /v1.0/users/{mailbox}/messages/{message-id}?select=subject,from,receivedDateTime,body. Targets included mailboxes named service desk and certificates with production, staging, and test (UAT) variants. Where mailbox visibility existed the access was read-only: no sending, deleting, or mailbox rules.
+
+- User agent python-requests/2.31.0 showed up in three investigations, though Ivanti notes it is common and not an indicator on its own. Expel saw 11 of the 24 IP addresses Ivanti published in customer environments, and Defender XDR sweeps found follow-on Graph activity in five organizations that already had incidents. In Expel's own investigations it saw 43.132.115[.]221, 43.132.131[.]52, 43.132.193[.]105, 43.154.207[.]124, 43.162.132[.]81, 43.162.133[.]89, 43.162.217[.]241, 101.32.72[.]225, 101.32.76[.]2 and 119.28.10[.]96, and the remaining lists are in the report.
+
+- Visibility gap and blocking caution: where Microsoft Graph activity logs were not enabled, post-sign-in activity could not be seen, and Exchange audit records show Microsoft front-end IPs rather than the attacker's. Two addresses on Ivanti's list, 20.190.144[.]170 and 40.126.35[.]153, are registered to Microsoft, so treat them as context only and do not block them. An IP match alone does not confirm compromise, and Ivanti warns the actor may move to other regions.
+
+Action: Rotate secrets, API keys, and service account credentials shared with Ivanti, prioritizing email and identity integrations, and limit app permissions to what each integration needs (Nomios flags Mail.ReadWrite, Mail.Send, User.Read.All, and Directory.Read.All). Then hunt AADServicePrincipalSignInLogs from December 17, 2026 against 30+ days of baseline for successful sign-ins from new IPs or shortly after failures, correlated with MicrosoftGraphActivityLogs, and turn both logs on if they are off. Full IOC lists are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135496093064384844</description>
+      <content:encoded><![CDATA[<p>Ivanti says a database of credentials shared with its cloud ITSM was accessed, and those client secrets signed in to customer Microsoft Entra apps with no interactive login and no MFA.</p><p>Technical details:</p><p>- Attack path: existing application credentials such as client secrets shared with Ivanti ITSM signed in to the Microsoft Entra apps tied to Ivanti integrations as app-only tokens. Ivanti confirmed the credential database was accessed and suspended access to all cloud ITSM environments. First activity was December 17, 2026 in one environment and December 20, 2026 in others. Ivanti attributes the activity to automated AI-driven tooling including ARTEX, and Microsoft Threat Intelligence attributes it to Storm-3429.</p><p>- Expel&#x27;s tenant timeline, all UTC on December 20, 2026. Between 01:36 and 01:41, service principal sign-ins from Tencent Cloud addresses, and in one investigation other attacker addresses tried invalid secrets in the same second. Between 01:53 and 01:55, about 17 minutes after sign-in, the same two Graph requests appeared across three investigations: GET /v1.0/organization?$select=id,displayName,verifiedDomains,countryLetterCode,createdDateTime and GET /v1.0/users?top=1&amp;count=true. Where response codes were logged, both succeeded.</p><p>- Mailbox harvest between 18:21 and 18:27 from 101.32.207[.]229. One investigation logged 11 searches and 53 message reads that all returned HTTP 200, with 25 further requests refused HTTP 403. The search string was ?search=&quot;password&quot; OR &quot;secret&quot; OR vpn OR sql OR &quot;connection string&quot; OR &quot;api key&quot; OR &quot;passwd&quot;&amp;top=10&amp;select=subject,from,receivedDateTime,body, followed by GET /v1.0/users/{mailbox}/messages/{message-id}?select=subject,from,receivedDateTime,body. Targets included mailboxes named service desk and certificates with production, staging, and test (UAT) variants. Where mailbox visibility existed the access was read-only: no sending, deleting, or mailbox rules.</p><p>- User agent python-requests/2.31.0 showed up in three investigations, though Ivanti notes it is common and not an indicator on its own. Expel saw 11 of the 24 IP addresses Ivanti published in customer environments, and Defender XDR sweeps found follow-on Graph activity in five organizations that already had incidents. In Expel&#x27;s own investigations it saw 43.132.115[.]221, 43.132.131[.]52, 43.132.193[.]105, 43.154.207[.]124, 43.162.132[.]81, 43.162.133[.]89, 43.162.217[.]241, 101.32.72[.]225, 101.32.76[.]2 and 119.28.10[.]96, and the remaining lists are in the report.</p><p>- Visibility gap and blocking caution: where Microsoft Graph activity logs were not enabled, post-sign-in activity could not be seen, and Exchange audit records show Microsoft front-end IPs rather than the attacker&#x27;s. Two addresses on Ivanti&#x27;s list, 20.190.144[.]170 and 40.126.35[.]153, are registered to Microsoft, so treat them as context only and do not block them. An IP match alone does not confirm compromise, and Ivanti warns the actor may move to other regions.</p><p>Action: Rotate secrets, API keys, and service account credentials shared with Ivanti, prioritizing email and identity integrations, and limit app permissions to what each integration needs (Nomios flags Mail.ReadWrite, Mail.Send, User.Read.All, and Directory.Read.All). Then hunt AADServicePrincipalSignInLogs from December 17, 2026 against 30+ days of baseline for successful sign-ins from new IPs or shortly after failures, correlated with MicrosoftGraphActivityLogs, and turn both logs on if they are off. Full IOC lists are in the report.</p><p>#DFIR_Radar</p><p><a href="https://expel.com/blog/ivanti-itsm-incident-entra-app-access/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135496093064384844">View on X</a></p>]]></content:encoded>
+      <dc:creator>Expel</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135496093064384844</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2135496093064384844">DFIR Radar</source>
+      <pubDate>Tue, 22 Dec 2026 22:01:59 +0000</pubDate>
+      <guid isPermaLink="false">2135496093064384844</guid>
+    </item>
     <item>
       <title>Analysis of a proprietary mesh network protocol</title>
       <link>http://blog.quarkslab.com/analysis-of-a-proprietary-mesh-network-protocol.html</link>
@@ -2655,20 +2683,6 @@ Takeaway: upgrade to 0.1.10 or later. If you can't yet, set PYTHONSAFEPATH=1 in 
       <source url="https://x.com/DFIR_Radar/status/2132688009833128314">DFIR Radar</source>
       <pubDate>Tue, 15 Dec 2026 04:03:40 +0000</pubDate>
       <guid isPermaLink="false">2132688009833128314</guid>
-    </item>
-    <item>
-      <title>Introducing Kangal: Open source macOS forensics for incident response and threat hunting</title>
-      <link>https://securitylabs.datadoghq.com/articles/introducing-kangal-open-source-macos-forensics/</link>
-      <description>Datadog open-sourced Kangal, a macOS collector with 49 modules that writes JSONL. Run its triage group for persistence, browsing history, and network connections in about 25 seconds.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132673012394762249</description>
-      <content:encoded><![CDATA[<p>Datadog open-sourced Kangal, a macOS collector with 49 modules that writes JSONL. Run its triage group for persistence, browsing history, and network connections in about 25 seconds.</p><p>#DFIR_Radar</p><p><a href="https://securitylabs.datadoghq.com/articles/introducing-kangal-open-source-macos-forensics/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132673012394762249">View on X</a></p>]]></content:encoded>
-      <dc:creator>Datadog Security Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132673012394762249</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2132673012394762249">DFIR Radar</source>
-      <pubDate>Tue, 15 Dec 2026 03:04:04 +0000</pubDate>
-      <guid isPermaLink="false">2132673012394762249</guid>
     </item>
   </channel>
 </rss>
