@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 03:05:37 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 04:08:26 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>“Critical” for Three Consecutive Months Since PHP2Shell: Summary of 5 Critical Vulnerabilities in the December 17, 2026 PHP Security Release</title>
+      <link>https://asec.ahnlab.com/en/97277/</link>
+      <description>PHP pushed 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on December 17, 2026, fixing 15 CVEs including five Critical at CVSS 4.0 9.2 to 9.3. Public proof-of-concept code landed that day, but no in-the-wild exploitation was confirmed by December 17.
+
+Technical details:
+
+- Mechanism: CVE-2026-151070 breaks SQL escaping when the MySQL connection character set is gb18030. An attacker sends an incomplete gb18030 first byte followed by a quote, PHP adds a backslash that MySQL reads as part of a character, and the quote closes the string. This affects mysqli_real_escape_string(), PDO::quote() and default PDO emulated prepares, while server-side prepare is not affected. No login is needed, so check this configuration first and review SQL errors involving quotes alongside web access logs.
+
+- Mod_php flaws: CVE-2026-151113 is a use-after-free triggered when a malformed multipart upload makes Apache internally redirect to a PHP ErrorDocument 400 and the error request finishes first. CVE-2026-150630 occurs when a script loaded by virtual() or SSI stops on a fatal error or disconnect and PHP resumes without cleaning its state. Both affect mod_php only, not PHP-FPM. Check ErrorDocument settings, virtual() and SSI use, and watch for repeated worker crashes with 400 responses, unexpected web server processes, and upload folder growth.
+
+- Command injection: CVE-2026-128988 bypasses shell escaping when PHP or the shell uses GBK, GB18030, Big5, Shift_JIS or Windows code pages 932, 936, 949 or 950. A pipe can hide in a second byte and pass unchecked, and PHP and the shell can split bytes differently. The report points to user input reaching the fifth argument of mail() or code that executes an escaped shell command. Review LANG, LC_CTYPE, LC_ALL, setlocale() and mail.force_extra_parameters, and note that no known path exists when both PHP and the shell use C or UTF-8.
+
+- Shared JIT memory: CVE-2026-150691 leaves stale JIT analysis in OPcache shared memory when a worker dies mid-compile, and other workers later reuse it. Trigger paths include a threaded Apache process dying on one task, PHP-FPM request_terminate_timeout, and out-of-memory kills. JIT is off by default and a single process is not affected, but tests showed memory exposure. Disable it with opcache.jit=disable or opcache.jit_buffer_size=0, then restart PHP, not just opcache_reset(), especially with preloading, and restart PHP again if workers crash repeatedly.
+
+- Scope and PoC: All five are remote but need specific non-default settings or application structure. PHP traced CVE-2026-151070 back to 5.6.0, CVE-2026-128988 to 5.2.6, CVE-2026-151113 to 4.4.1/5.0.5 and CVE-2026-150630 to 4.3.4, so end-of-life builds remain vulnerable. As of December 17, 2026, none were in CISA KEV and no exploitation was confirmed, but public proof-of-concept code hit GitHub that day. Red Hat rated all five Important under CVSS 3.1, while Aikido rated CVE-2026-151070 highest, and the PoCs target sample apps.
+
+Takeaway: Patch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1, then restart Apache and PHP-FPM and rebuild PHP container images, because swapped packages alone leave old code in memory. If you cannot patch today, move MySQL connections off gb18030, set ErrorDocument 400 and 500 to default, and disable OPcache JIT. Also set PHP and shell locales to C or UTF-8, check Korean, Chinese 🇨🇳 and Japanese 🇯🇵 Windows code pages, and plan the PHP 8.2 migration before support ends on December 31, 2026.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135225924224471351</description>
+      <content:encoded><![CDATA[<p>PHP pushed 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on December 17, 2026, fixing 15 CVEs including five Critical at CVSS 4.0 9.2 to 9.3. Public proof-of-concept code landed that day, but no in-the-wild exploitation was confirmed by December 17.</p><p>Technical details:</p><p>- Mechanism: CVE-2026-151070 breaks SQL escaping when the MySQL connection character set is gb18030. An attacker sends an incomplete gb18030 first byte followed by a quote, PHP adds a backslash that MySQL reads as part of a character, and the quote closes the string. This affects mysqli_real_escape_string(), PDO::quote() and default PDO emulated prepares, while server-side prepare is not affected. No login is needed, so check this configuration first and review SQL errors involving quotes alongside web access logs.</p><p>- Mod_php flaws: CVE-2026-151113 is a use-after-free triggered when a malformed multipart upload makes Apache internally redirect to a PHP ErrorDocument 400 and the error request finishes first. CVE-2026-150630 occurs when a script loaded by virtual() or SSI stops on a fatal error or disconnect and PHP resumes without cleaning its state. Both affect mod_php only, not PHP-FPM. Check ErrorDocument settings, virtual() and SSI use, and watch for repeated worker crashes with 400 responses, unexpected web server processes, and upload folder growth.</p><p>- Command injection: CVE-2026-128988 bypasses shell escaping when PHP or the shell uses GBK, GB18030, Big5, Shift_JIS or Windows code pages 932, 936, 949 or 950. A pipe can hide in a second byte and pass unchecked, and PHP and the shell can split bytes differently. The report points to user input reaching the fifth argument of mail() or code that executes an escaped shell command. Review LANG, LC_CTYPE, LC_ALL, setlocale() and mail.force_extra_parameters, and note that no known path exists when both PHP and the shell use C or UTF-8.</p><p>- Shared JIT memory: CVE-2026-150691 leaves stale JIT analysis in OPcache shared memory when a worker dies mid-compile, and other workers later reuse it. Trigger paths include a threaded Apache process dying on one task, PHP-FPM request_terminate_timeout, and out-of-memory kills. JIT is off by default and a single process is not affected, but tests showed memory exposure. Disable it with opcache.jit=disable or opcache.jit_buffer_size=0, then restart PHP, not just opcache_reset(), especially with preloading, and restart PHP again if workers crash repeatedly.</p><p>- Scope and PoC: All five are remote but need specific non-default settings or application structure. PHP traced CVE-2026-151070 back to 5.6.0, CVE-2026-128988 to 5.2.6, CVE-2026-151113 to 4.4.1/5.0.5 and CVE-2026-150630 to 4.3.4, so end-of-life builds remain vulnerable. As of December 17, 2026, none were in CISA KEV and no exploitation was confirmed, but public proof-of-concept code hit GitHub that day. Red Hat rated all five Important under CVSS 3.1, while Aikido rated CVE-2026-151070 highest, and the PoCs target sample apps.</p><p>Takeaway: Patch to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1, then restart Apache and PHP-FPM and rebuild PHP container images, because swapped packages alone leave old code in memory. If you cannot patch today, move MySQL connections off gb18030, set ErrorDocument 400 and 500 to default, and disable OPcache JIT. Also set PHP and shell locales to C or UTF-8, check Korean, Chinese 🇨🇳 and Japanese 🇯🇵 Windows code pages, and plan the PHP 8.2 migration before support ends on December 31, 2026.</p><p>#DFIR_Radar</p><p><a href="https://asec.ahnlab.com/en/97277/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135225924224471351">View on X</a></p>]]></content:encoded>
+      <dc:creator>AhnLab ASEC</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135225924224471351</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2135225924224471351">DFIR Radar</source>
+      <pubDate>Tue, 22 Dec 2026 04:08:26 +0000</pubDate>
+      <guid isPermaLink="false">2135225924224471351</guid>
+    </item>
     <item>
       <title>Attacks Using AI Agents to Exploit a .NET Framework Vulnerability (CVE-2026-142748)</title>
       <link>https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html</link>
@@ -2631,20 +2659,6 @@ Takeaway: for a name like svchost, pull the code points, not the rendered text, 
       <source url="https://x.com/DFIR_Radar/status/2132400877927383113">DFIR Radar</source>
       <pubDate>Mon, 14 Dec 2026 09:02:42 +0000</pubDate>
       <guid isPermaLink="false">2132400877927383113</guid>
-    </item>
-    <item>
-      <title>Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure</title>
-      <link>https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html</link>
-      <description>JPCERT/CC finds agentic offensive framework servers, including ARTEX, go inactive within two to three days. Hunt for Interactsh and sslip[.]io wildcard DNS; the report appendix lists example IPs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132386648629362960</description>
-      <content:encoded><![CDATA[<p>JPCERT/CC finds agentic offensive framework servers, including ARTEX, go inactive within two to three days. Hunt for Interactsh and sslip[.]io wildcard DNS; the report appendix lists example IPs.</p><p>#DFIR_Radar</p><p><a href="https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132386648629362960">View on X</a></p>]]></content:encoded>
-      <dc:creator>JPCERT/CC Eyes</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132386648629362960</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2132386648629362960">DFIR Radar</source>
-      <pubDate>Mon, 14 Dec 2026 08:06:10 +0000</pubDate>
-      <guid isPermaLink="false">2132386648629362960</guid>
     </item>
   </channel>
 </rss>
