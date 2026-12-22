@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:08:29 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:04:04 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)</title>
+      <link>https://isc.sans.edu/diary/rss/33644</link>
+      <description>A SANS ISC honeypot script found 184 identical React2Shell POSTs over 22 days, whose full body hid a reverse shell to 91.92.40[.]12 on TCP 12323. Never truncate request bodies.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135315421741916541</description>
+      <content:encoded><![CDATA[<p>A SANS ISC honeypot script found 184 identical React2Shell POSTs over 22 days, whose full body hid a reverse shell to 91.92.40[.]12 on TCP 12323. Never truncate request bodies.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33644">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135315421741916541">View on X</a></p>]]></content:encoded>
+      <dc:creator>SANS ISC</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135315421741916541</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2135315421741916541">DFIR Radar</source>
+      <pubDate>Tue, 22 Dec 2026 10:04:04 +0000</pubDate>
+      <guid isPermaLink="false">2135315421741916541</guid>
+    </item>
     <item>
       <title>1.1.1.1 Leaves Belgium: What About Your IoT Devices?, (Tue, Dec 22nd)</title>
       <link>https://isc.sans.edu/diary/rss/33648</link>
@@ -2627,34 +2641,6 @@ If you find a hit, a password reset alone is not enough. The report says unrevok
       <source url="https://x.com/DFIR_Radar/status/2132491636731236704">DFIR Radar</source>
       <pubDate>Mon, 14 Dec 2026 15:03:21 +0000</pubDate>
       <guid isPermaLink="false">2132491636731236704</guid>
-    </item>
-    <item>
-      <title>Detecting SilabRAT / SnappyClient C2 Traffic</title>
-      <link>https://www.netresec.com/?page=Blog&amp;month=2026-12&amp;post=Detecting-SilabRAT-SnappyClient-C2-Traffic</link>
-      <description>SnappyClient (tracked by Group-IB as SilabRAT) talks to its C2 over a custom TCP protocol, not HTTP or HTTPS. In a sandbox run of a fresh sample, the IDS alerts fired only on the loader's .cc DNS query and never on the RAT's own C2 traffic.
-
-SilabRAT has been sold on dark web forums since September 2025, and many AV vendors track it as SnappyClient. The name comes from its use of snappy compression, as documented by Zscaler. It is often delivered by HijackLoader (GhostPulse), and Zscaler notes possible links between the two developers.
-
-- Protocol shape: most of the traffic is encrypted, but the structure is visible. The first server TCP segment is 48 bytes (ChaCha20-Poly1305 key 32 bytes, nonce 12 bytes, session ID 4 bytes). The first client segment is 48 bytes (encrypted session key), and the second client segment is 38 bytes (encrypted command). Later client segments over 38 bytes start with a 2-byte little-endian payload length and a 1-byte output flag (0x00 or 0x01), then the encrypted message.
-
-- Ports: the control protocol often runs on TCP 80 or 3333. A similar protocol carries data sessions, typically on TCP 443 or 3334. Expect a control session first, then a data session to the same C2 server.
-
-- Case study: MD5 34147fb5b5fcd4b8e12a8b137afad6ab, named updater.exe or setup_version_12.9.02.exe, signed 2026-12-02 18:14:00 UTC and first submitted to VirusTotal 18:51:42 UTC. The loader contacts 2.26.134[.]3:443 (unostroagesdeel[.]cc), a domain used since early November 2026 to deliver PureRAT, BlueLoader, Hermes RAT and SnappyClient. The implant then connects to 146.70.121[.]41:3333. VirusTotal's two IDS alerts fired on the .cc DNS lookup only.
-
-- Why signatures miss it: the fixed header sizes and predictable message lengths can support IDS rules, but those rules risk false positives in production, which likely explains the gap. The report instead uses statistical protocol identification, with a model built from 134 C2 sessions and none of the sessions shown in the post. It alerted on the sandbox C2 session to 146.70.121[.]41:3333 and on the follow-on data sessions to port 3334 on the same server.
-
-- Infrastructure with last-seen dates (full list in the report): loader hosts unostroagesdeel[.]cc, tom.maazahmed[.]com, zorvix[.]cc and 188.114.96[.]3:443. SnappyClient C2 on 146.70.121[.]41, 5.231.240[.]40, 185.7.214[.]150 and new-zone[.]club, each on ports 3333 and 3334. The latest sightings are 2026-12-14.
-
-Takeaway: do not rely on DNS or domain alerts alone for this family. Hunt flow records and PCAPs for non-HTTP sessions on 3333 or 80 that open with a 48-byte server segment, a 48-byte client reply and a 38-byte client segment, then look for 16-bit little-endian length plus 0x00/0x01 flag headers; data sessions on 3334 or 443 use a similar protocol. Pivot from any hit to the loader hosts, and sweep historical logs for the listed C2 IPs and domains. Keep full packet capture where you can, since the header fields are only visible there. The IOC list with last-seen dates and the sandbox PCAP references are in the report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132476513840664688</description>
-      <content:encoded><![CDATA[<p>SnappyClient (tracked by Group-IB as SilabRAT) talks to its C2 over a custom TCP protocol, not HTTP or HTTPS. In a sandbox run of a fresh sample, the IDS alerts fired only on the loader&#x27;s .cc DNS query and never on the RAT&#x27;s own C2 traffic.</p><p>SilabRAT has been sold on dark web forums since September 2025, and many AV vendors track it as SnappyClient. The name comes from its use of snappy compression, as documented by Zscaler. It is often delivered by HijackLoader (GhostPulse), and Zscaler notes possible links between the two developers.</p><p>- Protocol shape: most of the traffic is encrypted, but the structure is visible. The first server TCP segment is 48 bytes (ChaCha20-Poly1305 key 32 bytes, nonce 12 bytes, session ID 4 bytes). The first client segment is 48 bytes (encrypted session key), and the second client segment is 38 bytes (encrypted command). Later client segments over 38 bytes start with a 2-byte little-endian payload length and a 1-byte output flag (0x00 or 0x01), then the encrypted message.</p><p>- Ports: the control protocol often runs on TCP 80 or 3333. A similar protocol carries data sessions, typically on TCP 443 or 3334. Expect a control session first, then a data session to the same C2 server.</p><p>- Case study: MD5 34147fb5b5fcd4b8e12a8b137afad6ab, named updater.exe or setup_version_12.9.02.exe, signed 2026-12-02 18:14:00 UTC and first submitted to VirusTotal 18:51:42 UTC. The loader contacts 2.26.134[.]3:443 (unostroagesdeel[.]cc), a domain used since early November 2026 to deliver PureRAT, BlueLoader, Hermes RAT and SnappyClient. The implant then connects to 146.70.121[.]41:3333. VirusTotal&#x27;s two IDS alerts fired on the .cc DNS lookup only.</p><p>- Why signatures miss it: the fixed header sizes and predictable message lengths can support IDS rules, but those rules risk false positives in production, which likely explains the gap. The report instead uses statistical protocol identification, with a model built from 134 C2 sessions and none of the sessions shown in the post. It alerted on the sandbox C2 session to 146.70.121[.]41:3333 and on the follow-on data sessions to port 3334 on the same server.</p><p>- Infrastructure with last-seen dates (full list in the report): loader hosts unostroagesdeel[.]cc, tom.maazahmed[.]com, zorvix[.]cc and 188.114.96[.]3:443. SnappyClient C2 on 146.70.121[.]41, 5.231.240[.]40, 185.7.214[.]150 and new-zone[.]club, each on ports 3333 and 3334. The latest sightings are 2026-12-14.</p><p>Takeaway: do not rely on DNS or domain alerts alone for this family. Hunt flow records and PCAPs for non-HTTP sessions on 3333 or 80 that open with a 48-byte server segment, a 48-byte client reply and a 38-byte client segment, then look for 16-bit little-endian length plus 0x00/0x01 flag headers; data sessions on 3334 or 443 use a similar protocol. Pivot from any hit to the loader hosts, and sweep historical logs for the listed C2 IPs and domains. Keep full packet capture where you can, since the header fields are only visible there. The IOC list with last-seen dates and the sandbox PCAP references are in the report.</p><p>#DFIR_Radar</p><p><a href="https://www.netresec.com/?page=Blog&amp;month=2026-12&amp;post=Detecting-SilabRAT-SnappyClient-C2-Traffic">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132476513840664688">View on X</a></p>]]></content:encoded>
-      <dc:creator>Netresec</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132476513840664688</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2132476513840664688">DFIR Radar</source>
-      <pubDate>Mon, 14 Dec 2026 14:03:15 +0000</pubDate>
-      <guid isPermaLink="false">2132476513840664688</guid>
     </item>
   </channel>
 </rss>
