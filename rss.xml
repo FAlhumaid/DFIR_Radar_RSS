@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 01:02:17 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:02:45 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Russian-language operator leverages Agentic Offensive Framework to swap downloads on ROM, game-mod, and software sites for malware</title>
+      <link>https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/</link>
+      <description>A Russian-language 🇷🇺 operator used PentestCode, an AI penetration-testing agent, to swap downloads on five sites for setup-instaler.exe, injecting a script on all 129,444 Vimm's Lair game pages.
+
+Technical details:
+
+- Entry differed per site: SQL injection in Vimm's Lair admin code plus 7-Zip option injection on two download servers, an authorization bypass and PHP upload on MyRealGames, CVE-2026-125812 in the WP Rocket plugin on Ziperto, PAD listing files accepted without sign-in on Windows10Download, and stored content injection through the WP Rocket cache on ETS2World. The operator's files count 59 Vimm's Lair game archives replaced, 474 download buttons across 1,424 MyRealGames pages, 18,792 Ziperto posts altered, 13,442 of 29,365 Windows10Download listings relinked, and 32,263 desktop plus 69,574 mobile cached page versions on ETS2World. Pivots to work.softdeluxe[.]com netted 275 user accounts with password hashes and 7,249 access records, while memuplay[.]com (CVE-2022-0434) yielded two admin password hashes and a 6,933-user table.
+
+- On Vimm's Lair, after the site removed its upload function at 2026-12-21 22:41 UTC, the operator kept database access, created a site administrator account, then replaced it with two dormant accounts it took over. It added a database administrator login and triggers that restore the injected script and replaced records when removed, plus a watchdog polling the site every 150 seconds. The watchdog reported repeated failures by 2026-12-22 08:51 UTC while the operator planned to return.
+
+- The loader setup-instaler.exe (15,150,080 bytes, SHA-256 246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211) decrypts its bot in memory, restarts with argument IHCHKVJL, and starts five hidden PowerShell processes reading scripts from standard input. It adds Microsoft Defender exclusions across %TEMP%\, C:\ProgramData\ and two Microsoft subfolders, runs gpupdate /force, writes the bot to C:\ProgramData\ under nine random lowercase letters, then copies it to C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe with mutex Global\RuntimeBrokerAds. VirusTotal collected 525 submissions from 453 sources, many named as ROM archives.
+
+- The bot runs cmd.exe commands from its server, marks itself a critical process so killing it crashes the host, while the loader enables SeDebugPrivilege, SeAssignPrimaryTokenPrivilege and SeIncreaseQuotaPrivilege. The bot checks for VMs and sandboxes by driver, device, processor and graphics-card names, and enumerates installed antivirus. C2 spans moooooooooooops[.]cv, intelij[.]cv, msicenterservice[.]com and mops[.]to, WebSocket on TCP 406 with a fixed Sec-WebSocket-Key and task fetches at GET /task/ on TCP 408. Censys found 192.162.199[.]167 and 188.137.246[.]156 answering on both ports, and the open directory at hxxp://48.102.161[.]144:8901/ exposed 3,062 files including the agent's activity log and 49 credential records.
+
+- Hunt artifacts include the loader's scheduled task names ProgramDataUpdate, ScheduledDef, MicrosoftUpdaterMachineCore and SvcRestartTaskWindowsLogins, plus its file properties "Coho Vineyard", fontcache.exe and "Sync Engine Client", and the bot's file properties "MS Windows Platform", svchost.exe and "Performance Monitor Agent". The full IOC table, payload hashes and URL list are in the report's appendix.
+
+Takeaway: Hunt for C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe, the Global\RuntimeBrokerAds mutex and those scheduled task names, and treat hosts that pulled downloads from the affected sites since 2026-12-20 20:38 UTC as suspect. Exposed SoftDeluxe and MemuPlay credentials mean resets, and Vimm's Lair database triggers and dormant accounts need removal. IOCs and detection content are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135556683376042311</description>
+      <content:encoded><![CDATA[<p>A Russian-language 🇷🇺 operator used PentestCode, an AI penetration-testing agent, to swap downloads on five sites for setup-instaler.exe, injecting a script on all 129,444 Vimm&#x27;s Lair game pages.</p><p>Technical details:</p><p>- Entry differed per site: SQL injection in Vimm&#x27;s Lair admin code plus 7-Zip option injection on two download servers, an authorization bypass and PHP upload on MyRealGames, CVE-2026-125812 in the WP Rocket plugin on Ziperto, PAD listing files accepted without sign-in on Windows10Download, and stored content injection through the WP Rocket cache on ETS2World. The operator&#x27;s files count 59 Vimm&#x27;s Lair game archives replaced, 474 download buttons across 1,424 MyRealGames pages, 18,792 Ziperto posts altered, 13,442 of 29,365 Windows10Download listings relinked, and 32,263 desktop plus 69,574 mobile cached page versions on ETS2World. Pivots to work.softdeluxe[.]com netted 275 user accounts with password hashes and 7,249 access records, while memuplay[.]com (CVE-2022-0434) yielded two admin password hashes and a 6,933-user table.</p><p>- On Vimm&#x27;s Lair, after the site removed its upload function at 2026-12-21 22:41 UTC, the operator kept database access, created a site administrator account, then replaced it with two dormant accounts it took over. It added a database administrator login and triggers that restore the injected script and replaced records when removed, plus a watchdog polling the site every 150 seconds. The watchdog reported repeated failures by 2026-12-22 08:51 UTC while the operator planned to return.</p><p>- The loader setup-instaler.exe (15,150,080 bytes, SHA-256 246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211) decrypts its bot in memory, restarts with argument IHCHKVJL, and starts five hidden PowerShell processes reading scripts from standard input. It adds Microsoft Defender exclusions across %TEMP%\, C:\ProgramData\ and two Microsoft subfolders, runs gpupdate /force, writes the bot to C:\ProgramData\ under nine random lowercase letters, then copies it to C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe with mutex Global\RuntimeBrokerAds. VirusTotal collected 525 submissions from 453 sources, many named as ROM archives.</p><p>- The bot runs cmd.exe commands from its server, marks itself a critical process so killing it crashes the host, while the loader enables SeDebugPrivilege, SeAssignPrimaryTokenPrivilege and SeIncreaseQuotaPrivilege. The bot checks for VMs and sandboxes by driver, device, processor and graphics-card names, and enumerates installed antivirus. C2 spans moooooooooooops[.]cv, intelij[.]cv, msicenterservice[.]com and mops[.]to, WebSocket on TCP 406 with a fixed Sec-WebSocket-Key and task fetches at GET /task/ on TCP 408. Censys found 192.162.199[.]167 and 188.137.246[.]156 answering on both ports, and the open directory at hxxp://48.102.161[.]144:8901/ exposed 3,062 files including the agent&#x27;s activity log and 49 credential records.</p><p>- Hunt artifacts include the loader&#x27;s scheduled task names ProgramDataUpdate, ScheduledDef, MicrosoftUpdaterMachineCore and SvcRestartTaskWindowsLogins, plus its file properties &quot;Coho Vineyard&quot;, fontcache.exe and &quot;Sync Engine Client&quot;, and the bot&#x27;s file properties &quot;MS Windows Platform&quot;, svchost.exe and &quot;Performance Monitor Agent&quot;. The full IOC table, payload hashes and URL list are in the report&#x27;s appendix.</p><p>Takeaway: Hunt for C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe, the Global\RuntimeBrokerAds mutex and those scheduled task names, and treat hosts that pulled downloads from the affected sites since 2026-12-20 20:38 UTC as suspect. Exposed SoftDeluxe and MemuPlay credentials mean resets, and Vimm&#x27;s Lair database triggers and dormant accounts need removal. IOCs and detection content are in the report.</p><p>#DFIR_Radar</p><p><a href="https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135556683376042311">View on X</a></p>]]></content:encoded>
+      <dc:creator>Censys Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135556683376042311</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2135556683376042311">DFIR Radar</source>
+      <pubDate>Wed, 23 Dec 2026 02:02:45 +0000</pubDate>
+      <guid isPermaLink="false">2135556683376042311</guid>
+    </item>
     <item>
       <title>U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC</title>
       <link>https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/</link>
@@ -2701,20 +2729,6 @@ Takeaway: if you're scoping a similar case, work backward from endpoint, VPN and
       <source url="https://x.com/DFIR_Radar/status/2132749017612468268">DFIR Radar</source>
       <pubDate>Tue, 15 Dec 2026 08:06:05 +0000</pubDate>
       <guid isPermaLink="false">2132749017612468268</guid>
-    </item>
-    <item>
-      <title>NemesIIS attacks escalate to ransomware, AI-driven intrusions at US government servers</title>
-      <link>https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/</link>
-      <description>Actively exploited NemesIIS (CVE-2026-142748) delivers Weaxor and .sorry ransomware on IIS servers. Hunt SYSTEM tasks launching MSBuild.exe, and confirm patched servers rebooted, since pending reboots allowed reinfection.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132733582095646857</description>
-      <content:encoded><![CDATA[<p>Actively exploited NemesIIS (CVE-2026-142748) delivers Weaxor and .sorry ransomware on IIS servers. Hunt SYSTEM tasks launching MSBuild.exe, and confirm patched servers rebooted, since pending reboots allowed reinfection.</p><p>#DFIR_Radar</p><p><a href="https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132733582095646857">View on X</a></p>]]></content:encoded>
-      <dc:creator>Help Net Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132733582095646857</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2132733582095646857">DFIR Radar</source>
-      <pubDate>Tue, 15 Dec 2026 07:04:45 +0000</pubDate>
-      <guid isPermaLink="false">2132733582095646857</guid>
     </item>
   </channel>
 </rss>
