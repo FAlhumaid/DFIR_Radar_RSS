@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 23:02:16 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:02:39 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127</title>
+      <link>https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/</link>
+      <description>A registrant of a signed child zone can make vulnerable resolvers return forged answers for nonexistent names in the parent zone with AD set, in three queries, with no on-path position or misconfiguration, given a parent NSEC covering the name.
+
+Technical details:
+
+- Unit 42 with Purdue, UT Dallas and UC Irvine surveyed 41 DNSSEC RFCs, modeled 10 of them together in SAPIC+ and checked 23 security properties with Tamarin and ProVerif. Six properties fail: three reproduce known attacks and three are new, one against integrity and two against availability. Each RFC holds on its own, and the failures emerge where they meet in the resolver cache.
+
+- The wildcard flaw works because RFC 4034 §3.1.3 bounds the RRSIG Labels field only from above and RFC 4035 §5.3.2 rebuilds the wildcard name without checking it stays inside the signer's zone. An answer for www.attacker.test. with Labels set to 1, signed by attacker.test., gets cached as the secure parent wildcard *.test. RFC 8198 aggressive synthesis then serves it for nope.test. once a genuine parent NSEC from attacker.test. to zz.test. covering that name is cached. Q1 poisons the cache with 6.6.6[.]6, Q2 caches the parent denial record, Q3 returns the forged answer with AD=1. Existing parent records are untouched.
+
+- Tested outcomes: BIND 9.20.22, Knot Resolver 6.2.0 and PowerDNS Recursor 5.4.0 returned forged answers with AD=1 (fixed in 9.20.26 and 9.21.24, 6.4.1, and 5.2.12, 5.3.9 and 5.4.4). Unbound 1.24.2 blocked the base attack but a DS variant using an unsupported-algorithm delegation signer produced a forgery marked insecure, fixed in 1.25.2. Technitium 14.3.0 and Hickory DNS 0.26.0 do not synthesize from cached wildcards. Advisories: CVE-2026-11721 for BIND, CVE-2026-44690 for Unbound, CVE-2026-52688 for PowerDNS Recursor, and no CVE identifier for the Knot Resolver fix. ISC and PowerDNS each scored it 7.5 High under CVSS 3.1.
+
+- Exposure scans: on May 1, 2026, 3,742 of 62,618 validating open resolvers (6.0%) synthesized answers from cached NSEC records, though exploitation was not tested. On Sept. 9, 2026, 51 of 1,438 top-level domains returned the correct parent NSEC record and so present a potential vector, while 1,309 (91.0%) use NSEC3, which sits outside the analyzed path. ICANN was asked to help notify operators of NSEC-signed TLDs.
+
+- Availability flaws: during a negative trust anchor (NTA) for a zone with broken DNSSEC, an on-path attacker can inject unvalidated denial records that PowerDNS Recursor and Technitium keep serving after the NTA ends, and BIND keeps when the NTA expires but not when an operator removes it. Separately, inconsistent NSEC and NSEC3 proofs for one zone made Knot Resolver, and PowerDNS Recursor after some transitions, return NXDOMAIN for existing names. Both reuse cached denial records outside the conditions that made them trustworthy.
+
+Takeaway: Upgrade to the fixed releases, and whenever an NTA for a zone ends, whether it expires or an operator removes it, flush cached denial records for that zone. The DNSSECVerif formal models and verification scripts are on GitHub, and the Internet-Draft Signer-Zone Containment for DNSSEC Wildcard Validation proposes the RFC 4035 and RFC 8198 updates.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135526459859247388</description>
+      <content:encoded><![CDATA[<p>A registrant of a signed child zone can make vulnerable resolvers return forged answers for nonexistent names in the parent zone with AD set, in three queries, with no on-path position or misconfiguration, given a parent NSEC covering the name.</p><p>Technical details:</p><p>- Unit 42 with Purdue, UT Dallas and UC Irvine surveyed 41 DNSSEC RFCs, modeled 10 of them together in SAPIC+ and checked 23 security properties with Tamarin and ProVerif. Six properties fail: three reproduce known attacks and three are new, one against integrity and two against availability. Each RFC holds on its own, and the failures emerge where they meet in the resolver cache.</p><p>- The wildcard flaw works because RFC 4034 §3.1.3 bounds the RRSIG Labels field only from above and RFC 4035 §5.3.2 rebuilds the wildcard name without checking it stays inside the signer&#x27;s zone. An answer for www.attacker.test. with Labels set to 1, signed by attacker.test., gets cached as the secure parent wildcard *.test. RFC 8198 aggressive synthesis then serves it for nope.test. once a genuine parent NSEC from attacker.test. to zz.test. covering that name is cached. Q1 poisons the cache with 6.6.6[.]6, Q2 caches the parent denial record, Q3 returns the forged answer with AD=1. Existing parent records are untouched.</p><p>- Tested outcomes: BIND 9.20.22, Knot Resolver 6.2.0 and PowerDNS Recursor 5.4.0 returned forged answers with AD=1 (fixed in 9.20.26 and 9.21.24, 6.4.1, and 5.2.12, 5.3.9 and 5.4.4). Unbound 1.24.2 blocked the base attack but a DS variant using an unsupported-algorithm delegation signer produced a forgery marked insecure, fixed in 1.25.2. Technitium 14.3.0 and Hickory DNS 0.26.0 do not synthesize from cached wildcards. Advisories: CVE-2026-11721 for BIND, CVE-2026-44690 for Unbound, CVE-2026-52688 for PowerDNS Recursor, and no CVE identifier for the Knot Resolver fix. ISC and PowerDNS each scored it 7.5 High under CVSS 3.1.</p><p>- Exposure scans: on May 1, 2026, 3,742 of 62,618 validating open resolvers (6.0%) synthesized answers from cached NSEC records, though exploitation was not tested. On Sept. 9, 2026, 51 of 1,438 top-level domains returned the correct parent NSEC record and so present a potential vector, while 1,309 (91.0%) use NSEC3, which sits outside the analyzed path. ICANN was asked to help notify operators of NSEC-signed TLDs.</p><p>- Availability flaws: during a negative trust anchor (NTA) for a zone with broken DNSSEC, an on-path attacker can inject unvalidated denial records that PowerDNS Recursor and Technitium keep serving after the NTA ends, and BIND keeps when the NTA expires but not when an operator removes it. Separately, inconsistent NSEC and NSEC3 proofs for one zone made Knot Resolver, and PowerDNS Recursor after some transitions, return NXDOMAIN for existing names. Both reuse cached denial records outside the conditions that made them trustworthy.</p><p>Takeaway: Upgrade to the fixed releases, and whenever an NTA for a zone ends, whether it expires or an operator removes it, flush cached denial records for that zone. The DNSSECVerif formal models and verification scripts are on GitHub, and the Internet-Draft Signer-Zone Containment for DNSSEC Wildcard Validation proposes the RFC 4035 and RFC 8198 updates.</p><p>#DFIR_Radar</p><p><a href="https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135526459859247388">View on X</a></p>]]></content:encoded>
+      <dc:creator>Unit 42</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135526459859247388</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2135526459859247388">DFIR Radar</source>
+      <pubDate>Wed, 23 Dec 2026 00:02:39 +0000</pubDate>
+      <guid isPermaLink="false">2135526459859247388</guid>
+    </item>
     <item>
       <title>Ivanti ITSM Breach: Storm-3429 Hits Microsoft 365 Tenants</title>
       <link>https://socradar.io/blog/ivanti-itsm-breach-storm-3429-microsoft-365/</link>
@@ -2673,20 +2701,6 @@ Takeaway: if you're scoping a similar case, work backward from endpoint, VPN and
       <source url="https://x.com/DFIR_Radar/status/2132718406512050240">DFIR Radar</source>
       <pubDate>Tue, 15 Dec 2026 06:04:27 +0000</pubDate>
       <guid isPermaLink="false">2132718406512050240</guid>
-    </item>
-    <item>
-      <title>How to Detect Malware Hijacking Digital signatures</title>
-      <link>https://www.socinvestigation.com/how-to-detect-malware-hijacking-digital-signatures/</link>
-      <description>SigPirate and SigThief graft a Tor Browser signature onto Mimikatz. Run Get-AuthenticodeSignature for HashMismatch and watch CryptSIPDllGetSignedDataMsg and CryptSIPDllVerifyIndirectData registry keys for tampering.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132703208208285724</description>
-      <content:encoded><![CDATA[<p>SigPirate and SigThief graft a Tor Browser signature onto Mimikatz. Run Get-AuthenticodeSignature for HashMismatch and watch CryptSIPDllGetSignedDataMsg and CryptSIPDllVerifyIndirectData registry keys for tampering.</p><p>#DFIR_Radar</p><p><a href="https://www.socinvestigation.com/how-to-detect-malware-hijacking-digital-signatures/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132703208208285724">View on X</a></p>]]></content:encoded>
-      <dc:creator>SOC Investigation</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132703208208285724</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2132703208208285724">DFIR Radar</source>
-      <pubDate>Tue, 15 Dec 2026 05:04:04 +0000</pubDate>
-      <guid isPermaLink="false">2132703208208285724</guid>
     </item>
   </channel>
 </rss>
