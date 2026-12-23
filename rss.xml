@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:02:39 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 01:02:17 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC</title>
+      <link>https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/</link>
+      <description>NemesIIS (CVE-2026-142748), a pre-auth RCE in classic ASP.NET on IIS, produced working webshells on 92 hosts at 78 organizations, mostly US 🇺🇸 government, within hours of a public PoC.
+
+Technical details:
+
+- Microsoft shipped the fix on December 8, a public proof of concept hit GitHub the next morning (first commit December 9, 07:58 UTC), CISA added CVE-2026-142748 to KEV that day, and the operator's logs have dated entries from 13:24 UTC. Through December 11 and unconfirmed, those logs record 150 webshells on 92 hosts at 78 organizations, SYSTEM-level execution on 38 hosts, code execution confirmed at 96 organizations, and 52 backdoored hosts still returning output. Task notes are in Simplified Chinese 🇨🇳, split into numbered "intents" from #3726 to #4771, which SOCRadar assesses at low to moderate confidence as consistent with an agentic offensive framework. The operator is unattributed.
+
+- One crafted GET request: characters in the URL path break out of the source ASP.NET generates when it compiles a page, and the injected code runs when the page loads (T1190). It needs classic ASP.NET on .NET Framework, legacy path handling (the default when the site does not target .NET Framework 4.6.2 or later) and default cookieless session handling. Recon pulled subdomains from certificate transparency and passive DNS (T1596.003), filtered for SCCM, WSUS, MECM and defense contractor domains, then fingerprinted IIS, ASP.NET and WinSxS names per .NET build (T1595). Hits printed NEMESIIS-RCE with the hostname and returned the app pool identity and application path.
+
+- Persistence is a small password-gated webshell in the application root, marked hidden, with a wrong password returning an empty page (T1505.003, T1564.001). Where a server hosted several applications the operator planted one shell per sub-application so each ran under that application's own identity, and on some hosts a web.config change registered a custom .q7x extension as an ASP.NET page so shells would not end in .aspx. Artifacts include C:\inetpub\wwwroot\z213807ede9.aspx, C:\ProgramData\svcd\svcd.exe and the scheduled task \Microsoft\Network\svcn relaunching a modified chisel client every 15 minutes.
+
+- Escalation rides SeImpersonatePrivilege, held by default by IIS app pool and NETWORK SERVICE identities. The logs show GodPotato, PrintSpoofer (x64 and a .NET port loaded in memory via reflection), EfsPotato, PrintNotifyPotato and PNP360 builds, and obfuscated .NET DLLs dropped under C:\ProgramData loading a base64-encoded, XOR 0x5A payload (T1134.001, T1620). Some shells re-ran escalation on every request, so commands executed as NT AUTHORITY\SYSTEM with nothing resident. GodPotato and payload.ps1 were pulled from a payload port (T1105).
+
+- MachineKey theft is why the patch is not the end: the c=mk command uses .NET reflection to read the private s_autogenKeys field of System.Web.HttpRuntime and print the application's validation and decryption keys (T1552), letting an attacker forge signed ViewState and run code again after the update. The webshells also survive patching, and one host note says the shell runs independently of the CVE and IIS still executes it. Hunt IIS logs for requests with p= and c=whoami, c=host or c=mk, paths with curly quotes or U+2028, and the user agent nemesiis-cve-2026-142748-poc.
+
+Action: any IIS server reachable before December 8 needs a shell hunt, not just the update. Search web roots and application folders for hidden .aspx and .ashx files with random names, check web.config for unusual extension mappings like .q7x, then set new explicit machineKey values and invalidate sessions. Host artifacts and SHA-256 hashes for the potato builds and the dropper are in the report's IOC section.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135541465967173873</description>
+      <content:encoded><![CDATA[<p>NemesIIS (CVE-2026-142748), a pre-auth RCE in classic ASP.NET on IIS, produced working webshells on 92 hosts at 78 organizations, mostly US 🇺🇸 government, within hours of a public PoC.</p><p>Technical details:</p><p>- Microsoft shipped the fix on December 8, a public proof of concept hit GitHub the next morning (first commit December 9, 07:58 UTC), CISA added CVE-2026-142748 to KEV that day, and the operator&#x27;s logs have dated entries from 13:24 UTC. Through December 11 and unconfirmed, those logs record 150 webshells on 92 hosts at 78 organizations, SYSTEM-level execution on 38 hosts, code execution confirmed at 96 organizations, and 52 backdoored hosts still returning output. Task notes are in Simplified Chinese 🇨🇳, split into numbered &quot;intents&quot; from #3726 to #4771, which SOCRadar assesses at low to moderate confidence as consistent with an agentic offensive framework. The operator is unattributed.</p><p>- One crafted GET request: characters in the URL path break out of the source ASP.NET generates when it compiles a page, and the injected code runs when the page loads (T1190). It needs classic ASP.NET on .NET Framework, legacy path handling (the default when the site does not target .NET Framework 4.6.2 or later) and default cookieless session handling. Recon pulled subdomains from certificate transparency and passive DNS (T1596.003), filtered for SCCM, WSUS, MECM and defense contractor domains, then fingerprinted IIS, ASP.NET and WinSxS names per .NET build (T1595). Hits printed NEMESIIS-RCE with the hostname and returned the app pool identity and application path.</p><p>- Persistence is a small password-gated webshell in the application root, marked hidden, with a wrong password returning an empty page (T1505.003, T1564.001). Where a server hosted several applications the operator planted one shell per sub-application so each ran under that application&#x27;s own identity, and on some hosts a web.config change registered a custom .q7x extension as an ASP.NET page so shells would not end in .aspx. Artifacts include C:\inetpub\wwwroot\z213807ede9.aspx, C:\ProgramData\svcd\svcd.exe and the scheduled task \Microsoft\Network\svcn relaunching a modified chisel client every 15 minutes.</p><p>- Escalation rides SeImpersonatePrivilege, held by default by IIS app pool and NETWORK SERVICE identities. The logs show GodPotato, PrintSpoofer (x64 and a .NET port loaded in memory via reflection), EfsPotato, PrintNotifyPotato and PNP360 builds, and obfuscated .NET DLLs dropped under C:\ProgramData loading a base64-encoded, XOR 0x5A payload (T1134.001, T1620). Some shells re-ran escalation on every request, so commands executed as NT AUTHORITY\SYSTEM with nothing resident. GodPotato and payload.ps1 were pulled from a payload port (T1105).</p><p>- MachineKey theft is why the patch is not the end: the c=mk command uses .NET reflection to read the private s_autogenKeys field of System.Web.HttpRuntime and print the application&#x27;s validation and decryption keys (T1552), letting an attacker forge signed ViewState and run code again after the update. The webshells also survive patching, and one host note says the shell runs independently of the CVE and IIS still executes it. Hunt IIS logs for requests with p= and c=whoami, c=host or c=mk, paths with curly quotes or U+2028, and the user agent nemesiis-cve-2026-142748-poc.</p><p>Action: any IIS server reachable before December 8 needs a shell hunt, not just the update. Search web roots and application folders for hidden .aspx and .ashx files with random names, check web.config for unusual extension mappings like .q7x, then set new explicit machineKey values and invalidate sessions. Host artifacts and SHA-256 hashes for the potato builds and the dropper are in the report&#x27;s IOC section.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135541465967173873">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135541465967173873</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2135541465967173873">DFIR Radar</source>
+      <pubDate>Wed, 23 Dec 2026 01:02:17 +0000</pubDate>
+      <guid isPermaLink="false">2135541465967173873</guid>
+    </item>
     <item>
       <title>A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127</title>
       <link>https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/</link>
@@ -2687,20 +2715,6 @@ Takeaway: if you're scoping a similar case, work backward from endpoint, VPN and
       <source url="https://x.com/DFIR_Radar/status/2132733582095646857">DFIR Radar</source>
       <pubDate>Tue, 15 Dec 2026 07:04:45 +0000</pubDate>
       <guid isPermaLink="false">2132733582095646857</guid>
-    </item>
-    <item>
-      <title>IIS2Bleed (CVE-2026-145705): From Memory Disclosure to Potential Server Compromise</title>
-      <link>https://www.action1.com/blog/iis2bleed-cve-2026-145705-from-memory-disclosure-to-potential-server-compromise/</link>
-      <description>CVE-2026-145705 (CVSS 7.5), an HTTP.sys memory leak, is reportedly exploited to steal ASP.NET machine keys. Hunt IIS logs for 404s on WEB~1.CON followed by 206s, then patch and rotate keys.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2132718406512050240</description>
-      <content:encoded><![CDATA[<p>CVE-2026-145705 (CVSS 7.5), an HTTP.sys memory leak, is reportedly exploited to steal ASP.NET machine keys. Hunt IIS logs for 404s on WEB~1.CON followed by 206s, then patch and rotate keys.</p><p>#DFIR_Radar</p><p><a href="https://www.action1.com/blog/iis2bleed-cve-2026-145705-from-memory-disclosure-to-potential-server-compromise/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2132718406512050240">View on X</a></p>]]></content:encoded>
-      <dc:creator>Action1 Patch Tuesday</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2132718406512050240</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2132718406512050240">DFIR Radar</source>
-      <pubDate>Tue, 15 Dec 2026 06:04:27 +0000</pubDate>
-      <guid isPermaLink="false">2132718406512050240</guid>
     </item>
   </channel>
 </rss>
