@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:03:23 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 04:03:12 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs</title>
+      <link>https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx</link>
+      <description>Rapid7 found three unauthenticated ScanWorkX flaws, led by CVE-2026-113805 BinaryFormatter deserialization on port 20001 for RCE. Patch, and hunt port 20001 for &lt;LabelArchive&gt; requests.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135949382319038664</description>
+      <content:encoded><![CDATA[<p>Rapid7 found three unauthenticated ScanWorkX flaws, led by CVE-2026-113805 BinaryFormatter deserialization on port 20001 for RCE. Patch, and hunt port 20001 for &lt;LabelArchive&gt; requests.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135949382319038664">View on X</a></p>]]></content:encoded>
+      <dc:creator>Rapid7 Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135949382319038664</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2135949382319038664">DFIR Radar</source>
+      <pubDate>Thu, 24 Dec 2026 04:03:12 +0000</pubDate>
+      <guid isPermaLink="false">2135949382319038664</guid>
+    </item>
     <item>
       <title>Security Onion Hotfix 20261222</title>
       <link>https://blog.securityonion.net/2026/12/security-hotfix-for-security-onion.html</link>
@@ -2746,34 +2760,6 @@ Takeaway: if you hit an Emperador case, preserve before you remediate. Keep the 
       <source url="https://x.com/DFIR_Radar/status/2133156024022597669">DFIR Radar</source>
       <pubDate>Wed, 16 Dec 2026 11:03:23 +0000</pubDate>
       <guid isPermaLink="false">2133156024022597669</guid>
-    </item>
-    <item>
-      <title>The DGA of CvMega</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-16/</link>
-      <description>CvMega, a .NET RAT, picks its C2 from a hardcoded pool of 250 hostnames rather than computing domains, and seeds its picker with system uptime. The pool is fixed for this build, so defenders can enumerate, block, or sinkhole every candidate up front.
-
-Day 16 of Advent of DGAs covers a sample that calls itself CvMega in its own code. It sends the User-Agent cvmega, uses a mutex beginning with cvmega, loads plugins through a type called CvMega.Plugin, and pins a self-signed certificate issued to CN=cvmegacorp.
-
-- Dropper: a 2,729,472-byte .NET GUI assembly (SHA256 2bf1b732c5ee25351ada2137b08c66ae0bc0bd75ccadb913760ee3dd54aa5240, MD5 2aa03251fbe9f66108ccb2bcbd9db824) that is almost all payload. One Base64 string, stored as UTF-16 in the US 🇺🇸 user-string heap, is decoded and XORed with 0x90. Unless C:\Windows\Media\mppr.exe already exists, the result is written to a Path.GetTempFileName() file with an .exe suffix and started.
-
-- Client: a roughly 1 MB .NET assembly with renamed symbols (Class1, GClass28, smethod_0) and control-flow flattening via a state machine with opaque additions and XORs. Strings are not encrypted, so the host lists fall out of a plain string search. Reversing how they are used means unwinding the state machine.
-
-- Host selection: a loop builds https:// + random label + "." + random suffix. Suffixes are hopto[.]org, 3utilities[.]com, bounceme[.]net, ddnsking[.]com, gotdns[.]ch, freedynamicdns[.]org, myftp[.]org, webhop[.]me, plus bare top and cc. Labels are 15-character [0-9a-z] strings such as 2qpw74fskwl4qe1 and mqlw8tj29dlqt91. There are 26 list entries, 25 distinct (2nvweq9sk4l2o91 appears twice and is drawn twice as often), giving 250 hostnames. Examples: 2qpw74fskwl4qe1.freedynamicdns[.]org, mqlw8tj29dlqt91[.]top, vviukjdsjnj25i5.webhop[.]me.
-
-- Network behavior: each candidate gets a plain GET to the bare host as a reachability probe, then a registration request with a "connect" command carrying hardware ID, privilege level, user@machine, installed antivirus, Windows version, client version, and worker ID. Failures are swallowed with no delay, so an unreachable pool means rapid cycling through names. A working host is polled for tasks and the client sleeps 60 seconds between polls. Name-resolution, connection, secure-channel, or timeout failures clear the host and trigger a new pick.
-
-- Seeding and takedown: System.Random() is created with the parameterless constructor, which on .NET Framework seeds from Environment.TickCount (uptime in ms). Nothing is computed, so strictly this is not a DGA. Eight suffixes are dynamic-DNS zones that can be repointed in minutes at no cost, while top and cc labels must be registered, so takedown spans up to ten organisations per label.
-
-Takeaway: the host pool is closed, so hunt DNS and proxy logs for the regex ^[0-9a-z]{15}\.(hopto\.org|3utilities\.com|bounceme\.net|ddnsking\.com|gotdns\.ch|freedynamicdns\.org|myftp\.org|webhop\.me|top|cc)$. Bursts of failed lookups across many such labels from one host are the signature of the no-delay retry loop. On the endpoint, look for a temp-directory .exe launched by a .NET dropper (the dropper only checks for C:\Windows\Media\mppr.exe, it does not write it), the cvmega User-Agent, a cvmega-prefixed mutex, and TLS with CN=cvmegacorp. If you can recover uptime at process start, the report's Python script replays the pick sequence with --seed. Hashes, example hostnames, the regex, and the full reimplementation are in the report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133140763869364618</description>
-      <content:encoded><![CDATA[<p>CvMega, a .NET RAT, picks its C2 from a hardcoded pool of 250 hostnames rather than computing domains, and seeds its picker with system uptime. The pool is fixed for this build, so defenders can enumerate, block, or sinkhole every candidate up front.</p><p>Day 16 of Advent of DGAs covers a sample that calls itself CvMega in its own code. It sends the User-Agent cvmega, uses a mutex beginning with cvmega, loads plugins through a type called CvMega.Plugin, and pins a self-signed certificate issued to CN=cvmegacorp.</p><p>- Dropper: a 2,729,472-byte .NET GUI assembly (SHA256 2bf1b732c5ee25351ada2137b08c66ae0bc0bd75ccadb913760ee3dd54aa5240, MD5 2aa03251fbe9f66108ccb2bcbd9db824) that is almost all payload. One Base64 string, stored as UTF-16 in the US 🇺🇸 user-string heap, is decoded and XORed with 0x90. Unless C:\Windows\Media\mppr.exe already exists, the result is written to a Path.GetTempFileName() file with an .exe suffix and started.</p><p>- Client: a roughly 1 MB .NET assembly with renamed symbols (Class1, GClass28, smethod_0) and control-flow flattening via a state machine with opaque additions and XORs. Strings are not encrypted, so the host lists fall out of a plain string search. Reversing how they are used means unwinding the state machine.</p><p>- Host selection: a loop builds https:// + random label + &quot;.&quot; + random suffix. Suffixes are hopto[.]org, 3utilities[.]com, bounceme[.]net, ddnsking[.]com, gotdns[.]ch, freedynamicdns[.]org, myftp[.]org, webhop[.]me, plus bare top and cc. Labels are 15-character [0-9a-z] strings such as 2qpw74fskwl4qe1 and mqlw8tj29dlqt91. There are 26 list entries, 25 distinct (2nvweq9sk4l2o91 appears twice and is drawn twice as often), giving 250 hostnames. Examples: 2qpw74fskwl4qe1.freedynamicdns[.]org, mqlw8tj29dlqt91[.]top, vviukjdsjnj25i5.webhop[.]me.</p><p>- Network behavior: each candidate gets a plain GET to the bare host as a reachability probe, then a registration request with a &quot;connect&quot; command carrying hardware ID, privilege level, user@machine, installed antivirus, Windows version, client version, and worker ID. Failures are swallowed with no delay, so an unreachable pool means rapid cycling through names. A working host is polled for tasks and the client sleeps 60 seconds between polls. Name-resolution, connection, secure-channel, or timeout failures clear the host and trigger a new pick.</p><p>- Seeding and takedown: System.Random() is created with the parameterless constructor, which on .NET Framework seeds from Environment.TickCount (uptime in ms). Nothing is computed, so strictly this is not a DGA. Eight suffixes are dynamic-DNS zones that can be repointed in minutes at no cost, while top and cc labels must be registered, so takedown spans up to ten organisations per label.</p><p>Takeaway: the host pool is closed, so hunt DNS and proxy logs for the regex ^[0-9a-z]{15}\.(hopto\.org|3utilities\.com|bounceme\.net|ddnsking\.com|gotdns\.ch|freedynamicdns\.org|myftp\.org|webhop\.me|top|cc)$. Bursts of failed lookups across many such labels from one host are the signature of the no-delay retry loop. On the endpoint, look for a temp-directory .exe launched by a .NET dropper (the dropper only checks for C:\Windows\Media\mppr.exe, it does not write it), the cvmega User-Agent, a cvmega-prefixed mutex, and TLS with CN=cvmegacorp. If you can recover uptime at process start, the report&#x27;s Python script replays the pick sequence with --seed. Hashes, example hostnames, the regex, and the full reimplementation are in the report.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-16/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133140763869364618">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2133140763869364618</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2133140763869364618">DFIR Radar</source>
-      <pubDate>Wed, 16 Dec 2026 10:02:45 +0000</pubDate>
-      <guid isPermaLink="false">2133140763869364618</guid>
     </item>
   </channel>
 </rss>
