@@ -5,8 +5,38 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 21:03:02 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:02:47 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Re: backdoor in upstream anacron since Dec 2025</title>
+      <link>https://seclists.org/oss-sec/2026/q4/1324</link>
+      <description>A backdoor has been in upstream anacron since Dec 2025, and once its hash check matches, anacron appends mail headers, a Message-ID line and the payload to the same trigger file, which grows to about 4300 bytes. Ubuntu 26.10 desktop and 27.04 daily desktop ship the affected 2.3-50ubuntu1 by default.
+
+Technical details:
+
+- The trigger is a file matching /tmp/anacron-* whose first 4096 bytes hash to the value the backdoor expects. On a match, anacron appends its own mail headers, a Message-ID line carrying the base64 hash, and the payload text to that same file, so the trigger file becomes the payload file. Checks that stop at 4096 bytes or expect a fixed size only describe the window before the backdoor fires.
+
+- Apiiro's Shmulik Cohen tested the amd64 binaries from Debian 2.3-53 and Ubuntu 2.3-50ubuntu1 with the hash swapped for one belonging to a harmless payload, and the file ended up at roughly 4300 bytes. If the payload prints anything, that output overwrites the start of the file, so hashing the first 4096 bytes can fail after execution too. Size and head hash both go stale the moment the backdoor runs.
+
+- For the real payload the oss-sec follow-up gives one string to hunt with: grep -laF 'Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=' /tmp/anacron-* This is the line it says to search for the real payload, not proof the file ever fired.
+
+- Exposure reaches desktops, not just servers. The Ubuntu 26.10 desktop manifest and the 27.04 daily desktop manifest both list anacron 2.3-50ubuntu1, so it is installed by default there, and Raspbian testing ships an affected 2.3-53 for armhf. Inventory needs to cover armhf and desktop endpoints, not only amd64 Debian and Ubuntu servers.
+
+- The attacker owns the file and can delete it, so a clean sweep is not an acquittal. No match on /tmp/anacron-* does not rule out that the backdoor ran, which leaves package version and build provenance as the durable evidence when the trigger file is gone.
+
+- The thread opened on oss-sec on Dec 24 and the backdoor has been in upstream anacron since December 2025, meaning affected builds flowed through distro repos for roughly a year. That install window is what to scope when deciding which hosts could have taken the package.
+
+Takeaway: Sweep /tmp for /tmp/anacron-* on Debian, Ubuntu and Raspbian hosts, run the grep above against it, and compare installed anacron versions against the affected builds across amd64 and armhf. Treat a negative result as inconclusive because the file can be deleted, and treat package version and build provenance as the durable evidence.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136236169180406220</description>
+      <content:encoded><![CDATA[<p>A backdoor has been in upstream anacron since Dec 2025, and once its hash check matches, anacron appends mail headers, a Message-ID line and the payload to the same trigger file, which grows to about 4300 bytes. Ubuntu 26.10 desktop and 27.04 daily desktop ship the affected 2.3-50ubuntu1 by default.</p><p>Technical details:</p><p>- The trigger is a file matching /tmp/anacron-* whose first 4096 bytes hash to the value the backdoor expects. On a match, anacron appends its own mail headers, a Message-ID line carrying the base64 hash, and the payload text to that same file, so the trigger file becomes the payload file. Checks that stop at 4096 bytes or expect a fixed size only describe the window before the backdoor fires.</p><p>- Apiiro&#x27;s Shmulik Cohen tested the amd64 binaries from Debian 2.3-53 and Ubuntu 2.3-50ubuntu1 with the hash swapped for one belonging to a harmless payload, and the file ended up at roughly 4300 bytes. If the payload prints anything, that output overwrites the start of the file, so hashing the first 4096 bytes can fail after execution too. Size and head hash both go stale the moment the backdoor runs.</p><p>- For the real payload the oss-sec follow-up gives one string to hunt with: grep -laF &#x27;Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=&#x27; /tmp/anacron-* This is the line it says to search for the real payload, not proof the file ever fired.</p><p>- Exposure reaches desktops, not just servers. The Ubuntu 26.10 desktop manifest and the 27.04 daily desktop manifest both list anacron 2.3-50ubuntu1, so it is installed by default there, and Raspbian testing ships an affected 2.3-53 for armhf. Inventory needs to cover armhf and desktop endpoints, not only amd64 Debian and Ubuntu servers.</p><p>- The attacker owns the file and can delete it, so a clean sweep is not an acquittal. No match on /tmp/anacron-* does not rule out that the backdoor ran, which leaves package version and build provenance as the durable evidence when the trigger file is gone.</p><p>- The thread opened on oss-sec on Dec 24 and the backdoor has been in upstream anacron since December 2025, meaning affected builds flowed through distro repos for roughly a year. That install window is what to scope when deciding which hosts could have taken the package.</p><p>Takeaway: Sweep /tmp for /tmp/anacron-* on Debian, Ubuntu and Raspbian hosts, run the grep above against it, and compare installed anacron versions against the affected builds across amd64 and armhf. Treat a negative result as inconclusive because the file can be deleted, and treat package version and build provenance as the durable evidence.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/oss-sec/2026/q4/1324">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136236169180406220">View on X</a></p>]]></content:encoded>
+      <dc:creator>OSS-Security Mailing List</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136236169180406220</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2136236169180406220">DFIR Radar</source>
+      <pubDate>Thu, 24 Dec 2026 23:02:47 +0000</pubDate>
+      <guid isPermaLink="false">2136236169180406220</guid>
+    </item>
     <item>
       <title>A Criminal Fraud Platform Got Robbed, Too. We Found 7.7 Million Cardholders Paying for It.</title>
       <link>https://cyble.com/blog/checkerccv-card-service-exposes-payment-cards/</link>
@@ -2700,34 +2730,6 @@ Takeaway: Turn on streaming, source IP disclosure, and API Request Events before
       <source url="https://x.com/DFIR_Radar/status/2134650898047520945">DFIR Radar</source>
       <pubDate>Sun, 20 Dec 2026 14:03:29 +0000</pubDate>
       <guid isPermaLink="false">2134650898047520945</guid>
-    </item>
-    <item>
-      <title>The DGA of Gutenberg</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-19/</link>
-      <description>A .NET downloader builds its domain list by striding through the Project Gutenberg HTML of Jules Verne's Twenty Thousand Leagues Under the Seas (the November 2021 Wayback edition matches the sample). With that corpus the resulting pool is 331,019 .com domains a day, and any edit to that page rekeys all of them.
-
-Technical details:
-
-- The sample is an 11,776-byte C# .NET Framework 4.6.1 PE32 GUI assembly, SHA256 3ebf2c50285b78f54fbe8c44e386bcc7593aa6751dfdc8220e7b5b89da1ee292, and its assembly name is literally Malware. It is ConfuserEx-protected, but string encryption and anti-tamper are unused, so every string literal sits in plain text. It checks reachability of gmail[.]com on port 443 and exits without generating a single domain if that fails.
-
-- It fetches the Project Gutenberg HTML at hxxps://www.gutenberg[.]org/files/2488/2488-h/2488-h.htm, reads it as UTF-8 with line endings untouched, and anchors at the first occurrence of 1866 was marked by. A stride of 3 × current second + 3 advances the position, and a letter one stride ahead is appended verbatim, case included. Because the page is HTML, tag and attribute names supply letters, and capitals come where the stride lands on a proper noun or sentence start.
-
-- When a stride lands on a non-letter, the code takes a fresh DateTime.Now, sets the stride to 3 × millisecond + 3, and rereads the same position until it hits a letter. On a default Windows timer DateTime.Now moves 64 times a second in 15.625 ms steps, so consecutive re-seeds land 15 or 16 ms apart, and gaps of 31 ms or more are ticks skipped over non-letters. Each domain is fixed by the current second, the timer phase from 0 to 124, and the tick of the first re-seed.
-
-- The corpus itself has drifted: the current gutenberg[.]org file reproduced only 6 of 21 observed domains, while the Wayback Machine copy archived in November 2021 reproduced 20 with phases between 50 and 53. Inserting about six characters at a fixed point in the page repaired the remaining failures, which points to an older edition rather than a broken model. Corpus versions are evidence, because a different edition produces a different domain pool.
-
-- Domain shape is a 35-letter second level under .com matching the regex ^[A-Za-zè]{35}\.com$, mixed case included, and 896 pool domains carry the character è copied straight from the book. The pool holds 331,019 unique domains, is identical every day, and rotates only when the corpus changes, never by date. Each attempt takes one domain chosen by the clock, with no ordered list and no wait between attempts beyond DNS and TCP timeouts.
-
-Takeaway: The report publishes a Python reimplementation and points to a saved copy of the corpus on the author's Domain Generation Algorithms GitHub page. Run it against the November 2021 Wayback HTML to regenerate that pool, then hunt DNS and proxy logs for 35-letter .com lookups matching the regex, remembering the pool only holds for that corpus edition. Because the author classes it as time-dependent and non-deterministic, arithmetic seed prediction will not work, but the corpus version you validate against is evidence.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134639314814537783</description>
-      <content:encoded><![CDATA[<p>A .NET downloader builds its domain list by striding through the Project Gutenberg HTML of Jules Verne&#x27;s Twenty Thousand Leagues Under the Seas (the November 2021 Wayback edition matches the sample). With that corpus the resulting pool is 331,019 .com domains a day, and any edit to that page rekeys all of them.</p><p>Technical details:</p><p>- The sample is an 11,776-byte C# .NET Framework 4.6.1 PE32 GUI assembly, SHA256 3ebf2c50285b78f54fbe8c44e386bcc7593aa6751dfdc8220e7b5b89da1ee292, and its assembly name is literally Malware. It is ConfuserEx-protected, but string encryption and anti-tamper are unused, so every string literal sits in plain text. It checks reachability of gmail[.]com on port 443 and exits without generating a single domain if that fails.</p><p>- It fetches the Project Gutenberg HTML at hxxps://www.gutenberg[.]org/files/2488/2488-h/2488-h.htm, reads it as UTF-8 with line endings untouched, and anchors at the first occurrence of 1866 was marked by. A stride of 3 × current second + 3 advances the position, and a letter one stride ahead is appended verbatim, case included. Because the page is HTML, tag and attribute names supply letters, and capitals come where the stride lands on a proper noun or sentence start.</p><p>- When a stride lands on a non-letter, the code takes a fresh DateTime.Now, sets the stride to 3 × millisecond + 3, and rereads the same position until it hits a letter. On a default Windows timer DateTime.Now moves 64 times a second in 15.625 ms steps, so consecutive re-seeds land 15 or 16 ms apart, and gaps of 31 ms or more are ticks skipped over non-letters. Each domain is fixed by the current second, the timer phase from 0 to 124, and the tick of the first re-seed.</p><p>- The corpus itself has drifted: the current gutenberg[.]org file reproduced only 6 of 21 observed domains, while the Wayback Machine copy archived in November 2021 reproduced 20 with phases between 50 and 53. Inserting about six characters at a fixed point in the page repaired the remaining failures, which points to an older edition rather than a broken model. Corpus versions are evidence, because a different edition produces a different domain pool.</p><p>- Domain shape is a 35-letter second level under .com matching the regex ^[A-Za-zè]{35}\.com$, mixed case included, and 896 pool domains carry the character è copied straight from the book. The pool holds 331,019 unique domains, is identical every day, and rotates only when the corpus changes, never by date. Each attempt takes one domain chosen by the clock, with no ordered list and no wait between attempts beyond DNS and TCP timeouts.</p><p>Takeaway: The report publishes a Python reimplementation and points to a saved copy of the corpus on the author&#x27;s Domain Generation Algorithms GitHub page. Run it against the November 2021 Wayback HTML to regenerate that pool, then hunt DNS and proxy logs for 35-letter .com lookups matching the regex, remembering the pool only holds for that corpus edition. Because the author classes it as time-dependent and non-deterministic, arithmetic seed prediction will not work, but the corpus version you validate against is evidence.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-19/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134639314814537783">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134639314814537783</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2134639314814537783">DFIR Radar</source>
-      <pubDate>Sun, 20 Dec 2026 13:17:27 +0000</pubDate>
-      <guid isPermaLink="false">2134639314814537783</guid>
     </item>
   </channel>
 </rss>
