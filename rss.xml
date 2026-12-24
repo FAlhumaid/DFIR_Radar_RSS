@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 09:02:32 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:02:53 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks</title>
+      <link>https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html</link>
+      <description>Kaspersky attributes Belarus 🇧🇾 Telegram phishing delivering ValleyRAT to Chinese 🇨🇳 Silver Fox, medium confidence. Hunt chgport.exe and vmtoolsd.exe DLL sideloading, autorun persistence and 82.23.246[.]75.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136039899778121915</description>
+      <content:encoded><![CDATA[<p>Kaspersky attributes Belarus 🇧🇾 Telegram phishing delivering ValleyRAT to Chinese 🇨🇳 Silver Fox, medium confidence. Hunt chgport.exe and vmtoolsd.exe DLL sideloading, autorun persistence and 82.23.246[.]75.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136039899778121915">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136039899778121915</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2136039899778121915">DFIR Radar</source>
+      <pubDate>Thu, 24 Dec 2026 10:02:53 +0000</pubDate>
+      <guid isPermaLink="false">2136039899778121915</guid>
+    </item>
     <item>
       <title>The DGA of MCStorm</title>
       <link>https://bin.re/blog/advent-of-dgas-day-24/</link>
@@ -2714,37 +2728,6 @@ Takeaway: the report includes a code-level YARA rule built on the fixed instruct
       <source url="https://x.com/DFIR_Radar/status/2133246434778759459">DFIR Radar</source>
       <pubDate>Wed, 16 Dec 2026 17:02:39 +0000</pubDate>
       <guid isPermaLink="false">2133246434778759459</guid>
-    </item>
-    <item>
-      <title>How the Elastic InfoSec team collects Linux security telemetry from 2 million containers a day with Auditbeat</title>
-      <link>https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring</link>
-      <description>Elastic's InfoSec team collects Linux telemetry from more than two million containers a day with Auditbeat: one binary, one config file, one certificate. A parent-to-child process baseline caught a bug bounty zero-day RCE before the researcher filed the report.
-
-- Core detection: for each service that handles untrusted data, query the logs for known good child processes, then alert on any other child. Elastic had no knowledge of the bug, but the researcher's commands were not on the list, so the team isolated the system early; even a benign id with a strange parent warrants an alert. The same logic flagged unusual children of java during internal testing of Java4Shell (CVE-2026-114938). It depends on the add_session_metadata processor on the auditd module (eBPF, then kprobes, then a /proc fallback). Audit rules for execve, execveat, exit_group and setsid are required. The entry leader (sshd or a container runtime) also separates an engineer's SSH commands from an AI agent's.
-
-- Credential and persistence coverage: file_integrity (sha256, not the SHA-1 default) watches /bin, /usr/bin, /etc, systemd units, /var/spool/cron and /root/.ssh. Reads don't change files, so auditd watches with -p rwa and key credential_access cover /root/.ssh/, /root/.aws/ and /root/.kube/config. Those events carry event.action opened-file. sshd reading authorized_keys is normal; curl, cat or a Python script reading /root/.aws/credentials is not. To use the prebuilt rule Sensitive Identity File Open by Suspicious Process via Auditd with Auditbeat, add auditbeat-* to its index pattern and swap the data_stream.dataset clause for event.module:"auditd".
-
-- Container scope: containers share the node kernel, so one DaemonSet pod per node sees every pod's processes and network connections. container[.]id plus Kubernetes or Docker metadata names the pod. In a DaemonSet, paths like /etc point inside the Auditbeat pod, not the node, so mount host directories read-only (for example under /hostfs) and expect that prefix in file events.
-
-- Gotchas that create blind spots:
- - Do not filter connect rules on success=1. Non-blocking connects return EINPROGRESS and would be missed.
- - The sample rules cover only 64-bit syscalls, so add arch=b32 if you allow 32-bit.
- - The default fsnotify FIM backend can't say which process changed a file. ebpf and kprobes can, but are in technical preview.
- - Match drop filters on the full executable path, not the name, because an attacker can name a binary metricbeat. Quote destination.port as "443" or the filter never drops anything.
- - The default memory queue holds 3,200 events and is lost on restart. Watch for "kernel lost events".
-
-- Operations: the config lives in Git with PR review, ships as a versioned Helm chart on Kubernetes, and tags every event with team and config.version so stale configs are easy to find. add_cloud_metadata lets analysts identify the owner of a host that has already been deleted.
-
-Takeaway: for each service that handles untrusted data, list its normal child processes from your logs and alert on anything outside that list, then watch for credential file opens by the wrong process. Validate with auditbeat test config and auditbeat show auditd-rules. The report has a full starter auditbeat.yml with audit rules, drop filters and enrichment. Deploy to one host of each type first and tune the noise before rolling out.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133231459167039728</description>
-      <content:encoded><![CDATA[<p>Elastic&#x27;s InfoSec team collects Linux telemetry from more than two million containers a day with Auditbeat: one binary, one config file, one certificate. A parent-to-child process baseline caught a bug bounty zero-day RCE before the researcher filed the report.</p><p>- Core detection: for each service that handles untrusted data, query the logs for known good child processes, then alert on any other child. Elastic had no knowledge of the bug, but the researcher&#x27;s commands were not on the list, so the team isolated the system early; even a benign id with a strange parent warrants an alert. The same logic flagged unusual children of java during internal testing of Java4Shell (CVE-2026-114938). It depends on the add_session_metadata processor on the auditd module (eBPF, then kprobes, then a /proc fallback). Audit rules for execve, execveat, exit_group and setsid are required. The entry leader (sshd or a container runtime) also separates an engineer&#x27;s SSH commands from an AI agent&#x27;s.</p><p>- Credential and persistence coverage: file_integrity (sha256, not the SHA-1 default) watches /bin, /usr/bin, /etc, systemd units, /var/spool/cron and /root/.ssh. Reads don&#x27;t change files, so auditd watches with -p rwa and key credential_access cover /root/.ssh/, /root/.aws/ and /root/.kube/config. Those events carry event.action opened-file. sshd reading authorized_keys is normal; curl, cat or a Python script reading /root/.aws/credentials is not. To use the prebuilt rule Sensitive Identity File Open by Suspicious Process via Auditd with Auditbeat, add auditbeat-* to its index pattern and swap the data_stream.dataset clause for event.module:&quot;auditd&quot;.</p><p>- Container scope: containers share the node kernel, so one DaemonSet pod per node sees every pod&#x27;s processes and network connections. container[.]id plus Kubernetes or Docker metadata names the pod. In a DaemonSet, paths like /etc point inside the Auditbeat pod, not the node, so mount host directories read-only (for example under /hostfs) and expect that prefix in file events.</p><p>- Gotchas that create blind spots:<br> - Do not filter connect rules on success=1. Non-blocking connects return EINPROGRESS and would be missed.<br> - The sample rules cover only 64-bit syscalls, so add arch=b32 if you allow 32-bit.<br> - The default fsnotify FIM backend can&#x27;t say which process changed a file. ebpf and kprobes can, but are in technical preview.<br> - Match drop filters on the full executable path, not the name, because an attacker can name a binary metricbeat. Quote destination.port as &quot;443&quot; or the filter never drops anything.<br> - The default memory queue holds 3,200 events and is lost on restart. Watch for &quot;kernel lost events&quot;.</p><p>- Operations: the config lives in Git with PR review, ships as a versioned Helm chart on Kubernetes, and tags every event with team and config.version so stale configs are easy to find. add_cloud_metadata lets analysts identify the owner of a host that has already been deleted.</p><p>Takeaway: for each service that handles untrusted data, list its normal child processes from your logs and alert on anything outside that list, then watch for credential file opens by the wrong process. Validate with auditbeat test config and auditbeat show auditd-rules. The report has a full starter auditbeat.yml with audit rules, drop filters and enrichment. Deploy to one host of each type first and tune the noise before rolling out.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133231459167039728">View on X</a></p>]]></content:encoded>
-      <dc:creator>Elastic Security Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2133231459167039728</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2133231459167039728">DFIR Radar</source>
-      <pubDate>Wed, 16 Dec 2026 16:03:09 +0000</pubDate>
-      <guid isPermaLink="false">2133231459167039728</guid>
     </item>
   </channel>
 </rss>
