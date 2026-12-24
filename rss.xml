@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 05:02:13 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:02:42 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Artificial Intelligence (AI) in Cybersecurity, Part 39: Scanning Hugging Face GGUF Models for Malware</title>
+      <link>https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-39-scanning-hugging-face-gguf-models-for-malware/</link>
+      <description>Malicious GGUF models on Hugging Face were downloaded thousands of times before takedown, hiding payloads in Jinja2 chat templates and in data appended after the weights.
+
+Technical details:
+
+- A GGUF file is more than weights. It carries a chat_template in its metadata, a Jinja2 program that formats every conversation before the model sees it, and can carry arbitrary bytes appended after the tensors. The report covers late 2025 and 2026 Hugging Face campaigns that abused both spots to plant downloaders and shell commands.
+
+- gguf-radar performs purely static analysis without loading or executing the model. It extracts the chat template from the file metadata, parses it into a syntax tree, and flags attack patterns such as shell commands, downloaders, and agent hijacking instructions.
+
+- For appended payloads the tool calculates where the model weights should end, then analyzes any extra data or non zero padding after the final tensor, which is where hidden content usually sits.
+
+- Remote scans fetch only the beginning of each GGUF file (metadata and chat template) and the end, so checks get skipped and results often come back INCOMPLETE rather than CLEAN. Only a full local scan of the downloaded file gives a true verdict, for example against qwen2.5-0.5b-instruct-q4_k_m.gguf pulled from Qwen/Qwen2.5-0.5B-Instruct-GGUF.
+
+- compare-template diffs the embedded template against the base model's official version, which surfaced only an extra pair of curly braces in the tool calling example on the sample model. extract-template dumps the template to a text file, and sanitize strips flagged content while leaving the original weights intact, producing a copy that rescans CLEAN.
+
+Takeaway: Treat every GGUF as untrusted input until scanned. Run a full local scan before loading a model into Ollama or LM Studio, diff the template against the base model, and sanitize flagged files instead of discarding weights you already validated. Set it up in a disposable virtualenv (python3 -m venv, then pip install gguf-radar) so the tooling goes away when you are done.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135979454853698043</description>
+      <content:encoded><![CDATA[<p>Malicious GGUF models on Hugging Face were downloaded thousands of times before takedown, hiding payloads in Jinja2 chat templates and in data appended after the weights.</p><p>Technical details:</p><p>- A GGUF file is more than weights. It carries a chat_template in its metadata, a Jinja2 program that formats every conversation before the model sees it, and can carry arbitrary bytes appended after the tensors. The report covers late 2025 and 2026 Hugging Face campaigns that abused both spots to plant downloaders and shell commands.</p><p>- gguf-radar performs purely static analysis without loading or executing the model. It extracts the chat template from the file metadata, parses it into a syntax tree, and flags attack patterns such as shell commands, downloaders, and agent hijacking instructions.</p><p>- For appended payloads the tool calculates where the model weights should end, then analyzes any extra data or non zero padding after the final tensor, which is where hidden content usually sits.</p><p>- Remote scans fetch only the beginning of each GGUF file (metadata and chat template) and the end, so checks get skipped and results often come back INCOMPLETE rather than CLEAN. Only a full local scan of the downloaded file gives a true verdict, for example against qwen2.5-0.5b-instruct-q4_k_m.gguf pulled from Qwen/Qwen2.5-0.5B-Instruct-GGUF.</p><p>- compare-template diffs the embedded template against the base model&#x27;s official version, which surfaced only an extra pair of curly braces in the tool calling example on the sample model. extract-template dumps the template to a text file, and sanitize strips flagged content while leaving the original weights intact, producing a copy that rescans CLEAN.</p><p>Takeaway: Treat every GGUF as untrusted input until scanned. Run a full local scan before loading a model into Ollama or LM Studio, diff the template against the base model, and sanitize flagged files instead of discarding weights you already validated. Set it up in a disposable virtualenv (python3 -m venv, then pip install gguf-radar) so the tooling goes away when you are done.</p><p>#DFIR_Radar</p><p><a href="https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-39-scanning-hugging-face-gguf-models-for-malware/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135979454853698043">View on X</a></p>]]></content:encoded>
+      <dc:creator>Hackers Arise</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2135979454853698043</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2135979454853698043">DFIR Radar</source>
+      <pubDate>Thu, 24 Dec 2026 06:02:42 +0000</pubDate>
+      <guid isPermaLink="false">2135979454853698043</guid>
+    </item>
     <item>
       <title>Detecting NemesIIS Flaw: How SentinelOne Protects Against Unauthenticated Requests Running Code on IIS Servers</title>
       <link>https://www.sentinelone.com/blog/detecting-nemesiis-flaw-how-sentinelone-protects-against-unauthenticated-requests-running-code-on-iis-servers/</link>
@@ -2732,36 +2760,6 @@ Takeaway: Profiles are customizable, so treat the defaults as a starting point, 
       <source url="https://x.com/DFIR_Radar/status/2133186000998285328">DFIR Radar</source>
       <pubDate>Wed, 16 Dec 2026 13:02:30 +0000</pubDate>
       <guid isPermaLink="false">2133186000998285328</guid>
-    </item>
-    <item>
-      <title>Operation Fake Badge: From GitHub-Hosted Lures to Remote Access Infrastructure</title>
-      <link>https://www.group-ib.com/blog/operation-fake-badge/</link>
-      <description>Operation Fake Badge: Group-IB tracks 80+ freshly created GitHub accounts serving preconfigured SimpleHelp clients behind Hebrew police and invoice lures. Group-IB assesses it as a continuation of earlier AsyncRAT-linked activity, but does not name an actor.
-
-The story is a delivery pipeline built entirely from trusted pieces: GitHub for hosting, URL shorteners for distribution, and a legitimate commercial remote support tool for access. Nothing here is custom malware, which is why conventional AV is unlikely to flag it.
-
-- Chain: a phishing email (not recovered, but one link was wrapped in Outlook SafeLinks) carries a shortened link to a GitHub-hosted page posing as an invoice download portal. After a basic arithmetic CAPTCHA, JavaScript pulls a police-named EXE such as POLICE-45202.exe (SHA-1 dc7d9726c4294f630fa02b3fa38748d3522e5e61) from the ppd repository of the account miriaharonowitz-droid, created 10 August 2026. The lure page sits in the ind repository, and the Hebrew text and Israel 🇮🇱 Police filenames point to Israeli 🇮🇱 targets. ATT&amp;CK: T1566.002, T1204.002, T1036.007.
-
-- Payload: the file is a SimpleHelp client with its config baked in. Update URL hxxps://simpelpdf[.]com/access, server udp://147.93.191[.]75:443, server name AUTODETECT. Once run, operators can view the screen, control keyboard and mouse, transfer files and execute commands (T1219.002, T1571). UDP 443 helps it blend with encrypted traffic.
-
-- Scale: one SimpleHelp binary (SHA-1 d6f1a8aa3f94670487c58cc2c01dcb996552a96a) appeared under more than 35 filenames on 27 GitHub accounts, plus TinyURL and Bitly links. First seen in Israel 🇮🇱 on 17 December 2025, then in 11 countries through late February 2026. Samples also moved through pixeldrain, MediaFire and compromised third-party sites. Lure pages were copied between accounts; two copies differed in a single line, the hardcoded download URL.
-
-- Infrastructure: simpelpdf[.]com sat on 198.23.185[.]95 and 147.93.191[.]75. Those servers also hosted a rotating set of document and police-themed domains (ispolic[.]com, woerkpdf[.]com, social-vpdf[.]com, pdf-sos[.]com and others). woerkpdf[.]com alone moved across ten hosting locations in 2026, which weakens static blocklists. Other lure copies surfaced at ed.ophyhs[.]net and dobrore-eng.github[.]io.
-
-- Attribution: rovider[.]net, part of this cluster, distributed trojanized ScreenConnect installers deploying AsyncRAT against US 🇺🇸 organizations in 2025 under Social Security-themed filenames. Group-IB cites overlaps in infrastructure, tooling and lures for the continuation assessment. It is analytical, not attribution to a named actor, and the report notes US 🇺🇸 Social Security statement lures are used for different audiences.
-
-DFIR takeaway: treat any SimpleHelp client on an endpoint without a sanctioned deployment as suspect. Pull the client config from the binary and compare the update URL and server against the report. In network logs, hunt for UDP 443 to 147.93.191[.]75 and for connections to simpelpdf[.]com or 198.23.185[.]95 on port 9991 using the SimpleHelp pattern /machine-&lt;identifier&gt;?ping=&lt;encoded data&gt;. Check proxy and browser history for EXE downloads from newly created GitHub repositories, shortener hops, and police-, invoice- or PDF-named executables. Because the domains and IPs rotate, pivot on hashes and the configured server rather than relying on one blocklist entry.
-
-The report includes the SHA-1 table, the domain and IP rotation table, the GitHub accounts and repositories identified at the time of analysis, and the ATT&amp;CK mapping.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2133171215842082842</description>
-      <content:encoded><![CDATA[<p>Operation Fake Badge: Group-IB tracks 80+ freshly created GitHub accounts serving preconfigured SimpleHelp clients behind Hebrew police and invoice lures. Group-IB assesses it as a continuation of earlier AsyncRAT-linked activity, but does not name an actor.</p><p>The story is a delivery pipeline built entirely from trusted pieces: GitHub for hosting, URL shorteners for distribution, and a legitimate commercial remote support tool for access. Nothing here is custom malware, which is why conventional AV is unlikely to flag it.</p><p>- Chain: a phishing email (not recovered, but one link was wrapped in Outlook SafeLinks) carries a shortened link to a GitHub-hosted page posing as an invoice download portal. After a basic arithmetic CAPTCHA, JavaScript pulls a police-named EXE such as POLICE-45202.exe (SHA-1 dc7d9726c4294f630fa02b3fa38748d3522e5e61) from the ppd repository of the account miriaharonowitz-droid, created 10 August 2026. The lure page sits in the ind repository, and the Hebrew text and Israel 🇮🇱 Police filenames point to Israeli 🇮🇱 targets. ATT&amp;CK: T1566.002, T1204.002, T1036.007.</p><p>- Payload: the file is a SimpleHelp client with its config baked in. Update URL hxxps://simpelpdf[.]com/access, server udp://147.93.191[.]75:443, server name AUTODETECT. Once run, operators can view the screen, control keyboard and mouse, transfer files and execute commands (T1219.002, T1571). UDP 443 helps it blend with encrypted traffic.</p><p>- Scale: one SimpleHelp binary (SHA-1 d6f1a8aa3f94670487c58cc2c01dcb996552a96a) appeared under more than 35 filenames on 27 GitHub accounts, plus TinyURL and Bitly links. First seen in Israel 🇮🇱 on 17 December 2025, then in 11 countries through late February 2026. Samples also moved through pixeldrain, MediaFire and compromised third-party sites. Lure pages were copied between accounts; two copies differed in a single line, the hardcoded download URL.</p><p>- Infrastructure: simpelpdf[.]com sat on 198.23.185[.]95 and 147.93.191[.]75. Those servers also hosted a rotating set of document and police-themed domains (ispolic[.]com, woerkpdf[.]com, social-vpdf[.]com, pdf-sos[.]com and others). woerkpdf[.]com alone moved across ten hosting locations in 2026, which weakens static blocklists. Other lure copies surfaced at ed.ophyhs[.]net and dobrore-eng.github[.]io.</p><p>- Attribution: rovider[.]net, part of this cluster, distributed trojanized ScreenConnect installers deploying AsyncRAT against US 🇺🇸 organizations in 2025 under Social Security-themed filenames. Group-IB cites overlaps in infrastructure, tooling and lures for the continuation assessment. It is analytical, not attribution to a named actor, and the report notes US 🇺🇸 Social Security statement lures are used for different audiences.</p><p>DFIR takeaway: treat any SimpleHelp client on an endpoint without a sanctioned deployment as suspect. Pull the client config from the binary and compare the update URL and server against the report. In network logs, hunt for UDP 443 to 147.93.191[.]75 and for connections to simpelpdf[.]com or 198.23.185[.]95 on port 9991 using the SimpleHelp pattern /machine-&lt;identifier&gt;?ping=&lt;encoded data&gt;. Check proxy and browser history for EXE downloads from newly created GitHub repositories, shortener hops, and police-, invoice- or PDF-named executables. Because the domains and IPs rotate, pivot on hashes and the configured server rather than relying on one blocklist entry.</p><p>The report includes the SHA-1 table, the domain and IP rotation table, the GitHub accounts and repositories identified at the time of analysis, and the ATT&amp;CK mapping.</p><p>#DFIR_Radar</p><p><a href="https://www.group-ib.com/blog/operation-fake-badge/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2133171215842082842">View on X</a></p>]]></content:encoded>
-      <dc:creator>Group-IB</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2133171215842082842</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2133171215842082842">DFIR Radar</source>
-      <pubDate>Wed, 16 Dec 2026 12:03:45 +0000</pubDate>
-      <guid isPermaLink="false">2133171215842082842</guid>
     </item>
   </channel>
 </rss>
