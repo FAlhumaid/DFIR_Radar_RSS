@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 23:02:47 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:03:37 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Introducing API and AI security on AWS, from discovery to protection</title>
+      <link>https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/</link>
+      <description>AWS launched API Portal discovery plus API Security and AI Security WAF rule groups, blocking MCP header/body method mismatches. Hunt AWS WAF logs for awswaf:managed:aws:api-security:attack:alg_none:jwt_header labels.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136251479035945061</description>
+      <content:encoded><![CDATA[<p>AWS launched API Portal discovery plus API Security and AI Security WAF rule groups, blocking MCP header/body method mismatches. Hunt AWS WAF logs for awswaf:managed:aws:api-security:attack:alg_none:jwt_header labels.</p><p>#DFIR_Radar</p><p><a href="https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136251479035945061">View on X</a></p>]]></content:encoded>
+      <dc:creator>AWS Security Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136251479035945061</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136251479035945061">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 00:03:37 +0000</pubDate>
+      <guid isPermaLink="false">2136251479035945061</guid>
+    </item>
     <item>
       <title>Re: backdoor in upstream anacron since Dec 2025</title>
       <link>https://seclists.org/oss-sec/2026/q4/1324</link>
@@ -2702,34 +2716,6 @@ Takeaway: Parse a copy of the ewlogd files with the write-up's Python script, wh
       <source url="https://x.com/DFIR_Radar/status/2134666092803149904">DFIR Radar</source>
       <pubDate>Sun, 20 Dec 2026 15:03:51 +0000</pubDate>
       <guid isPermaLink="false">2134666092803149904</guid>
-    </item>
-    <item>
-      <title>Detection Use Cases for GitHub Enterprise</title>
-      <link>https://blog.nviso.eu/2026/12/17/detection-use-cases-for-github-enterprise/</link>
-      <description>Disabling GitHub audit log streaming or source IP disclosure removes the fields other detections rely on. This post maps Enterprise and Organization audit log detections, with Sentinel queries for tampering, bulk clones, and API enumeration.
-
-Technical details:
-
-- Logging: Send GitHub Enterprise audit logs to Azure Blob Storage, then ingest them into Microsoft Sentinel with the GitHub data connector from Content Hub. Enable the source IP disclosure setting so audit events include the ActorIp behind the action, which you need for IP reputation joins. Enable API Request Events too, because polling the GitHub API through Sentinel does not capture API calls, which appear only in streamed logs. Set the stream up before building detections, since most queries below rely on these fields.
-
-- Tampering: Alert first on anything that removes your own visibility, because an adversary who blinds logging can then act without a trace. The stream actions to watch are audit_log_streaming.update and audit_log_streaming.destroy, which change or kill the export. The disclosure actions are business.disable_source_ip_disclosure and org.disable_source_ip_disclosure at the Enterprise and Organization level. Treat these as coverage removal events, and review who made the change and what else that account did in the same session.
-
-- Access: Join ActorIp against Tor exit node lists and Defender Threat Intelligence IP feeds to flag GitHub audit log activity from bad infrastructure. Watch ip_allow_list.disable and ip_allow_list_entry.create, since weakening the allow list opens access from untrusted networks. Recovery code download or use (business.recovery_codes_downloaded) bypasses SSO, and business.disable_saml or business.disable_two_factor_requirement weakens authentication. Also watch org.block_user and user.unblock_user, since an unblock can quietly restore removed access.
-
-- Repositories: The bulk clone query flags accounts cloning or downloading five or more distinct repositories, excluding bots and Defender for DevOps traffic. It matches git.clone and repo.download_zip events and groups by source account, then counts distinct repos per account. Also watch repo.transfer for ownership changes, repo.access when previous visibility was private or internal, and private_repository_forking.enable. A deleted repository (repo.destroy) can be restored within 90 days, so note such deletions.
-
-- Controls: Watch the controls that catch leaked secrets: secret_scanning.disable, dependabot_alerts.disable, repo.codeql_disabled, and repository_security_configuration.removed. Workflows.actions_policy_violation flags attempts to bypass GitHub Actions restrictions, which is how a CI/CD pipeline gets abused or secrets get stolen. The API query counts api.request calls against sensitive org routes and fires when an actor/token exceeds 10 distinct routes or 20 URL paths. That is the pattern tools like GitHound produce when they map an org.
-
-Takeaway: Turn on streaming, source IP disclosure, and API Request Events before anything else, because every query in the report depends on those fields. Alert first on the audit log stream actions and both source IP disclosure actions, since those changes remove the visibility the other detections need. The KQL queries for every use case are in the report, and deleted repositories remain restorable for 90 days.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134650898047520945</description>
-      <content:encoded><![CDATA[<p>Disabling GitHub audit log streaming or source IP disclosure removes the fields other detections rely on. This post maps Enterprise and Organization audit log detections, with Sentinel queries for tampering, bulk clones, and API enumeration.</p><p>Technical details:</p><p>- Logging: Send GitHub Enterprise audit logs to Azure Blob Storage, then ingest them into Microsoft Sentinel with the GitHub data connector from Content Hub. Enable the source IP disclosure setting so audit events include the ActorIp behind the action, which you need for IP reputation joins. Enable API Request Events too, because polling the GitHub API through Sentinel does not capture API calls, which appear only in streamed logs. Set the stream up before building detections, since most queries below rely on these fields.</p><p>- Tampering: Alert first on anything that removes your own visibility, because an adversary who blinds logging can then act without a trace. The stream actions to watch are audit_log_streaming.update and audit_log_streaming.destroy, which change or kill the export. The disclosure actions are business.disable_source_ip_disclosure and org.disable_source_ip_disclosure at the Enterprise and Organization level. Treat these as coverage removal events, and review who made the change and what else that account did in the same session.</p><p>- Access: Join ActorIp against Tor exit node lists and Defender Threat Intelligence IP feeds to flag GitHub audit log activity from bad infrastructure. Watch ip_allow_list.disable and ip_allow_list_entry.create, since weakening the allow list opens access from untrusted networks. Recovery code download or use (business.recovery_codes_downloaded) bypasses SSO, and business.disable_saml or business.disable_two_factor_requirement weakens authentication. Also watch org.block_user and user.unblock_user, since an unblock can quietly restore removed access.</p><p>- Repositories: The bulk clone query flags accounts cloning or downloading five or more distinct repositories, excluding bots and Defender for DevOps traffic. It matches git.clone and repo.download_zip events and groups by source account, then counts distinct repos per account. Also watch repo.transfer for ownership changes, repo.access when previous visibility was private or internal, and private_repository_forking.enable. A deleted repository (repo.destroy) can be restored within 90 days, so note such deletions.</p><p>- Controls: Watch the controls that catch leaked secrets: secret_scanning.disable, dependabot_alerts.disable, repo.codeql_disabled, and repository_security_configuration.removed. Workflows.actions_policy_violation flags attempts to bypass GitHub Actions restrictions, which is how a CI/CD pipeline gets abused or secrets get stolen. The API query counts api.request calls against sensitive org routes and fires when an actor/token exceeds 10 distinct routes or 20 URL paths. That is the pattern tools like GitHound produce when they map an org.</p><p>Takeaway: Turn on streaming, source IP disclosure, and API Request Events before anything else, because every query in the report depends on those fields. Alert first on the audit log stream actions and both source IP disclosure actions, since those changes remove the visibility the other detections need. The KQL queries for every use case are in the report, and deleted repositories remain restorable for 90 days.</p><p>#DFIR_Radar</p><p><a href="https://blog.nviso.eu/2026/12/17/detection-use-cases-for-github-enterprise/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134650898047520945">View on X</a></p>]]></content:encoded>
-      <dc:creator>NVISO Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134650898047520945</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2134650898047520945">DFIR Radar</source>
-      <pubDate>Sun, 20 Dec 2026 14:03:29 +0000</pubDate>
-      <guid isPermaLink="false">2134650898047520945</guid>
     </item>
   </channel>
 </rss>
