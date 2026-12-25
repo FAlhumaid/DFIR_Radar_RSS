@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:03:37 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:03:20 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</title>
+      <link>https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</link>
+      <description>Stolen Ivanti ITSM integration secrets, tracked as Storm-3429, were used for Microsoft 365 sign-ins. Rotate app secrets, hunt Graph activity since December 17, and review the reported IPs.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136266507025846280</description>
+      <content:encoded><![CDATA[<p>Stolen Ivanti ITSM integration secrets, tracked as Storm-3429, were used for Microsoft 365 sign-ins. Rotate app secrets, hunt Graph activity since December 17, and review the reported IPs.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136266507025846280">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136266507025846280</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136266507025846280">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 01:03:20 +0000</pubDate>
+      <guid isPermaLink="false">2136266507025846280</guid>
+    </item>
     <item>
       <title>Introducing API and AI security on AWS, from discovery to protection</title>
       <link>https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/</link>
@@ -2688,34 +2702,6 @@ Takeaway: Treat location as weak evidence, since stolen session tokens were repl
       <source url="https://x.com/DFIR_Radar/status/2134676672234520930">DFIR Radar</source>
       <pubDate>Sun, 20 Dec 2026 15:45:54 +0000</pubDate>
       <guid isPermaLink="false">2134676672234520930</guid>
-    </item>
-    <item>
-      <title>Samsung Logs: Starting From Zero</title>
-      <link>https://thebinaryhick.blog/2026/12/19/samsung-logs-starting-from-zero/</link>
-      <description>A Galaxy S23 wrote 1.4 million log records in 24 hours into Samsung's /data/log/ewlogd folder, capturing Airplane Mode toggles, clock changes, and how the phone was unlocked. The files are compressed binary chunks, so parse before hunting.
-
-Technical details:
-
-- Format: Samsung's USERDATA/log/ewlogd folder holds .log files named ewlogd plus a buffer number for the main app log, radio, events, or system frameworks. The test S23 held buffers 0, 2, and 3, and a Cellebrite 2025 CTF extraction also carried the radio buffer. File timestamps on these files suggested about a month of retention, though that fluctuates between devices and extractions. Newer versions add zero padding, the EWLD magic, and 8 timezone bytes per chunk, and chunk data starts with 0x28 B5 2F FD.
-
-- Record layout: After decompression each record is still binary and little-endian, so it must be parsed rather than read. Fields run UID, PID, TID, sequence number, four unknown bytes, Unix epoch timestamp, nanoseconds, record length, then the message. The length field lets a parser walk forward, and the write-up maps the layout to a custom version 4 of the AOSP logger format. Each chunk header carries the UTC offset as a signed integer, so -14400 becomes UTC-0400, and Android 12 files on an S22 had none.
-
-- Clock changes: Hunt UsageStats records containing onTimeChanged, where a diff value gives the shift in milliseconds. Adding that diff back to the record timestamp lands on the moment of the change, as a month-long test shift showed clearly. Also look for the real time clock permission error and Removed TIME_TICK alarm entries, which can appear with shifts but not every time. Expect a few thousand milliseconds of natural drift. Users can only shift whole minutes through the UI.
-
-- Airplane Mode: Search the parsed records for Airplane Mode Changed, which reads true when the radio went offline and false when it came back. The message is plain text after decompression, so a substring search in the records table finds it fast. These entries are logged at error priority, so a missing record does not prove the toggle never happened, though the write-up saw them consistently. In context, they answer whether a phone was taken offline to hide activity or radio-silenced after seizure.
-
-- Unlocks: A bad passcode leaves weaver read failed (INCORRECT_KEY), and a good one leaves onPasswordChecked plus finishUserUnlocking, which does not appear for biometrics. Fingerprint reads need a chain: Biometrics/AuthenticationClient, then ContextImpl with SemBioAnalyticsManager.fpHandleData, then one or all of ACTION_USER_PRESENT - UNLOCK SCREEN, keyguardGoingAway or unlocked. Records are not adjacent. A failed read adds bauth_FPBAuthService BAD_QUALITY / Identify Fail records after those steps. Face unlock left SemFace getWrappedData on the S23, nothing comparable on the S21, and failed face attempts may show sec_fr_FaceRecognizer No match count, so treat a missing marker as weak evidence.
-
-Takeaway: Parse a copy of the ewlogd files with the write-up's Python script, which writes clear-text logs plus an SQLite records table, or add --no-sql for text only. On Python older than 3.14, install the zstandard module first. Then hunt with a specific question and an anchor time, and corroborate across devices because Samsung hardware and OneUI combinations differ.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134666092803149904</description>
-      <content:encoded><![CDATA[<p>A Galaxy S23 wrote 1.4 million log records in 24 hours into Samsung&#x27;s /data/log/ewlogd folder, capturing Airplane Mode toggles, clock changes, and how the phone was unlocked. The files are compressed binary chunks, so parse before hunting.</p><p>Technical details:</p><p>- Format: Samsung&#x27;s USERDATA/log/ewlogd folder holds .log files named ewlogd plus a buffer number for the main app log, radio, events, or system frameworks. The test S23 held buffers 0, 2, and 3, and a Cellebrite 2025 CTF extraction also carried the radio buffer. File timestamps on these files suggested about a month of retention, though that fluctuates between devices and extractions. Newer versions add zero padding, the EWLD magic, and 8 timezone bytes per chunk, and chunk data starts with 0x28 B5 2F FD.</p><p>- Record layout: After decompression each record is still binary and little-endian, so it must be parsed rather than read. Fields run UID, PID, TID, sequence number, four unknown bytes, Unix epoch timestamp, nanoseconds, record length, then the message. The length field lets a parser walk forward, and the write-up maps the layout to a custom version 4 of the AOSP logger format. Each chunk header carries the UTC offset as a signed integer, so -14400 becomes UTC-0400, and Android 12 files on an S22 had none.</p><p>- Clock changes: Hunt UsageStats records containing onTimeChanged, where a diff value gives the shift in milliseconds. Adding that diff back to the record timestamp lands on the moment of the change, as a month-long test shift showed clearly. Also look for the real time clock permission error and Removed TIME_TICK alarm entries, which can appear with shifts but not every time. Expect a few thousand milliseconds of natural drift. Users can only shift whole minutes through the UI.</p><p>- Airplane Mode: Search the parsed records for Airplane Mode Changed, which reads true when the radio went offline and false when it came back. The message is plain text after decompression, so a substring search in the records table finds it fast. These entries are logged at error priority, so a missing record does not prove the toggle never happened, though the write-up saw them consistently. In context, they answer whether a phone was taken offline to hide activity or radio-silenced after seizure.</p><p>- Unlocks: A bad passcode leaves weaver read failed (INCORRECT_KEY), and a good one leaves onPasswordChecked plus finishUserUnlocking, which does not appear for biometrics. Fingerprint reads need a chain: Biometrics/AuthenticationClient, then ContextImpl with SemBioAnalyticsManager.fpHandleData, then one or all of ACTION_USER_PRESENT - UNLOCK SCREEN, keyguardGoingAway or unlocked. Records are not adjacent. A failed read adds bauth_FPBAuthService BAD_QUALITY / Identify Fail records after those steps. Face unlock left SemFace getWrappedData on the S23, nothing comparable on the S21, and failed face attempts may show sec_fr_FaceRecognizer No match count, so treat a missing marker as weak evidence.</p><p>Takeaway: Parse a copy of the ewlogd files with the write-up&#x27;s Python script, which writes clear-text logs plus an SQLite records table, or add --no-sql for text only. On Python older than 3.14, install the zstandard module first. Then hunt with a specific question and an anchor time, and corroborate across devices because Samsung hardware and OneUI combinations differ.</p><p>#DFIR_Radar</p><p><a href="https://thebinaryhick.blog/2026/12/19/samsung-logs-starting-from-zero/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134666092803149904">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Binary Hick</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134666092803149904</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2134666092803149904">DFIR Radar</source>
-      <pubDate>Sun, 20 Dec 2026 15:03:51 +0000</pubDate>
-      <guid isPermaLink="false">2134666092803149904</guid>
     </item>
   </channel>
 </rss>
