@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 02:02:35 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:02:43 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>InfoSec News Nuggets: 12/22/2026</title>
+      <link>https://aboutdfir.com/infosec-news-nuggets-12-22-2026/</link>
+      <description>Apple patched CVE-2026-145459, a CVSS 7.0 MobileBackup flaw possibly exploited against targeted iPhones. HMRC left CVE-2017-10271 unpatched for years, exposing 8.5 million UK 🇬🇧 records. Audit legacy WebLogic.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136296551332925850</description>
+      <content:encoded><![CDATA[<p>Apple patched CVE-2026-145459, a CVSS 7.0 MobileBackup flaw possibly exploited against targeted iPhones. HMRC left CVE-2017-10271 unpatched for years, exposing 8.5 million UK 🇬🇧 records. Audit legacy WebLogic.</p><p>#DFIR_Radar</p><p><a href="https://aboutdfir.com/infosec-news-nuggets-12-22-2026/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136296551332925850">View on X</a></p>]]></content:encoded>
+      <dc:creator>AboutDFIR</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136296551332925850</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2136296551332925850">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 03:02:43 +0000</pubDate>
+      <guid isPermaLink="false">2136296551332925850</guid>
+    </item>
     <item>
       <title>Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)</title>
       <link>https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/</link>
@@ -2660,34 +2674,6 @@ Takeaway: Hunt exposed consoles by certificate, title, port, and open directory,
       <source url="https://x.com/DFIR_Radar/status/2134698142746505618">DFIR Radar</source>
       <pubDate>Sun, 20 Dec 2026 17:11:13 +0000</pubDate>
       <guid isPermaLink="false">2134698142746505618</guid>
-    </item>
-    <item>
-      <title>The DGA of Chihi / SaleStat</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-20/</link>
-      <description>Chihi, also called SaleStat, is an Android trojan whose DGA derives exactly 100 .cc domains from one seed with no date or randomness. Index 0 returns the seed unchanged, so one observed first candidate gives the seed for the whole list.
-
-Technical details:
-
-- Unpacking: The APK holds one DEX file and two pairs of native shared libraries, one pair per Android ABI. Some DEX methods are ordinary bytecode while others appear only as native declarations. Class initializers pass a group number to a registration routine that recovers class and method names from native tables and registers JNI wrappers. Each wrapper hands a method body and operand resolver to the bundled interpreter, and the ARM32 build keeps matching bytecode for the sampled preference readers.
-
-- Seeding: The DGA seed ships encrypted inside the DEX with AES in CFB mode. The key is the raw MD5 digest of the config string ota.host.a46780a24111f056d95f955462606901, digest 3cf894c1be27ad8cbb6637f8b44b39f3, and the IV comes from the config. Base64-decode the blob, unzip it, then decrypt with AES-CFB to get this APK's seed, e1944fa207, a 10-character base-36 label. The field name randomDomainMD5 misleads, because no hash enters the generator, and Synthient's seed table MD5 only derives the AES key.
-
-- Algorithm: The generator is not in the APK at all, it lives in a separate Chihi library, lib_autorun. The archived SDK's classes.jar carries the Kotlin class io.github.lib_autorun.host.HostManager, which starts one job per index from 0 to 99. Each job computes the index squared times the code of the seed's first character plus one, adds that to the seed read as a base-36 counter over digits and lowercase letters, then appends .cc. Index 0 adds nothing, so the seed itself is candidate zero.
-
-- Hunting: One seed maps to exactly 100 candidates with no daily rotation, which the report classifies as time-independent deterministic arithmetic. This seed's output is 10 lowercase alphanumeric characters before .cc, and a carry past the leftmost character prepends 1. The archived task waits three minutes before probing and times out each probe after three seconds, and jobs run concurrently rather than in index order. Because index 0 is the seed, a domain equal to its own seed label can be regenerated: 749e6c4428.cc is candidate zero for seed 749e6c4428.
-
-- Context: Synthient's report Chihi: Long Live the Installer calls this malware Chihi aka SaleStat, version 15, and Malpedia's BADBOX entry supplies wider Android ecosystem context while Chihi/SaleStat stays the more precise build identification. VirusTotal lists a dropped object whose MD5 matches the ARM32 wrapper library, and Droidy lists the native module by name, corroborating which extracted files matter. The author frames this as research notes on a sample not expected to be a current threat.
-
-Takeaway: The report author's own Python reimplementation enumerates all 100 candidates for any seed offline, and the report gives no IOCs or detection rules of its own. Decrypt the seed from the APK config, then block the 100 domains and retro-hunt proxy and DNS logs for the rest. Remember the client probes concurrently, so logs may show only some of the list.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134682058714681502</description>
-      <content:encoded><![CDATA[<p>Chihi, also called SaleStat, is an Android trojan whose DGA derives exactly 100 .cc domains from one seed with no date or randomness. Index 0 returns the seed unchanged, so one observed first candidate gives the seed for the whole list.</p><p>Technical details:</p><p>- Unpacking: The APK holds one DEX file and two pairs of native shared libraries, one pair per Android ABI. Some DEX methods are ordinary bytecode while others appear only as native declarations. Class initializers pass a group number to a registration routine that recovers class and method names from native tables and registers JNI wrappers. Each wrapper hands a method body and operand resolver to the bundled interpreter, and the ARM32 build keeps matching bytecode for the sampled preference readers.</p><p>- Seeding: The DGA seed ships encrypted inside the DEX with AES in CFB mode. The key is the raw MD5 digest of the config string ota.host.a46780a24111f056d95f955462606901, digest 3cf894c1be27ad8cbb6637f8b44b39f3, and the IV comes from the config. Base64-decode the blob, unzip it, then decrypt with AES-CFB to get this APK&#x27;s seed, e1944fa207, a 10-character base-36 label. The field name randomDomainMD5 misleads, because no hash enters the generator, and Synthient&#x27;s seed table MD5 only derives the AES key.</p><p>- Algorithm: The generator is not in the APK at all, it lives in a separate Chihi library, lib_autorun. The archived SDK&#x27;s classes.jar carries the Kotlin class io.github.lib_autorun.host.HostManager, which starts one job per index from 0 to 99. Each job computes the index squared times the code of the seed&#x27;s first character plus one, adds that to the seed read as a base-36 counter over digits and lowercase letters, then appends .cc. Index 0 adds nothing, so the seed itself is candidate zero.</p><p>- Hunting: One seed maps to exactly 100 candidates with no daily rotation, which the report classifies as time-independent deterministic arithmetic. This seed&#x27;s output is 10 lowercase alphanumeric characters before .cc, and a carry past the leftmost character prepends 1. The archived task waits three minutes before probing and times out each probe after three seconds, and jobs run concurrently rather than in index order. Because index 0 is the seed, a domain equal to its own seed label can be regenerated: 749e6c4428.cc is candidate zero for seed 749e6c4428.</p><p>- Context: Synthient&#x27;s report Chihi: Long Live the Installer calls this malware Chihi aka SaleStat, version 15, and Malpedia&#x27;s BADBOX entry supplies wider Android ecosystem context while Chihi/SaleStat stays the more precise build identification. VirusTotal lists a dropped object whose MD5 matches the ARM32 wrapper library, and Droidy lists the native module by name, corroborating which extracted files matter. The author frames this as research notes on a sample not expected to be a current threat.</p><p>Takeaway: The report author&#x27;s own Python reimplementation enumerates all 100 candidates for any seed offline, and the report gives no IOCs or detection rules of its own. Decrypt the seed from the APK config, then block the 100 domains and retro-hunt proxy and DNS logs for the rest. Remember the client probes concurrently, so logs may show only some of the list.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-20/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134682058714681502">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134682058714681502</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2134682058714681502">DFIR Radar</source>
-      <pubDate>Sun, 20 Dec 2026 16:07:18 +0000</pubDate>
-      <guid isPermaLink="false">2134682058714681502</guid>
     </item>
   </channel>
 </rss>
