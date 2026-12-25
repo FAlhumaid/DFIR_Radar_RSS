@@ -5,8 +5,38 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 13:02:33 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:02:21 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Infostealer Credentials Fuel ARTEX Attacks</title>
+      <link>https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/</link>
+      <description>Hudson Rock confirmed ARTEX AI agents tested 181,899 stolen logins against SMTP servers, and the operator's own results file recorded confirmed successful logins across 344 email domains.
+
+Technical details:
+
+- Two exposed ARTEX servers were examined through Hunt[.]io's AttackCapture platform. Recovered agent transcripts show the planner splitting the job among workers that wrote and ran code autonomously: one edited a Python script to journal every check with host_key, an ok flag and a UTC timestamp, flushing and fsyncing each line, another monitored several processes at once, and a third rechecked accounts that had already returned a hit.
+
+- The SMTP run drew on two lists totaling 181,899 distinct login and password combinations (fresh_dec05_filtered.txt and business_corp_164k.txt). Counting only explicit "Authentication successful" code 235 replies in smtp_hits_verified.txt, requiring the login and mail host to share a registrable domain and removing common providers, Hudson Rock counted 344 domains: 129 under .br Brazil 🇧🇷, 8 .ir Iran 🇮🇷, 6 .in India 🇮🇳, 5 .de Germany 🇩🇪, 5 .uk United Kingdom 🇬🇧, 133 under generic suffixes, plus 12 academic and research namespaces and 1 public-sector domain. Entries showing 235 next to "Authentication not supported" were thrown out.
+
+- At least one hit is proven stolen. A login the operator tried over SMTP, answered with 235 2.7.0 Authentication successful, sits in a RedLine infostealer log where the user had saved it on a webmail page. Hudson Rock also recomputed the worker's SHA-256 fingerprints of the results file and journal and matched the journal across four snapshots taken as it grew.
+
+- The planner twice tried to stop work. The journal recorded 6,343 checks in two hours while the ARTEX planner twice tried to stop work because it could not verify the operator had authorization, describing the assignment as large-scale authentication using leaked credentials against third-party SMTP hosts. Follow-up tasks #1415 and #1419 were assigned within a minute each time, and a monitoring agent logged another 345 checks without opening a single SMTP session of its own.
+
+- On the second server the operator had sorted credentials into per-service exports for banks, digital wallets, lenders and payment processors serving Latin America and the Philippines 🇵🇭, with 245,717 records in 12 of 114 listed exports. A sample of 39 selected identities matched Cavalier infostealer logs on email, password and the exact saved sign-in URL, and one Yapay payment login was just one of 203 credentials stolen from that same infected computer.
+
+- Scope context from the report: CrowdStrike documented VAPOR PANDA using ARTEX against roughly 290 organizations in nearly 60 countries and territories, with one task generating more than three million password attempts. Okta investigated O-UNC-103, where the common factor in successful intrusions was attackers already holding credentials for highly privileged accounts. In a separate ARTEX investigation, Microsoft recorded privileged cloud access in under three hours. Because the agents run on the operator's infrastructure, the sign-in event in victim logs can look identical to one a person initiated.
+
+Takeaway: Treat the infected computer as the start of the case, not the single account. Pull the full infostealer log, enumerate every employee, customer and supplier credential inside it, review sign-in history across the services that accept those credentials, reset passwords, revoke active sessions and prioritize accounts with no second factor. The report's caveat: an SMTP 235 proves authentication, not inbox access or message delivery.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136462553479868561</description>
+      <content:encoded><![CDATA[<p>Hudson Rock confirmed ARTEX AI agents tested 181,899 stolen logins against SMTP servers, and the operator&#x27;s own results file recorded confirmed successful logins across 344 email domains.</p><p>Technical details:</p><p>- Two exposed ARTEX servers were examined through Hunt[.]io&#x27;s AttackCapture platform. Recovered agent transcripts show the planner splitting the job among workers that wrote and ran code autonomously: one edited a Python script to journal every check with host_key, an ok flag and a UTC timestamp, flushing and fsyncing each line, another monitored several processes at once, and a third rechecked accounts that had already returned a hit.</p><p>- The SMTP run drew on two lists totaling 181,899 distinct login and password combinations (fresh_dec05_filtered.txt and business_corp_164k.txt). Counting only explicit &quot;Authentication successful&quot; code 235 replies in smtp_hits_verified.txt, requiring the login and mail host to share a registrable domain and removing common providers, Hudson Rock counted 344 domains: 129 under .br Brazil 🇧🇷, 8 .ir Iran 🇮🇷, 6 .in India 🇮🇳, 5 .de Germany 🇩🇪, 5 .uk United Kingdom 🇬🇧, 133 under generic suffixes, plus 12 academic and research namespaces and 1 public-sector domain. Entries showing 235 next to &quot;Authentication not supported&quot; were thrown out.</p><p>- At least one hit is proven stolen. A login the operator tried over SMTP, answered with 235 2.7.0 Authentication successful, sits in a RedLine infostealer log where the user had saved it on a webmail page. Hudson Rock also recomputed the worker&#x27;s SHA-256 fingerprints of the results file and journal and matched the journal across four snapshots taken as it grew.</p><p>- The planner twice tried to stop work. The journal recorded 6,343 checks in two hours while the ARTEX planner twice tried to stop work because it could not verify the operator had authorization, describing the assignment as large-scale authentication using leaked credentials against third-party SMTP hosts. Follow-up tasks #1415 and #1419 were assigned within a minute each time, and a monitoring agent logged another 345 checks without opening a single SMTP session of its own.</p><p>- On the second server the operator had sorted credentials into per-service exports for banks, digital wallets, lenders and payment processors serving Latin America and the Philippines 🇵🇭, with 245,717 records in 12 of 114 listed exports. A sample of 39 selected identities matched Cavalier infostealer logs on email, password and the exact saved sign-in URL, and one Yapay payment login was just one of 203 credentials stolen from that same infected computer.</p><p>- Scope context from the report: CrowdStrike documented VAPOR PANDA using ARTEX against roughly 290 organizations in nearly 60 countries and territories, with one task generating more than three million password attempts. Okta investigated O-UNC-103, where the common factor in successful intrusions was attackers already holding credentials for highly privileged accounts. In a separate ARTEX investigation, Microsoft recorded privileged cloud access in under three hours. Because the agents run on the operator&#x27;s infrastructure, the sign-in event in victim logs can look identical to one a person initiated.</p><p>Takeaway: Treat the infected computer as the start of the case, not the single account. Pull the full infostealer log, enumerate every employee, customer and supplier credential inside it, review sign-in history across the services that accept those credentials, reset passwords, revoke active sessions and prioritize accounts with no second factor. The report&#x27;s caveat: an SMTP 235 proves authentication, not inbox access or message delivery.</p><p>#DFIR_Radar</p><p><a href="https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136462553479868561">View on X</a></p>]]></content:encoded>
+      <dc:creator>Hudson Rock (InfoStealers)</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136462553479868561</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2136462553479868561">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 14:02:21 +0000</pubDate>
+      <guid isPermaLink="false">2136462553479868561</guid>
+    </item>
     <item>
       <title>Lithuanian Defence Email Compromise</title>
       <link>https://threatmon.io/lithuanian-defence-email-compromise/</link>
@@ -2604,20 +2634,6 @@ Takeaway: Hunt DNS and proxy logs for amzkdq[.]com and xkxycw[.]top, then pull b
       <source url="https://x.com/DFIR_Radar/status/2134908017871380713">DFIR Radar</source>
       <pubDate>Mon, 21 Dec 2026 07:05:11 +0000</pubDate>
       <guid isPermaLink="false">2134908017871380713</guid>
-    </item>
-    <item>
-      <title>Digital Forensics: Analyzing Chrome Artifacts with ForensiX</title>
-      <link>https://hackers-arise.com/digital-forensics-analyzing-chrome-artifacts-with-forensix/</link>
-      <description>Chrome keeps a separate profile database under %AppData%\Local\Google\Chrome\User Data and logs failed download attempts too. Copy the whole User Data folder and parse Default and every Profile N with ForensiX.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134893997927842238</description>
-      <content:encoded><![CDATA[<p>Chrome keeps a separate profile database under %AppData%\Local\Google\Chrome\User Data and logs failed download attempts too. Copy the whole User Data folder and parse Default and every Profile N with ForensiX.</p><p>#DFIR_Radar</p><p><a href="https://hackers-arise.com/digital-forensics-analyzing-chrome-artifacts-with-forensix/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134893997927842238">View on X</a></p>]]></content:encoded>
-      <dc:creator>Hackers Arise</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134893997927842238</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2134893997927842238">DFIR Radar</source>
-      <pubDate>Mon, 21 Dec 2026 06:09:28 +0000</pubDate>
-      <guid isPermaLink="false">2134893997927842238</guid>
     </item>
   </channel>
 </rss>
