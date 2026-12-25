@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 17:01:55 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 18:01:57 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>MCP Security Testing: How to Test MCP Servers and Agent Tools for Abuse</title>
+      <link>https://www.picussecurity.com/resource/blog/mcp-security-testing-how-to-test-mcp-servers-and-agent-tools-for-abuse</link>
+      <description>Poisoned MCP tool descriptions and injected tool output can steer agents without appearing on screen. Hash each tools/list definition, parameter descriptions included, and re-test after every version bump.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136522849963671620</description>
+      <content:encoded><![CDATA[<p>Poisoned MCP tool descriptions and injected tool output can steer agents without appearing on screen. Hash each tools/list definition, parameter descriptions included, and re-test after every version bump.</p><p>#DFIR_Radar</p><p><a href="https://www.picussecurity.com/resource/blog/mcp-security-testing-how-to-test-mcp-servers-and-agent-tools-for-abuse">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136522849963671620">View on X</a></p>]]></content:encoded>
+      <dc:creator>Picus Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136522849963671620</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2136522849963671620">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 18:01:57 +0000</pubDate>
+      <guid isPermaLink="false">2136522849963671620</guid>
+    </item>
     <item>
       <title>Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</title>
       <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
@@ -2578,34 +2592,6 @@ Takeaway: The report closes with hunting rules and a full IOC list, plus a CSV n
       <source url="https://x.com/DFIR_Radar/status/2134984419048083681">DFIR Radar</source>
       <pubDate>Mon, 21 Dec 2026 12:08:47 +0000</pubDate>
       <guid isPermaLink="false">2134984419048083681</guid>
-    </item>
-    <item>
-      <title>AutoTimeliner 2.1 is about trusting the timeline, not building it faster</title>
-      <link>https://andreafortuna.org/2026/12/21/autotimeliner-2-1-trust/</link>
-      <description>AutoTimeliner 2.1 stops a memory timeline from inventing dates: untimed records no longer land at 1 January 1970. They anchor to process start, marked inferred, or move to a context file. A failed plugin now gives partial output, not a dead run.
-
-Technical details:
-
-- Mechanism: Every record is now a canonical event with a deterministic event_id computed from the event itself, deliberately excluding the source plugin. It carries a timestamp_type, a timestamp_quality of native, inferred or none, and structured entity fields for PID, process, path, user and addresses. A Sources column lists every plugin that saw the event, so corroboration is visible instead of being flattened into duplicates. New columns are appended after the original nine, so parsers that read by position keep working without changes.
-
-- Deduplication: Records merge on entity identity, a process lifecycle by PID and a file or registry event by path. It never merges across different timestamps or different MACB meanings, the four distinct modified, accessed, changed and birth timestamps. Before 2.1, a process seen by both the timeliner plugin and psscan appeared twice and skewed process creation counts. On the sample image, 85,548 collected records became 71,170 final, with 14,378 duplicates merged, so the count went down and the information went up.
-
-- Untimed records: A loaded DLL, service config or malfind region with no timestamp inherits its process creation time when PID and process name match unambiguously. It is marked inferred with an Anchored To reference, and a PID shared by several processes stays untimed. Everything still untimed goes to a -context.csv file next to the timeline, 93 records on the sample run. Timestamps before 1980 or more than a day ahead are flagged implausible-early or implausible-future and kept, because a corrupt timestamp is evidence itself.
-
-- Failure and manifest: Each plugin phase is isolated, so one failure yields partial output with exit code 2, and batch runs continue past a bad image. Every run writes a manifest next to the timeline with tool and Volatility 3 versions, per-phase status, record counts and the full command line. The sample run on the Volatility Foundation's 512 MB Windows XP image, documented in docs/sample-run.md, took 137 seconds. It exited 2 because netscan does not support Windows XP, and the other eight phases still produced records.
-
-- Symbols and hostile input: With --os-hint, only the needed symbol family downloads, not the full 840 MB pack that extracts to 1.6 GB. With --symbols-dir and --offline, one exact kernel PDB of 180 KB is enough, and the tool guarantees no network access. Evidence strings are sanitised against CSV injection by default, because command lines and filenames are hostile input. The code and migration notes are ready, but 2.1 is not tagged yet, pending GitHub CI workflows and the PyPI trusted publisher.
-
-Takeaway: Check timestamp_quality before you reason over a memory timeline, and read Sources before you call an event corroborated. native is an observation, inferred anchors to a process start, and none stays in the context file. Read the manifest for per-phase status, because 2.1 dropped the shellbags collector rather than let a zero-record phase look clean.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134953392766161071</description>
-      <content:encoded><![CDATA[<p>AutoTimeliner 2.1 stops a memory timeline from inventing dates: untimed records no longer land at 1 January 1970. They anchor to process start, marked inferred, or move to a context file. A failed plugin now gives partial output, not a dead run.</p><p>Technical details:</p><p>- Mechanism: Every record is now a canonical event with a deterministic event_id computed from the event itself, deliberately excluding the source plugin. It carries a timestamp_type, a timestamp_quality of native, inferred or none, and structured entity fields for PID, process, path, user and addresses. A Sources column lists every plugin that saw the event, so corroboration is visible instead of being flattened into duplicates. New columns are appended after the original nine, so parsers that read by position keep working without changes.</p><p>- Deduplication: Records merge on entity identity, a process lifecycle by PID and a file or registry event by path. It never merges across different timestamps or different MACB meanings, the four distinct modified, accessed, changed and birth timestamps. Before 2.1, a process seen by both the timeliner plugin and psscan appeared twice and skewed process creation counts. On the sample image, 85,548 collected records became 71,170 final, with 14,378 duplicates merged, so the count went down and the information went up.</p><p>- Untimed records: A loaded DLL, service config or malfind region with no timestamp inherits its process creation time when PID and process name match unambiguously. It is marked inferred with an Anchored To reference, and a PID shared by several processes stays untimed. Everything still untimed goes to a -context.csv file next to the timeline, 93 records on the sample run. Timestamps before 1980 or more than a day ahead are flagged implausible-early or implausible-future and kept, because a corrupt timestamp is evidence itself.</p><p>- Failure and manifest: Each plugin phase is isolated, so one failure yields partial output with exit code 2, and batch runs continue past a bad image. Every run writes a manifest next to the timeline with tool and Volatility 3 versions, per-phase status, record counts and the full command line. The sample run on the Volatility Foundation&#x27;s 512 MB Windows XP image, documented in docs/sample-run.md, took 137 seconds. It exited 2 because netscan does not support Windows XP, and the other eight phases still produced records.</p><p>- Symbols and hostile input: With --os-hint, only the needed symbol family downloads, not the full 840 MB pack that extracts to 1.6 GB. With --symbols-dir and --offline, one exact kernel PDB of 180 KB is enough, and the tool guarantees no network access. Evidence strings are sanitised against CSV injection by default, because command lines and filenames are hostile input. The code and migration notes are ready, but 2.1 is not tagged yet, pending GitHub CI workflows and the PyPI trusted publisher.</p><p>Takeaway: Check timestamp_quality before you reason over a memory timeline, and read Sources before you call an event corroborated. native is an observation, inferred anchors to a process start, and none stays in the context file. Read the manifest for per-phase status, because 2.1 dropped the shellbags collector rather than let a zero-record phase look clean.</p><p>#DFIR_Radar</p><p><a href="https://andreafortuna.org/2026/12/21/autotimeliner-2-1-trust/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134953392766161071">View on X</a></p>]]></content:encoded>
-      <dc:creator>Andrea Fortuna</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134953392766161071</comments>
-      <category>FORENSICS</category>
-      <source url="https://x.com/DFIR_Radar/status/2134953392766161071">DFIR Radar</source>
-      <pubDate>Mon, 21 Dec 2026 10:05:29 +0000</pubDate>
-      <guid isPermaLink="false">2134953392766161071</guid>
     </item>
   </channel>
 </rss>
