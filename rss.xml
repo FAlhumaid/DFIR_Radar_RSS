@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:03:03 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:02:50 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian</title>
+      <link>https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html</link>
+      <description>CVE-2026-159651 (CVSS 7.0): Debian anacron 2.3-46 through 2.3-53, also Ubuntu 26.10, runs a hardcoded-hash /tmp payload as root. Hunt /tmp/anacron-* files and patch to 2.3-53.1.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136372076910875081</description>
+      <content:encoded><![CDATA[<p>CVE-2026-159651 (CVSS 7.0): Debian anacron 2.3-46 through 2.3-53, also Ubuntu 26.10, runs a hardcoded-hash /tmp payload as root. Hunt /tmp/anacron-* files and patch to 2.3-53.1.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136372076910875081">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136372076910875081</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136372076910875081">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 08:02:50 +0000</pubDate>
+      <guid isPermaLink="false">2136372076910875081</guid>
+    </item>
     <item>
       <title>Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL</title>
       <link>https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html</link>
@@ -2618,34 +2632,6 @@ Takeaway: Retain the Plaso storage file, the CSV export, the exact command recor
       <source url="https://x.com/DFIR_Radar/status/2134788072701108531">DFIR Radar</source>
       <pubDate>Sun, 20 Dec 2026 23:08:34 +0000</pubDate>
       <guid isPermaLink="false">2134788072701108531</guid>
-    </item>
-    <item>
-      <title>CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)</title>
-      <link>https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/</link>
-      <description>CVE-2026-142748 (NemesIIS), a 9.8 pre-auth code execution flaw in ASP.NET, was exploited within a day of its Dec 8 patch to deploy webshells, Mimikatz and coinminers. Cisco Talos also tracks IIS2Bleed, an HTTP.sys flaw leaking machine keys.
-
-Technical details:
-
-- Mechanism: CVE-2026-142748 (NemesIIS), CVSS 9.8, is a critical code-injection flaw in ASP.NET's dynamic compilation pipeline on .NET Framework. An unauthenticated crafted HTTP request runs code with the web application pool's permissions. Third-party apps and frameworks using that compilation pipeline are exposed, while .NET Core and .NET 5 or later are not affected. Exposed services include Exchange, SharePoint, RD Web Access, WSUS and Citrix portals when running on affected configurations and reachable by an attacker over the network.
-
-- IIS2Bleed: CVE-2026-145705, CVSS 7.5, is an out-of-bounds read in HTTP.sys triggered by crafted multipart byte-range requests over HTTP/2 or HTTP/3. It can return memory beyond the requested file and crash the system, while Talos has not observed in-the-wild exploitation yet. Leaked memory may expose machineKey, which can then be used to execute code as the application pool. Other Windows services serving HTTP/2 or HTTP/3 may also be affected, and CERT-EU says disabling HTTP/2 and HTTP/3 in HTTP.sys stops the over-read and crash.
-
-- Post-exploitation: Commands download scripts into %TEMP% or C:\Windows\Temp, decode a base64 webshell with certutil into C:\inetpub\wwwroot\[filename].aspx, and append NEMESIIS-END and NEMESIIS-DL:OK markers to %TEMP%\o. Other commands use reflection on system[.]web/machineKey to read ValidationKeyInternal and DecryptionKeyInternal, then dump net user, local administrators and Remote Desktop Users. Talos saw GoodPotato, Mimikatz, coinminers and webshells, plus agentic offensive frameworks (AOFs) such as ARTEX deploying AV/EDR killers.
-
-- Hunt NemesIIS: review IIS logs for unusually long paths, encoded Unicode quotation marks or line separators, traversal-like segments, and requests to Windows/WinSxS/.../default.aspx. On endpoints, investigate w3wp.exe spawning vbc.exe, cmd.exe, whoami.exe or HOSTNAME.EXE as unexpected child processes on the host. Splunk ESCU content covers arbitrary command execution and web or application servers spawning shells. Snort rules cover it with Snort2 67595, 67594, 67593 and Snort3 301787, 301786, 67594, 67593, plus Snort3 301788 for IIS2Bleed.
-
-- Hunt IIS2Bleed: look for 404 responses to 8.3 short names such as WEB~1.CON followed by 206 partial-content responses from the same client. At a TLS-terminating proxy, look for multipart 206 responses whose Content-Range end value is lower than the start value, a sign of the over-read. Repeated HTTP.sys bugcheck 0x3B crashes are another lead, and repeated crashes on the same host may indicate probing. These patterns can produce false positives, so correlate with endpoint evidence before rotating secrets or closing the incident.
-
-Takeaway: Preserve IIS logs, w3wp.exe child process telemetry and HTTP.sys crash records before the host is rebuilt, and treat signs of code execution as compromise. Rotate ASP.NET machine keys after patching only if IIS2Bleed exposure cannot be ruled out, and do it after investigation. The IOC list is in Talos's GitHub repository, and patch .NET Framework for NemesIIS plus Windows for IIS2Bleed with HTTP/2 and HTTP/3 disabled in HTTP.sys.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2134772333814685826</description>
-      <content:encoded><![CDATA[<p>CVE-2026-142748 (NemesIIS), a 9.8 pre-auth code execution flaw in ASP.NET, was exploited within a day of its Dec 8 patch to deploy webshells, Mimikatz and coinminers. Cisco Talos also tracks IIS2Bleed, an HTTP.sys flaw leaking machine keys.</p><p>Technical details:</p><p>- Mechanism: CVE-2026-142748 (NemesIIS), CVSS 9.8, is a critical code-injection flaw in ASP.NET&#x27;s dynamic compilation pipeline on .NET Framework. An unauthenticated crafted HTTP request runs code with the web application pool&#x27;s permissions. Third-party apps and frameworks using that compilation pipeline are exposed, while .NET Core and .NET 5 or later are not affected. Exposed services include Exchange, SharePoint, RD Web Access, WSUS and Citrix portals when running on affected configurations and reachable by an attacker over the network.</p><p>- IIS2Bleed: CVE-2026-145705, CVSS 7.5, is an out-of-bounds read in HTTP.sys triggered by crafted multipart byte-range requests over HTTP/2 or HTTP/3. It can return memory beyond the requested file and crash the system, while Talos has not observed in-the-wild exploitation yet. Leaked memory may expose machineKey, which can then be used to execute code as the application pool. Other Windows services serving HTTP/2 or HTTP/3 may also be affected, and CERT-EU says disabling HTTP/2 and HTTP/3 in HTTP.sys stops the over-read and crash.</p><p>- Post-exploitation: Commands download scripts into %TEMP% or C:\Windows\Temp, decode a base64 webshell with certutil into C:\inetpub\wwwroot\[filename].aspx, and append NEMESIIS-END and NEMESIIS-DL:OK markers to %TEMP%\o. Other commands use reflection on system[.]web/machineKey to read ValidationKeyInternal and DecryptionKeyInternal, then dump net user, local administrators and Remote Desktop Users. Talos saw GoodPotato, Mimikatz, coinminers and webshells, plus agentic offensive frameworks (AOFs) such as ARTEX deploying AV/EDR killers.</p><p>- Hunt NemesIIS: review IIS logs for unusually long paths, encoded Unicode quotation marks or line separators, traversal-like segments, and requests to Windows/WinSxS/.../default.aspx. On endpoints, investigate w3wp.exe spawning vbc.exe, cmd.exe, whoami.exe or HOSTNAME.EXE as unexpected child processes on the host. Splunk ESCU content covers arbitrary command execution and web or application servers spawning shells. Snort rules cover it with Snort2 67595, 67594, 67593 and Snort3 301787, 301786, 67594, 67593, plus Snort3 301788 for IIS2Bleed.</p><p>- Hunt IIS2Bleed: look for 404 responses to 8.3 short names such as WEB~1.CON followed by 206 partial-content responses from the same client. At a TLS-terminating proxy, look for multipart 206 responses whose Content-Range end value is lower than the start value, a sign of the over-read. Repeated HTTP.sys bugcheck 0x3B crashes are another lead, and repeated crashes on the same host may indicate probing. These patterns can produce false positives, so correlate with endpoint evidence before rotating secrets or closing the incident.</p><p>Takeaway: Preserve IIS logs, w3wp.exe child process telemetry and HTTP.sys crash records before the host is rebuilt, and treat signs of code execution as compromise. Rotate ASP.NET machine keys after patching only if IIS2Bleed exposure cannot be ruled out, and do it after investigation. The IOC list is in Talos&#x27;s GitHub repository, and patch .NET Framework for NemesIIS plus Windows for IIS2Bleed with HTTP/2 and HTTP/3 disabled in HTTP.sys.</p><p>#DFIR_Radar</p><p><a href="https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2134772333814685826">View on X</a></p>]]></content:encoded>
-      <dc:creator>Cisco Talos</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2134772333814685826</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2134772333814685826">DFIR Radar</source>
-      <pubDate>Sun, 20 Dec 2026 22:06:01 +0000</pubDate>
-      <guid isPermaLink="false">2134772333814685826</guid>
     </item>
   </channel>
 </rss>
