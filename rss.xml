@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 20:01:46 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:03:10 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes</title>
+      <link>https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html</link>
+      <description>Attackers breached W3C via its Nu HTML Checker, GHSA-h42g-x9f9-rgvr, CVSS 9.8, gaining command execution. Upgrade to 26.12.22 and check logs for schema values absent from the presets file.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136568455641886789</description>
+      <content:encoded><![CDATA[<p>Attackers breached W3C via its Nu HTML Checker, GHSA-h42g-x9f9-rgvr, CVSS 9.8, gaining command execution. Upgrade to 26.12.22 and check logs for schema values absent from the presets file.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136568455641886789">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136568455641886789</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136568455641886789">DFIR Radar</source>
+      <pubDate>Fri, 25 Dec 2026 21:03:10 +0000</pubDate>
+      <guid isPermaLink="false">2136568455641886789</guid>
+    </item>
     <item>
       <title>New Frameworks, Familiar Tools: Examining Agentic Offensive Framework Infrastructure</title>
       <link>https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure</link>
@@ -2536,34 +2550,6 @@ Takeaway: Two Livehunt rules in the report watch outgoing links to the loader sc
       <source url="https://x.com/DFIR_Radar/status/2135013920871965029">DFIR Radar</source>
       <pubDate>Mon, 21 Dec 2026 14:06:00 +0000</pubDate>
       <guid isPermaLink="false">2135013920871965029</guid>
-    </item>
-    <item>
-      <title>The DGA of MLTBackdoor</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-21/</link>
-      <description>MLTBackdoor's domain generation algorithm yields one .com domain per day from the calendar date, an 11-character label from a 32-bit linear congruential generator. A hardcoded fallback seed produces one fixed domain when the time lookup fails.
-
-Technical details:
-
-- Mechanism: MLTBackdoor resolves nearly every API function at runtime, so the import table gives an analyst almost nothing to work with. The practical way in is the network side, finding the call that opens the command-and-control connection. Inside the large, control-flow-flattened function at 0x18010F400, an indirect call through a function-pointer table gives it away. Its second argument is a wide-character hostname buffer and its third is port 443, which marks it as WinHttpConnect.
-
-- Seeding: A short helper takes a function pointer to GetSystemTime, calls it, and reads the year, month, and day. It packs those into one decimal date, so June 13, 2026 becomes 20260613. It then multiplies that by 1664525 and adds 1013904223, running one step of the generator. The advanced value becomes the seed, so the calendar date alone decides which domain comes out.
-
-- Generator: The state advances with the classic linear congruential constants: multiply by 1664525 and add 1013904223, keeping the low 32 bits. Each of the eleven label characters is the upper 16 bits of the state, reduced modulo 36. Residues 0 to 25 become a to z, and 26 to 35 become 0 to 9, then .com is appended. The compiler vectorizes part of the mapping in SSE registers, and mixed boolean arithmetic hides simple operations like the increment.
-
-- Fallback: Before the generator tries to read the date, the code writes the fixed state 0x3585FE92, or 897973906, into the seed variable. If the time function cannot be resolved, that constant is used as the starting state instead. The branch is deterministic and time-independent, so it yields one domain that never changes. The result is vjvzc9ycjr7[.]com, a stable block you can keep in place while the date branch rotates.
-
-- Detection: Every candidate label has the same shape, eleven lowercase letters or digits followed by .com. The report's characteristics table lists the regex ^[a-z0-9]{11}[.]com$ for that shape, and the calendar branch yields only one domain per day. The author's Python reimplementation regenerates the domain for any date or from the fixed fallback seed. Zscaler ThreatLabz also published this DGA on GitHub, but that version omits the fallback seed path.
-
-Takeaway: The report lists candidate shapes and domains rather than detection rules, so watch for the fixed fallback domain vjvzc9ycjr7[.]com, which never rotates even when the calendar candidate changes daily. The author's Python reimplementation regenerates the candidate for any incident date, and the Zscaler ThreatLabz GitHub repo carries its own DGA version without the fallback seed path.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135004616517722297</description>
-      <content:encoded><![CDATA[<p>MLTBackdoor&#x27;s domain generation algorithm yields one .com domain per day from the calendar date, an 11-character label from a 32-bit linear congruential generator. A hardcoded fallback seed produces one fixed domain when the time lookup fails.</p><p>Technical details:</p><p>- Mechanism: MLTBackdoor resolves nearly every API function at runtime, so the import table gives an analyst almost nothing to work with. The practical way in is the network side, finding the call that opens the command-and-control connection. Inside the large, control-flow-flattened function at 0x18010F400, an indirect call through a function-pointer table gives it away. Its second argument is a wide-character hostname buffer and its third is port 443, which marks it as WinHttpConnect.</p><p>- Seeding: A short helper takes a function pointer to GetSystemTime, calls it, and reads the year, month, and day. It packs those into one decimal date, so June 13, 2026 becomes 20260613. It then multiplies that by 1664525 and adds 1013904223, running one step of the generator. The advanced value becomes the seed, so the calendar date alone decides which domain comes out.</p><p>- Generator: The state advances with the classic linear congruential constants: multiply by 1664525 and add 1013904223, keeping the low 32 bits. Each of the eleven label characters is the upper 16 bits of the state, reduced modulo 36. Residues 0 to 25 become a to z, and 26 to 35 become 0 to 9, then .com is appended. The compiler vectorizes part of the mapping in SSE registers, and mixed boolean arithmetic hides simple operations like the increment.</p><p>- Fallback: Before the generator tries to read the date, the code writes the fixed state 0x3585FE92, or 897973906, into the seed variable. If the time function cannot be resolved, that constant is used as the starting state instead. The branch is deterministic and time-independent, so it yields one domain that never changes. The result is vjvzc9ycjr7[.]com, a stable block you can keep in place while the date branch rotates.</p><p>- Detection: Every candidate label has the same shape, eleven lowercase letters or digits followed by .com. The report&#x27;s characteristics table lists the regex ^[a-z0-9]{11}[.]com$ for that shape, and the calendar branch yields only one domain per day. The author&#x27;s Python reimplementation regenerates the domain for any date or from the fixed fallback seed. Zscaler ThreatLabz also published this DGA on GitHub, but that version omits the fallback seed path.</p><p>Takeaway: The report lists candidate shapes and domains rather than detection rules, so watch for the fixed fallback domain vjvzc9ycjr7[.]com, which never rotates even when the calendar candidate changes daily. The author&#x27;s Python reimplementation regenerates the candidate for any incident date, and the Zscaler ThreatLabz GitHub repo carries its own DGA version without the fallback seed path.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-21/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135004616517722297">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135004616517722297</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2135004616517722297">DFIR Radar</source>
-      <pubDate>Mon, 21 Dec 2026 13:29:02 +0000</pubDate>
-      <guid isPermaLink="false">2135004616517722297</guid>
     </item>
   </channel>
 </rss>
