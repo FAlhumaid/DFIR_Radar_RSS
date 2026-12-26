@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 13:02:08 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:03:06 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan</title>
+      <link>https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html</link>
+      <description>A newly rewritten BLINDINGCAN backdoor was captured end to end on a Japan 🇯🇵 host in November 2026, and the memory scans tie each file dropped to the process that wrote it. Only the initial access is missing.
+
+Technical details:
+
+- The stager ran inside a Windows service hosted by svchost.exe and named WmdmPmSp, supporting just four commands. On the right instruction it pulls the full backdoor into memory, stores its configuration in files disguised as code-page tables named C_27098.NLS through C_27102.NLS, and moves network activity from lsass.exe to the WMI service host so traffic no longer maps back to the original process. Its two C2 domains, coolinfo[.]online and directormanage[.]site, were registered on August 19 and 27.
+
+- The backdoor itself, also tracked as AIRDRY or ZetaNile and tied to Operation Dream Job, shares no code with the earlier build Gen covered in October 2025. X25519 replaces RSA-2048, ChaCha20 replaces AES, LZMA replaces zlib, libcurl replaces WinINet, and native calls now go through indirect syscalls. What did not change is the operator interface: the same 35 command options, the same drive and folder listing output, and persistence through a randomly named service, because the attackers' server-side tooling parses those exact output formats.
+
+- Recon sits in a lookup table of 28 tool names, 23 implemented: schtasks, netstat, ping, reg (query, add, delete, save), net, netsh, sc, tracert, whoami, ipconfig, nslookup, wmic, systeminfo, ver, move, copy, del, rmdir, mkdir, time, arp, dir and type. Route, getmac, pathping, ssh and ftp have no implementation. Because the backdoor emulates these tools internally and returns text, that reconnaissance creates no new processes and leaves nothing in process creation logs.
+
+- Three sideloading footholds were planted next to signed Microsoft executables in folders named OpenAI, DnsCache and LINE. The DLL in the application folder loads ahead of the System32 copy, forwards all exports to the genuine library so the host keeps working, and runs the loader in a separate thread. Two loaders decrypt with ChaCha20, the third with AES-256-CBC through OpenSSL. The payload files were not recovered, but a memory scan found the credential stealer ChromElevator 0.20.0 inside the DnsCache process five minutes after its loader was created. The backdoor can also hold up to ten plugins in memory and persist as a security package loaded by lsass at boot.
+
+- Browser theft was a clear goal: ChromElevator can collect cookies, passwords, payment card data and tokens from Chrome, Edge and Brave. Four days after the November 12 ChromElevator run the backdoor installed 1.exe and 1.dll, designed to request the App-Bound Encryption key from the browser service, with which operators could decrypt Chrome and Edge cookies and saved passwords outside the browser. Three keylogger versions stored keystrokes and clipboard text in files disguised as Windows thumbnail caches under simple XOR, the November 13 build keeping its strings in plain text. Gen used the loaders to find the same family on a second Japan 🇯🇵 machine in mid-December and on a Philippines 🇵🇭 host first seen September 2. How access was gained and how the service was installed remain unknown.
+
+Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through C_27102.NLS configuration files, and unsigned DLLs sitting beside signed executables in application folders alongside outbound traffic from the WMI service host. The report publishes Indicators of Compromise, and the loaders make a good pivot: memory-scan the processes they run beside.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136855326557429786</description>
+      <content:encoded><![CDATA[<p>A newly rewritten BLINDINGCAN backdoor was captured end to end on a Japan 🇯🇵 host in November 2026, and the memory scans tie each file dropped to the process that wrote it. Only the initial access is missing.</p><p>Technical details:</p><p>- The stager ran inside a Windows service hosted by svchost.exe and named WmdmPmSp, supporting just four commands. On the right instruction it pulls the full backdoor into memory, stores its configuration in files disguised as code-page tables named C_27098.NLS through C_27102.NLS, and moves network activity from lsass.exe to the WMI service host so traffic no longer maps back to the original process. Its two C2 domains, coolinfo[.]online and directormanage[.]site, were registered on August 19 and 27.</p><p>- The backdoor itself, also tracked as AIRDRY or ZetaNile and tied to Operation Dream Job, shares no code with the earlier build Gen covered in October 2025. X25519 replaces RSA-2048, ChaCha20 replaces AES, LZMA replaces zlib, libcurl replaces WinINet, and native calls now go through indirect syscalls. What did not change is the operator interface: the same 35 command options, the same drive and folder listing output, and persistence through a randomly named service, because the attackers&#x27; server-side tooling parses those exact output formats.</p><p>- Recon sits in a lookup table of 28 tool names, 23 implemented: schtasks, netstat, ping, reg (query, add, delete, save), net, netsh, sc, tracert, whoami, ipconfig, nslookup, wmic, systeminfo, ver, move, copy, del, rmdir, mkdir, time, arp, dir and type. Route, getmac, pathping, ssh and ftp have no implementation. Because the backdoor emulates these tools internally and returns text, that reconnaissance creates no new processes and leaves nothing in process creation logs.</p><p>- Three sideloading footholds were planted next to signed Microsoft executables in folders named OpenAI, DnsCache and LINE. The DLL in the application folder loads ahead of the System32 copy, forwards all exports to the genuine library so the host keeps working, and runs the loader in a separate thread. Two loaders decrypt with ChaCha20, the third with AES-256-CBC through OpenSSL. The payload files were not recovered, but a memory scan found the credential stealer ChromElevator 0.20.0 inside the DnsCache process five minutes after its loader was created. The backdoor can also hold up to ten plugins in memory and persist as a security package loaded by lsass at boot.</p><p>- Browser theft was a clear goal: ChromElevator can collect cookies, passwords, payment card data and tokens from Chrome, Edge and Brave. Four days after the November 12 ChromElevator run the backdoor installed 1.exe and 1.dll, designed to request the App-Bound Encryption key from the browser service, with which operators could decrypt Chrome and Edge cookies and saved passwords outside the browser. Three keylogger versions stored keystrokes and clipboard text in files disguised as Windows thumbnail caches under simple XOR, the November 13 build keeping its strings in plain text. Gen used the loaders to find the same family on a second Japan 🇯🇵 machine in mid-December and on a Philippines 🇵🇭 host first seen September 2. How access was gained and how the service was installed remain unknown.</p><p>Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through C_27102.NLS configuration files, and unsigned DLLs sitting beside signed executables in application folders alongside outbound traffic from the WMI service host. The report publishes Indicators of Compromise, and the loaders make a good pivot: memory-scan the processes they run beside.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136855326557429786">View on X</a></p>]]></content:encoded>
+      <dc:creator>Security Affairs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136855326557429786</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2136855326557429786">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 16:03:06 +0000</pubDate>
+      <guid isPermaLink="false">2136855326557429786</guid>
+    </item>
     <item>
       <title>Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities</title>
       <link>https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities</link>
@@ -2312,20 +2340,6 @@ Action: Block 131.162.125[.]176 and hunt egress logs for connections to port 808
       <source url="https://x.com/DFIR_Radar/status/2135324191339552853">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 10:38:55 +0000</pubDate>
       <guid isPermaLink="false">2135324191339552853</guid>
-    </item>
-    <item>
-      <title>How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)</title>
-      <link>https://isc.sans.edu/diary/rss/33644</link>
-      <description>A SANS ISC honeypot script found 184 identical React2Shell POSTs over 22 days, whose full body hid a reverse shell to 91.92.40[.]12 on TCP 12323. Never truncate request bodies.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135315421741916541</description>
-      <content:encoded><![CDATA[<p>A SANS ISC honeypot script found 184 identical React2Shell POSTs over 22 days, whose full body hid a reverse shell to 91.92.40[.]12 on TCP 12323. Never truncate request bodies.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33644">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135315421741916541">View on X</a></p>]]></content:encoded>
-      <dc:creator>SANS ISC</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135315421741916541</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2135315421741916541">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 10:04:04 +0000</pubDate>
-      <guid isPermaLink="false">2135315421741916541</guid>
     </item>
   </channel>
 </rss>
