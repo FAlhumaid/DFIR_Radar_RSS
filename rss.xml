@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 11:02:35 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:02:38 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Attacking AI &amp; LLM Infrastructure: How I Stole 30-Day MCP OAuth Tokens and Pivoted to the Core…</title>
+      <link>https://infosecwriteups.com/attacking-ai-llm-infrastructure-how-i-stole-30-day-mcp-oauth-tokens-and-pivoted-to-the-core-d16819230238?source=rss----7b722bfd1b8d---4</link>
+      <description>Unauthenticated Dynamic Client Registration and consent screens hiding redirect_uri let a researcher steal 30-day MCP OAuth tokens accepted by core banking REST APIs. Verify aud binding per RFC 8707.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136794813303574838</description>
+      <content:encoded><![CDATA[<p>Unauthenticated Dynamic Client Registration and consent screens hiding redirect_uri let a researcher steal 30-day MCP OAuth tokens accepted by core banking REST APIs. Verify aud binding per RFC 8707.</p><p>#DFIR_Radar</p><p><a href="https://infosecwriteups.com/attacking-ai-llm-infrastructure-how-i-stole-30-day-mcp-oauth-tokens-and-pivoted-to-the-core-d16819230238?source=rss----7b722bfd1b8d---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136794813303574838">View on X</a></p>]]></content:encoded>
+      <dc:creator>InfoSec Write-ups</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136794813303574838</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136794813303574838">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 12:02:38 +0000</pubDate>
+      <guid isPermaLink="false">2136794813303574838</guid>
+    </item>
     <item>
       <title>Reconnaissance: Hunting Targets with FOFA (Fingerprint of All)</title>
       <link>https://hackers-arise.com/reconnaissance-hunting-targets-with-fofa-fingerprint-of-all/</link>
@@ -2326,34 +2340,6 @@ Takeaway: Capture on the internal interface for a full day, reboot each device t
       <source url="https://x.com/DFIR_Radar/status/2135301436137152854">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 09:08:29 +0000</pubDate>
       <guid isPermaLink="false">2135301436137152854</guid>
-    </item>
-    <item>
-      <title>The DGA of Mewsei</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-22/</link>
-      <description>Mewsei, or NionSpy, derives its hostnames from a hardcoded seed of 42 and a Microsoft C runtime PRNG, so every host walks the same No-IP list in the same order. A Python script in the report regenerates the whole sequence.
-
-Technical details:
-
-- Mechanism: The sample is a 180,749 byte Windows PE32 executable for x86 with a statically linked Microsoft Visual C runtime and internal version string 4.1.9[.]1. Its configuration strings come from a decoded string table, where each record holds a byte key, a length and a pointer to encoded bytes. The decoder XORs every byte of the stored value with that record's key and appends a terminating zero. The seed sits in that table as the decimal text 42, and the DGA is time-independent, reading neither the clock nor host state.
-
-- PRNG: Each draw advances a shared unsigned 32-bit linear congruential state using the Microsoft C runtime multiplier 214013 and increment 2531011. The routine then returns 15 bits from the high word of that state, and the first draw for a candidate sets its label length. That label length is 8 plus the remainder modulo 8, so generated names run from 8 to 15 characters long. Every later draw either swaps the order of the two alphabets or indexes one character out of the alphabet it just chose.
-
-- Labels: The stored alphabets are vowels aeiouy and consonants bcdfghklmnpqrstvwxz, and the generator emits one vowel and one consonant per pair. It re-randomizes which alphabet comes first for each new pair, rather than for every single character in the label. The active code path indexes with divisors of five and eighteen, so y and z can never appear anywhere in the output. Adjacent letters from different pairs can repeat an alphabet, and the lowercase label is then appended with the decoded no-ip[.]org suffix.
-
-- Probing: Mewsei resolves candidate domains one at a time and ends a pass after the first accepted reply or the configured attempt limit. The author's case used a limit of 64 attempts, while the report's reimplementation at seed 42 yields a list of 128 names. The malware does not pause at all between candidate domains, and a pass that fails entirely ends with a 30-second sleep. Because the sequence is deterministic and restarts on each pass, every new attempt walks the same names in the same order.
-
-- Detection: The report includes a Python reimplementation that regenerates the full candidate sequence from seed 42, or from any other seed you supply. It also describes a pair-aware DNS filter that matches the 8 to 15 character label shape built from vowel and consonant pairs. Examples of generated names include afevereqibage.no-ip[.]org, bepuniipirpu.no-ip[.]org, afguuviqawaf.no-ip[.]org and dixutudufa.no-ip[.]org. The generator matches the older Symmi DGA, but Symmi mixes its seed with calendar values and resolves under ddns[.]net.
-
-Takeaway: Precompute the candidate names from seed 42 with the report's Python script and block them at your DNS resolver and proxy. Then hunt DNS logs for any single host sending bursts of 8 to 15 character lowercase labels under no-ip[.]org. Those pair-shaped labels stand out against normal lookup traffic, so a short burst from one host is worth an alert.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135286664734097488</description>
-      <content:encoded><![CDATA[<p>Mewsei, or NionSpy, derives its hostnames from a hardcoded seed of 42 and a Microsoft C runtime PRNG, so every host walks the same No-IP list in the same order. A Python script in the report regenerates the whole sequence.</p><p>Technical details:</p><p>- Mechanism: The sample is a 180,749 byte Windows PE32 executable for x86 with a statically linked Microsoft Visual C runtime and internal version string 4.1.9[.]1. Its configuration strings come from a decoded string table, where each record holds a byte key, a length and a pointer to encoded bytes. The decoder XORs every byte of the stored value with that record&#x27;s key and appends a terminating zero. The seed sits in that table as the decimal text 42, and the DGA is time-independent, reading neither the clock nor host state.</p><p>- PRNG: Each draw advances a shared unsigned 32-bit linear congruential state using the Microsoft C runtime multiplier 214013 and increment 2531011. The routine then returns 15 bits from the high word of that state, and the first draw for a candidate sets its label length. That label length is 8 plus the remainder modulo 8, so generated names run from 8 to 15 characters long. Every later draw either swaps the order of the two alphabets or indexes one character out of the alphabet it just chose.</p><p>- Labels: The stored alphabets are vowels aeiouy and consonants bcdfghklmnpqrstvwxz, and the generator emits one vowel and one consonant per pair. It re-randomizes which alphabet comes first for each new pair, rather than for every single character in the label. The active code path indexes with divisors of five and eighteen, so y and z can never appear anywhere in the output. Adjacent letters from different pairs can repeat an alphabet, and the lowercase label is then appended with the decoded no-ip[.]org suffix.</p><p>- Probing: Mewsei resolves candidate domains one at a time and ends a pass after the first accepted reply or the configured attempt limit. The author&#x27;s case used a limit of 64 attempts, while the report&#x27;s reimplementation at seed 42 yields a list of 128 names. The malware does not pause at all between candidate domains, and a pass that fails entirely ends with a 30-second sleep. Because the sequence is deterministic and restarts on each pass, every new attempt walks the same names in the same order.</p><p>- Detection: The report includes a Python reimplementation that regenerates the full candidate sequence from seed 42, or from any other seed you supply. It also describes a pair-aware DNS filter that matches the 8 to 15 character label shape built from vowel and consonant pairs. Examples of generated names include afevereqibage.no-ip[.]org, bepuniipirpu.no-ip[.]org, afguuviqawaf.no-ip[.]org and dixutudufa.no-ip[.]org. The generator matches the older Symmi DGA, but Symmi mixes its seed with calendar values and resolves under ddns[.]net.</p><p>Takeaway: Precompute the candidate names from seed 42 with the report&#x27;s Python script and block them at your DNS resolver and proxy. Then hunt DNS logs for any single host sending bursts of 8 to 15 character lowercase labels under no-ip[.]org. Those pair-shaped labels stand out against normal lookup traffic, so a short burst from one host is worth an alert.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-22/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135286664734097488">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135286664734097488</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2135286664734097488">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 08:09:47 +0000</pubDate>
-      <guid isPermaLink="false">2135286664734097488</guid>
     </item>
   </channel>
 </rss>
