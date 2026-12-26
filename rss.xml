@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:02:02 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:02:35 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Reconnaissance: Hunting Targets with FOFA (Fingerprint of All)</title>
+      <link>https://hackers-arise.com/reconnaissance-hunting-targets-with-fofa-fingerprint-of-all/</link>
+      <description>CISA advisory AA24-038A cites reporting that Chinese 🇨🇳 Volt Typhoon uses FOFA to find exposed US 🇺🇸 edge devices. Blue teams can pivot on favicon hashes and default certs for C2 hunting.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136779700831682993</description>
+      <content:encoded><![CDATA[<p>CISA advisory AA24-038A cites reporting that Chinese 🇨🇳 Volt Typhoon uses FOFA to find exposed US 🇺🇸 edge devices. Blue teams can pivot on favicon hashes and default certs for C2 hunting.</p><p>#DFIR_Radar</p><p><a href="https://hackers-arise.com/reconnaissance-hunting-targets-with-fofa-fingerprint-of-all/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136779700831682993">View on X</a></p>]]></content:encoded>
+      <dc:creator>Hackers Arise</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136779700831682993</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2136779700831682993">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 11:02:35 +0000</pubDate>
+      <guid isPermaLink="false">2136779700831682993</guid>
+    </item>
     <item>
       <title>Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals</title>
       <link>https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html</link>
@@ -2340,34 +2354,6 @@ Takeaway: Precompute the candidate names from seed 42 with the report's Python s
       <source url="https://x.com/DFIR_Radar/status/2135286664734097488">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 08:09:47 +0000</pubDate>
       <guid isPermaLink="false">2135286664734097488</guid>
-    </item>
-    <item>
-      <title>OWASP CSRFGuard &lt;4.5.0 Cross-Site Request Forgery (CSRF) Protection Bypass via Non-Canonical Request Uniform Resource Identifier (URI) Paths</title>
-      <link>https://seclists.org/fulldisclosure/2026/Dec/50</link>
-      <description>CSRFGuard 4.5.0 and earlier lets attackers bypass CSRF checks by decorating a request URI with a path parameter, dot segment, or percent-encoded characters. The forged request reaches the real servlet with no token check or CSRFGuard audit entry.
-
-Technical details:
-
-- Mechanism: CsrfGuardFilter calls CsrfValidator.isValid on each request, and the validator decides protection from the raw getRequestURI value. CsrfGuardUtils.normalizeResourceURI only prepends a leading slash, so it never decodes percent escapes, strips path parameters, or resolves dot segments. The container then normalizes the path and dispatches the decorated request to the real servlet. An unprotected result returns true and skips token checks, and the decision code lives in CsrfValidator.java and CsrfGuardUtils.java.
-
-- Configuration: The flaw applies when org.owasp.csrfguard.Protect is true or an org.owasp.csrfguard.unprotected.* entry uses a wildcard. Default configuration ships exploitable examples including unprotected.Html=*.html, a /Public/* prefix rule and a regex exclusion. When the explicit protected list is used, anything not matched is treated as unprotected. Matching uses equals, prefix, extension and regex checks against the raw URI, and PropertiesConfigurationProvider gives configured pages the same leading-slash treatment.
-
-- Sample: Against csrfguard-test-jsp on Tomcat 8.5.100, a token-less POST to /HelloServlet was still redirected to /error.html after unprotected.Html=*.html was enabled. Adding a path parameter named x.html made the same request return 200 Hello World! with no token validation and no CSRFGuard rejection in the container log. The control request confirms the new rule did not unprotect the canonical path. Browsers send these decorated paths unchanged in form actions, so a cross-site HTML form can deliver the attack.
-
-- Detection: The report contains no detection content, so as general practice hunt request logs for protected endpoints carrying trailing path parameters, parameterised dot segments, or percent-encoded characters. Example patterns include a path parameter appended to deleteAccount, /ctx/%64eleteAccount, and a dot segment placed before deleteAccount. The report's table maps each rule form to a token-less request URI that CSRFGuard treats as unprotected. A 2xx response from a token-less request with no CSRFGuard rejection entry fits the bypass, and the library records nothing for the miss.
-
-- Impact: An attacker-hosted HTML form can submit a token-less state-changing request using a decorated action path, since browsers send those characters unchanged. On an unprotected classification, configured Log, Redirect and Invalidate actions never fire, so the forged request leaves no CSRFGuard audit record. The real servlet still processes the request without a token. Misclassifying a path as protected can instead block legitimate requests and cause denial of service, while the bypass works across protected and unprotected rule forms.
-
-Action: Inventory CSRFGuard versions and remove broad unprotected wildcard or regex exclusions from csrfguard[.]properties until a fixed release is applied. Hunt web request logs for protected endpoints with trailing path parameters, parameterised dot segments or percent-encoded characters. Treat a token-less 2xx response with no CSRFGuard rejection as a possible bypass, and preserve the raw request line for evidence and timeline work.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135270922386874760</description>
-      <content:encoded><![CDATA[<p>CSRFGuard 4.5.0 and earlier lets attackers bypass CSRF checks by decorating a request URI with a path parameter, dot segment, or percent-encoded characters. The forged request reaches the real servlet with no token check or CSRFGuard audit entry.</p><p>Technical details:</p><p>- Mechanism: CsrfGuardFilter calls CsrfValidator.isValid on each request, and the validator decides protection from the raw getRequestURI value. CsrfGuardUtils.normalizeResourceURI only prepends a leading slash, so it never decodes percent escapes, strips path parameters, or resolves dot segments. The container then normalizes the path and dispatches the decorated request to the real servlet. An unprotected result returns true and skips token checks, and the decision code lives in CsrfValidator.java and CsrfGuardUtils.java.</p><p>- Configuration: The flaw applies when org.owasp.csrfguard.Protect is true or an org.owasp.csrfguard.unprotected.* entry uses a wildcard. Default configuration ships exploitable examples including unprotected.Html=*.html, a /Public/* prefix rule and a regex exclusion. When the explicit protected list is used, anything not matched is treated as unprotected. Matching uses equals, prefix, extension and regex checks against the raw URI, and PropertiesConfigurationProvider gives configured pages the same leading-slash treatment.</p><p>- Sample: Against csrfguard-test-jsp on Tomcat 8.5.100, a token-less POST to /HelloServlet was still redirected to /error.html after unprotected.Html=*.html was enabled. Adding a path parameter named x.html made the same request return 200 Hello World! with no token validation and no CSRFGuard rejection in the container log. The control request confirms the new rule did not unprotect the canonical path. Browsers send these decorated paths unchanged in form actions, so a cross-site HTML form can deliver the attack.</p><p>- Detection: The report contains no detection content, so as general practice hunt request logs for protected endpoints carrying trailing path parameters, parameterised dot segments, or percent-encoded characters. Example patterns include a path parameter appended to deleteAccount, /ctx/%64eleteAccount, and a dot segment placed before deleteAccount. The report&#x27;s table maps each rule form to a token-less request URI that CSRFGuard treats as unprotected. A 2xx response from a token-less request with no CSRFGuard rejection entry fits the bypass, and the library records nothing for the miss.</p><p>- Impact: An attacker-hosted HTML form can submit a token-less state-changing request using a decorated action path, since browsers send those characters unchanged. On an unprotected classification, configured Log, Redirect and Invalidate actions never fire, so the forged request leaves no CSRFGuard audit record. The real servlet still processes the request without a token. Misclassifying a path as protected can instead block legitimate requests and cause denial of service, while the bypass works across protected and unprotected rule forms.</p><p>Action: Inventory CSRFGuard versions and remove broad unprotected wildcard or regex exclusions from csrfguard[.]properties until a fixed release is applied. Hunt web request logs for protected endpoints with trailing path parameters, parameterised dot segments or percent-encoded characters. Treat a token-less 2xx response with no CSRFGuard rejection as a possible bypass, and preserve the raw request line for evidence and timeline work.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/fulldisclosure/2026/Dec/50">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135270922386874760">View on X</a></p>]]></content:encoded>
-      <dc:creator>Full Disclosure</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135270922386874760</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2135270922386874760">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 07:07:14 +0000</pubDate>
-      <guid isPermaLink="false">2135270922386874760</guid>
     </item>
   </channel>
 </rss>
