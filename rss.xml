@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 02:02:33 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:02:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Card Skimmer Hides Stolen Data in WebRTC Channels, Evading Logs</title>
+      <link>https://www.infosecurity-magazine.com/news/jscrambler-webrtc-card-skimmer/</link>
+      <description>A card skimmer reached checkouts by 15+ routes, exfiltrating card data over WebRTC channels logs miss. Check CDN and payment-page scripts against vendor releases and redeploy code under new filenames.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136658824371048538</description>
+      <content:encoded><![CDATA[<p>A card skimmer reached checkouts by 15+ routes, exfiltrating card data over WebRTC channels logs miss. Check CDN and payment-page scripts against vendor releases and redeploy code under new filenames.</p><p>#DFIR_Radar</p><p><a href="https://www.infosecurity-magazine.com/news/jscrambler-webrtc-card-skimmer/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136658824371048538">View on X</a></p>]]></content:encoded>
+      <dc:creator>InfoSecurity Magazine</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136658824371048538</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2136658824371048538">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 03:02:16 +0000</pubDate>
+      <guid isPermaLink="false">2136658824371048538</guid>
+    </item>
     <item>
       <title>[No CVE] VotingWorks VxSuite: missing authorization, sync event forgery and unsigned configuration in VxPollbook; script execution in VxDesign</title>
       <link>https://seclists.org/oss-sec/2026/q4/1328</link>
@@ -2452,34 +2466,6 @@ Takeaway: Preserve web server and reverse proxy logs, the slides directory and L
       <source url="https://x.com/DFIR_Radar/status/2135119601726001444">DFIR Radar</source>
       <pubDate>Mon, 21 Dec 2026 21:05:57 +0000</pubDate>
       <guid isPermaLink="false">2135119601726001444</guid>
-    </item>
-    <item>
-      <title>Threat Bulletin: Attack Script and PoC Exploit Implementations for Node.js V8 JSON.parse Vulnerability</title>
-      <link>https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability</link>
-      <description>A Python launcher weaponizes public code for CVE-2026-143945, a V8 memory-corruption bug in Node.js 26, to escape JavaScript sandboxes and run shell commands on the server. It targets services that execute user-supplied JavaScript.
-
-Technical details:
-
-- Mechanism: JSON.parse on deeply nested input leaves the V8 heap corrupted, so later string operations can return the wrong object type, a type confusion. That crashes the Node.js process at minimum, and careful heap manipulation can reach remote code execution. The flaw affects Node.js 26.0.0 through 26.15.0 and 27.0.0 pre-releases up to alpha.0.3.0, was disclosed December 17, 2026, and is fixed in 26.15.1. Node.js 22 and 24 are not affected, so only 26 and 27 releases are exposed.
-
-- Launcher: Three public proof-of-concept repos appeared within a day of disclosure, two with full code-execution chains, and ReversingLabs has not tested any as working. A Python 3 launcher built on requests ports one of those chains and surfaced December 20 with SHA-256 ce751ef5ba6731fc8d3ba19079e96bad61c6d14913f02d3af3a503f12fe7a6f3. ReversingLabs analyzed the script statically. It posts three embedded JavaScript payloads as source to a target service, by default hxxp://&lt;target&gt;:3000/api/process, in customLogic beside a cmd value of id.
-
-- Probing: The launcher finds a working injection point by sending console.log('PROBE_12345') to the given endpoint and, if it is /api/sandbox, to /api/process, /api/run and /api/eval. It tries the fields customLogic, code, script, payload, data and body until the probe string returns in the response output. It then fingerprints the sandbox for WebAssembly, TextEncoder, Symbol.for, process, require and the V8 version. A local-test mode writes the payload to a temporary .js file, runs it with the local node binary, and deletes it.
-
-- Exploit chain: The vulnerability probe builds a 1,022-segment string, fails JSON.parse on '[1,\n' repeated 10,000 times, and interns it with Symbol.for(). It checks whether split('\n') returns a 4,096-character string instead of an array, an out-of-bounds heap read. The final payload sprays the heap, leaks an ArrayBuffer backing-store pointer and object maps, and plants a fake JSArray for arbitrary read and write. It overwrites a WebAssembly jump table with x86-64 shellcode that calls execve to run /bin/sh with the operator's command.
-
-- Detection: Search existing logs for POSTs to /api/process, /api/sandbox, /api/run or /api/eval whose bodies carry JavaScript with Symbol.for( together with .repeat( and JSON.parse(. Hunt the strings PROBE_12345 and [MARKER_STAGE_, and the User-Agent cve-2026-143945-poc. On hosts, alert on a node process spawning /bin/sh and on repeated Node 26 crashes or V8 FATAL ERROR / Not a native context messages. Body size and JSON depth limits stop the public PoCs, but not this launcher, which builds the nested JSON inside the target.
-
-Takeaway: Patch Node 26 installs to 26.15.1 or later and move 27.0.0 pre-releases past alpha.0.3.0, starting with services that run user-supplied JavaScript. Until then, disable script execution for untrusted users, since vm contexts and V8 isolates give no protection against a V8 bug. Also run those workers unprivileged with execve blocked by seccomp, and hunt the POST paths, PROBE_12345 and [MARKER_STAGE_ markers in logs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135104384585658740</description>
-      <content:encoded><![CDATA[<p>A Python launcher weaponizes public code for CVE-2026-143945, a V8 memory-corruption bug in Node.js 26, to escape JavaScript sandboxes and run shell commands on the server. It targets services that execute user-supplied JavaScript.</p><p>Technical details:</p><p>- Mechanism: JSON.parse on deeply nested input leaves the V8 heap corrupted, so later string operations can return the wrong object type, a type confusion. That crashes the Node.js process at minimum, and careful heap manipulation can reach remote code execution. The flaw affects Node.js 26.0.0 through 26.15.0 and 27.0.0 pre-releases up to alpha.0.3.0, was disclosed December 17, 2026, and is fixed in 26.15.1. Node.js 22 and 24 are not affected, so only 26 and 27 releases are exposed.</p><p>- Launcher: Three public proof-of-concept repos appeared within a day of disclosure, two with full code-execution chains, and ReversingLabs has not tested any as working. A Python 3 launcher built on requests ports one of those chains and surfaced December 20 with SHA-256 ce751ef5ba6731fc8d3ba19079e96bad61c6d14913f02d3af3a503f12fe7a6f3. ReversingLabs analyzed the script statically. It posts three embedded JavaScript payloads as source to a target service, by default hxxp://&lt;target&gt;:3000/api/process, in customLogic beside a cmd value of id.</p><p>- Probing: The launcher finds a working injection point by sending console.log(&#x27;PROBE_12345&#x27;) to the given endpoint and, if it is /api/sandbox, to /api/process, /api/run and /api/eval. It tries the fields customLogic, code, script, payload, data and body until the probe string returns in the response output. It then fingerprints the sandbox for WebAssembly, TextEncoder, Symbol.for, process, require and the V8 version. A local-test mode writes the payload to a temporary .js file, runs it with the local node binary, and deletes it.</p><p>- Exploit chain: The vulnerability probe builds a 1,022-segment string, fails JSON.parse on &#x27;[1,\n&#x27; repeated 10,000 times, and interns it with Symbol.for(). It checks whether split(&#x27;\n&#x27;) returns a 4,096-character string instead of an array, an out-of-bounds heap read. The final payload sprays the heap, leaks an ArrayBuffer backing-store pointer and object maps, and plants a fake JSArray for arbitrary read and write. It overwrites a WebAssembly jump table with x86-64 shellcode that calls execve to run /bin/sh with the operator&#x27;s command.</p><p>- Detection: Search existing logs for POSTs to /api/process, /api/sandbox, /api/run or /api/eval whose bodies carry JavaScript with Symbol.for( together with .repeat( and JSON.parse(. Hunt the strings PROBE_12345 and [MARKER_STAGE_, and the User-Agent cve-2026-143945-poc. On hosts, alert on a node process spawning /bin/sh and on repeated Node 26 crashes or V8 FATAL ERROR / Not a native context messages. Body size and JSON depth limits stop the public PoCs, but not this launcher, which builds the nested JSON inside the target.</p><p>Takeaway: Patch Node 26 installs to 26.15.1 or later and move 27.0.0 pre-releases past alpha.0.3.0, starting with services that run user-supplied JavaScript. Until then, disable script execution for untrusted users, since vm contexts and V8 isolates give no protection against a V8 bug. Also run those workers unprivileged with execve blocked by seccomp, and hunt the POST paths, PROBE_12345 and [MARKER_STAGE_ markers in logs.</p><p>#DFIR_Radar</p><p><a href="https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135104384585658740">View on X</a></p>]]></content:encoded>
-      <dc:creator>ReversingLabs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135104384585658740</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2135104384585658740">DFIR Radar</source>
-      <pubDate>Mon, 21 Dec 2026 20:05:28 +0000</pubDate>
-      <guid isPermaLink="false">2135104384585658740</guid>
     </item>
   </channel>
 </rss>
