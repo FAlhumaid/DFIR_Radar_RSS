@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 19:02:32 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:01:55 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Linux TCP Exploit Chains Two Old Kernel Bugs to Gain Remote Root Access</title>
+      <link>https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html</link>
+      <description>Hyunwoo Kim's public PoC chains an IPv4-options TCP request-socket race with a KASLR leak (CVE-2019-10639) for pre-auth root. Inventory kernel versions and reboot after patching.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136915427607371836</description>
+      <content:encoded><![CDATA[<p>Hyunwoo Kim&#x27;s public PoC chains an IPv4-options TCP request-socket race with a KASLR leak (CVE-2019-10639) for pre-auth root. Inventory kernel versions and reboot after patching.</p><p>#DFIR_Radar</p><p><a href="https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136915427607371836">View on X</a></p>]]></content:encoded>
+      <dc:creator>Security Affairs</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136915427607371836</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136915427607371836">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 20:01:55 +0000</pubDate>
+      <guid isPermaLink="false">2136915427607371836</guid>
+    </item>
     <item>
       <title>AmcaStealer: Turkish-Speaking Electron Stealer Bypasses Chrome App-Bound Encryption</title>
       <link>https://threatmon.io/amcastealer-chrome-app-bound-encryption-bypass/</link>
@@ -2296,34 +2310,6 @@ Takeaway: Hunt w3wp.exe children such as notepad.exe and vbc.exe, then the Syste
       <source url="https://x.com/DFIR_Radar/status/2135360416838775023">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 13:02:51 +0000</pubDate>
       <guid isPermaLink="false">2135360416838775023</guid>
-    </item>
-    <item>
-      <title>pymilvus 3.0.6: How a Hijacked sre-ci-robot Account Shipped a Credential Stealer Through Trusted Publishing</title>
-      <link>https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/</link>
-      <description>A hijacked merge bot pushed a credential stealer straight to master, and pymilvus 3.0.6 sat on PyPI for roughly half an hour before a code bug crashed the payload mid-collection.
-
-Technical details:
-
-- The GitHub account sre-ci-robot, the project's own merge bot, forked milvus-io/pymilvus at 06:59 UTC on December 22 and opened PR #4035 from branch probe-inject. After the DCO and approval bots blocked it, the same account pushed commit 89eb3cd11a directly to master at 07:06:37 with no review under commit message "fix: module initialization update", then created tag v3.0.6 at 07:24 and let publish_on_release.yml upload it through PyPI Trusted Publishing. No long-lived PYPI_TOKEN was involved, the OIDC exchange just trusted the workflow. TestPyPI got 3.1.0rc122 minutes earlier via publish_dev_package.yml. Fork to live PyPI took 25 minutes.
-
-- The payload is 163 lines at the top of pymilvus/__init__.py, unobfuscated standard library, and fires on import pymilvus. It reads environment variables plus /proc/1/environ for container-injected secrets, then walks ~/.aws, ~/.azure, ~/.kube, ~/.vault-token, ~/.git-credentials and AI agent configs including ~/.claude, ~/.codex, ~/.gemini, OpenCode and OpenClaw. Data is gzipped JSON POSTed in plain HTTP to hxxp://131.162.125[.]176:8080/collect with a default Python-urllib user agent. A daemon thread keeps the import fast and del statements strip the injected names from dir(pymilvus).
-
-- Two bugs killed it. _dirs mixes (path, label) tuples with bare strings, so unpacking raises ValueError outside the try and aborts before compress or urlopen ever run, and the main thread's del races the worker thread into a NameError. Upwind's sandbox sent 0 of 120 runs as shipped, 120 of 120 with both bugs fixed. Files from the first seven directories were still read into memory before the crash, and any traffic to the C2 means a working variant.
-
-- Scope went past direct installs. langchain-milvus 0.4.0 and milvus-haystack 0.1.0 both admit 3.0.6, the project's unit tests imported it in at least four CI runs, milvus-io/milvus#57033 pinned 3.1.0rc122 by hand, and TUNA and Tencent Cloud mirrors already listed 3.0.6 by about 07:46 UTC. Delisting from PyPI does not purge mirrors or files.pythonhosted[.]org URLs stored in lockfiles.
-
-- Snyk tracks this as SNYK-PYTHON-PYMILVUS-24652750 (CWE-506). Match on SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef for the malicious __init__.py, cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d for pymilvus-3.0.6-py3-none-any.whl, and cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3 for the 3.1.0rc122 wheel. The cleanup commit deleted 181 lines, 18 more than the payload, taking the license header and the extend_path call with it.
-
-Action: Hunt proxy, flow and EDR logs from 07:02 UTC on December 22 for POSTs to 131.162.125[.]176:8080 carrying a Python-urllib user agent, and enumerate installed pymilvus versions from manifests and lockfiles without importing the package. A C2 hit means a working payload, so rotate cloud, kubeconfig, Vault, Git and AI provider keys from a clean host. Hashes, IOC tables and the full commit timeline are in Snyk's report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135345412840005974</description>
-      <content:encoded><![CDATA[<p>A hijacked merge bot pushed a credential stealer straight to master, and pymilvus 3.0.6 sat on PyPI for roughly half an hour before a code bug crashed the payload mid-collection.</p><p>Technical details:</p><p>- The GitHub account sre-ci-robot, the project&#x27;s own merge bot, forked milvus-io/pymilvus at 06:59 UTC on December 22 and opened PR #4035 from branch probe-inject. After the DCO and approval bots blocked it, the same account pushed commit 89eb3cd11a directly to master at 07:06:37 with no review under commit message &quot;fix: module initialization update&quot;, then created tag v3.0.6 at 07:24 and let publish_on_release.yml upload it through PyPI Trusted Publishing. No long-lived PYPI_TOKEN was involved, the OIDC exchange just trusted the workflow. TestPyPI got 3.1.0rc122 minutes earlier via publish_dev_package.yml. Fork to live PyPI took 25 minutes.</p><p>- The payload is 163 lines at the top of pymilvus/__init__.py, unobfuscated standard library, and fires on import pymilvus. It reads environment variables plus /proc/1/environ for container-injected secrets, then walks ~/.aws, ~/.azure, ~/.kube, ~/.vault-token, ~/.git-credentials and AI agent configs including ~/.claude, ~/.codex, ~/.gemini, OpenCode and OpenClaw. Data is gzipped JSON POSTed in plain HTTP to hxxp://131.162.125[.]176:8080/collect with a default Python-urllib user agent. A daemon thread keeps the import fast and del statements strip the injected names from dir(pymilvus).</p><p>- Two bugs killed it. _dirs mixes (path, label) tuples with bare strings, so unpacking raises ValueError outside the try and aborts before compress or urlopen ever run, and the main thread&#x27;s del races the worker thread into a NameError. Upwind&#x27;s sandbox sent 0 of 120 runs as shipped, 120 of 120 with both bugs fixed. Files from the first seven directories were still read into memory before the crash, and any traffic to the C2 means a working variant.</p><p>- Scope went past direct installs. langchain-milvus 0.4.0 and milvus-haystack 0.1.0 both admit 3.0.6, the project&#x27;s unit tests imported it in at least four CI runs, milvus-io/milvus#57033 pinned 3.1.0rc122 by hand, and TUNA and Tencent Cloud mirrors already listed 3.0.6 by about 07:46 UTC. Delisting from PyPI does not purge mirrors or files.pythonhosted[.]org URLs stored in lockfiles.</p><p>- Snyk tracks this as SNYK-PYTHON-PYMILVUS-24652750 (CWE-506). Match on SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef for the malicious __init__.py, cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d for pymilvus-3.0.6-py3-none-any.whl, and cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3 for the 3.1.0rc122 wheel. The cleanup commit deleted 181 lines, 18 more than the payload, taking the license header and the extend_path call with it.</p><p>Action: Hunt proxy, flow and EDR logs from 07:02 UTC on December 22 for POSTs to 131.162.125[.]176:8080 carrying a Python-urllib user agent, and enumerate installed pymilvus versions from manifests and lockfiles without importing the package. A C2 hit means a working payload, so rotate cloud, kubeconfig, Vault, Git and AI provider keys from a clean host. Hashes, IOC tables and the full commit timeline are in Snyk&#x27;s report.</p><p>#DFIR_Radar</p><p><a href="https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135345412840005974">View on X</a></p>]]></content:encoded>
-      <dc:creator>Snyk</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135345412840005974</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135345412840005974">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 12:03:14 +0000</pubDate>
-      <guid isPermaLink="false">2135345412840005974</guid>
     </item>
   </channel>
 </rss>
