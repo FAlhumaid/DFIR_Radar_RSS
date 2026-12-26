@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 16:03:06 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:02:10 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>MongoDB warns of critical flaw enabling admin password resets</title>
+      <link>https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/</link>
+      <description>CVE-2026-155101 lets unauthenticated attackers reset MongoDB Ops Manager's Global Owner password via Unicode case-fold twin accounts, not yet exploited in the wild. Hunt Ops Manager logs for case-fold twin registrations.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136870192445624764</description>
+      <content:encoded><![CDATA[<p>CVE-2026-155101 lets unauthenticated attackers reset MongoDB Ops Manager&#x27;s Global Owner password via Unicode case-fold twin accounts, not yet exploited in the wild. Hunt Ops Manager logs for case-fold twin registrations.</p><p>#DFIR_Radar</p><p><a href="https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136870192445624764">View on X</a></p>]]></content:encoded>
+      <dc:creator>Bleeping Computer</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136870192445624764</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2136870192445624764">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 17:02:10 +0000</pubDate>
+      <guid isPermaLink="false">2136870192445624764</guid>
+    </item>
     <item>
       <title>Lazarus Rewrites BLINDINGCAN Backdoor After Intrusion in Japan</title>
       <link>https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html</link>
@@ -2312,34 +2326,6 @@ Takeaway: Hunt for a LaunchAgent named com.updatechecker.myrandapp with a StartI
       <source url="https://x.com/DFIR_Radar/status/2135330113474412851">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 11:02:27 +0000</pubDate>
       <guid isPermaLink="false">2135330113474412851</guid>
-    </item>
-    <item>
-      <title>That's Awkward - Official Milvus SDK on PyPI Hijacked, delivers a Credential Stealer that doesn't actually work</title>
-      <link>https://research.jfrog.com/post/pymilvus-pypi-compromise/</link>
-      <description>The official pymilvus SDK, with about 3.3 million monthly downloads, shipped version 3.0.6 through its own CI bot with an import-time credential stealer, and a coding bug kept it from sending anything.
-
-Technical details:
-
-- The attacker did not upload a lookalike package. The project's CI bot account sre-ci-robot pushed the payload straight to master without a pull request, published release v3.0.6, and the project's own release workflow built and uploaded it to PyPI (commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be). The GitHub code was reverted a minute later, but the published artifact stayed live as the latest PyPI version, so a plain pip install pulled it. A second malicious build, 3.1.0rc122, went to TestPyPI.
-
-- Only pymilvus/__init__.py changed, with 162 lines inserted above the original Zilliz copyright header. It opens with a Chinese-language 🇨🇳 docstring titled Supply chain injection: pymilvus package that reads like the attacker's planning notes: standard library only, a background daemon thread so the import does not block, every call wrapped in try/except, no output, gzip compression and a 3-second timeout. The rest of the SDK is unchanged and works normally.
-
-- On import, a daemon thread reads os.environ and parses /proc/1/environ, then walks home directories two levels deep for files up to 512 KB. Targets include shell history (.bash_history, .zsh_history), cloud and infrastructure paths (~/.aws, ~/.azure, ~/.kube, ~/.vault-token), source control files (~/.git-credentials, ~/.gitlab-token) and AI coding tools (~/.claude, ~/.claude.json, ~/.codex, ~/.gemini/oauth_creds.json, OpenCode auth.json and opencode.json). The AI tool targets are the notable shift: assistant configs holding API keys and OAuth tokens now sit beside cloud credentials in a developer stealer.
-
-- _send() packs the collected data into one JSON object tagged with source pymilvus and a UTC timestamp, gzips it and POSTs it over plain HTTP to hxxp[:]//131.162.125[.]176[:]8080/collect, then deletes its helper functions and aliased imports from the module namespace so runtime inspection of pymilvus looks clean. In the published 3.0.6 it never reaches urlopen: the _dirs list mixes (path, label) tuples with a plain string for ~/.kube, and the unpack outside the inner try raises ValueError: too many values to unpack. The outer try in _send() swallows the error, so files from the first seven directories, including ~/.claude and ~/.aws, are read and then discarded.
-
-- Detection and remediation in the report: JFrog Xray ID XRAY-1214168 covers both versions. Check with pip show pymilvus without importing, uninstall 3.0.6 or 3.1.0rc122, pin pymilvus==3.0.5 as the last known clean release, then search lockfiles, container images, CI caches and internal mirrors for the bad versions and rebuild affected environments.
-
-Action: Block 131.162.125[.]176 and hunt egress logs for connections to port 8080. If any connection is found, assume compromise and rotate every credential reachable from that host from a clean machine. Even with none found, rotate cloud, Git, Vault, Kubernetes and AI tool credentials on hosts and CI jobs that imported the malicious version and hold sensitive secrets, since the bug that stopped exfil is luck, not a safeguard. IOCs are listed in the report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135324191339552853</description>
-      <content:encoded><![CDATA[<p>The official pymilvus SDK, with about 3.3 million monthly downloads, shipped version 3.0.6 through its own CI bot with an import-time credential stealer, and a coding bug kept it from sending anything.</p><p>Technical details:</p><p>- The attacker did not upload a lookalike package. The project&#x27;s CI bot account sre-ci-robot pushed the payload straight to master without a pull request, published release v3.0.6, and the project&#x27;s own release workflow built and uploaded it to PyPI (commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be). The GitHub code was reverted a minute later, but the published artifact stayed live as the latest PyPI version, so a plain pip install pulled it. A second malicious build, 3.1.0rc122, went to TestPyPI.</p><p>- Only pymilvus/__init__.py changed, with 162 lines inserted above the original Zilliz copyright header. It opens with a Chinese-language 🇨🇳 docstring titled Supply chain injection: pymilvus package that reads like the attacker&#x27;s planning notes: standard library only, a background daemon thread so the import does not block, every call wrapped in try/except, no output, gzip compression and a 3-second timeout. The rest of the SDK is unchanged and works normally.</p><p>- On import, a daemon thread reads os.environ and parses /proc/1/environ, then walks home directories two levels deep for files up to 512 KB. Targets include shell history (.bash_history, .zsh_history), cloud and infrastructure paths (~/.aws, ~/.azure, ~/.kube, ~/.vault-token), source control files (~/.git-credentials, ~/.gitlab-token) and AI coding tools (~/.claude, ~/.claude.json, ~/.codex, ~/.gemini/oauth_creds.json, OpenCode auth.json and opencode.json). The AI tool targets are the notable shift: assistant configs holding API keys and OAuth tokens now sit beside cloud credentials in a developer stealer.</p><p>- _send() packs the collected data into one JSON object tagged with source pymilvus and a UTC timestamp, gzips it and POSTs it over plain HTTP to hxxp[:]//131.162.125[.]176[:]8080/collect, then deletes its helper functions and aliased imports from the module namespace so runtime inspection of pymilvus looks clean. In the published 3.0.6 it never reaches urlopen: the _dirs list mixes (path, label) tuples with a plain string for ~/.kube, and the unpack outside the inner try raises ValueError: too many values to unpack. The outer try in _send() swallows the error, so files from the first seven directories, including ~/.claude and ~/.aws, are read and then discarded.</p><p>- Detection and remediation in the report: JFrog Xray ID XRAY-1214168 covers both versions. Check with pip show pymilvus without importing, uninstall 3.0.6 or 3.1.0rc122, pin pymilvus==3.0.5 as the last known clean release, then search lockfiles, container images, CI caches and internal mirrors for the bad versions and rebuild affected environments.</p><p>Action: Block 131.162.125[.]176 and hunt egress logs for connections to port 8080. If any connection is found, assume compromise and rotate every credential reachable from that host from a clean machine. Even with none found, rotate cloud, Git, Vault, Kubernetes and AI tool credentials on hosts and CI jobs that imported the malicious version and hold sensitive secrets, since the bug that stopped exfil is luck, not a safeguard. IOCs are listed in the report.</p><p>#DFIR_Radar</p><p><a href="https://research.jfrog.com/post/pymilvus-pypi-compromise/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135324191339552853">View on X</a></p>]]></content:encoded>
-      <dc:creator>JFrog Security Research</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135324191339552853</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2135324191339552853">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 10:38:55 +0000</pubDate>
-      <guid isPermaLink="false">2135324191339552853</guid>
     </item>
   </channel>
 </rss>
