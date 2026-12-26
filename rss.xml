@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 23:01:56 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:02:43 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</title>
+      <link>https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html</link>
+      <description>Nine news sites including khaleejtimes[.]com served Coruna and DarkSword iOS exploit kits through tampered CDN JavaScript. Check templates for weifile or /channel/ injections and update iOS.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136613637905055920</description>
+      <content:encoded><![CDATA[<p>Nine news sites including khaleejtimes[.]com served Coruna and DarkSword iOS exploit kits through tampered CDN JavaScript. Check templates for weifile or /channel/ injections and update iOS.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136613637905055920">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2136613637905055920</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2136613637905055920">DFIR Radar</source>
+      <pubDate>Sat, 26 Dec 2026 00:02:43 +0000</pubDate>
+      <guid isPermaLink="false">2136613637905055920</guid>
+    </item>
     <item>
       <title>Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</title>
       <link>https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</link>
@@ -2494,34 +2508,6 @@ Takeaway: Treat a workflow-platform breach as a cross-service credential inciden
       <source url="https://x.com/DFIR_Radar/status/2135074725722312967">DFIR Radar</source>
       <pubDate>Mon, 21 Dec 2026 18:07:37 +0000</pubDate>
       <guid isPermaLink="false">2135074725722312967</guid>
-    </item>
-    <item>
-      <title>Investigating Windows code tampering in ntdll.dll with Elastic Defend</title>
-      <link>https://www.elastic.co/security-labs/blog/ntdll-code-tampering-elastic-defend</link>
-      <description>Patching NtTraceEvent's page in ntdll.dll lets malware return early and drop ETW events. In its own testing, Elastic Defend found a protection change starting far from that function dodges function alerts. Elastic Defend 9.7 now tags the targeted section.
-
-Technical details:
-
-- Mechanism: ntdll.dll loads into every process and exposes native routines, including syscall stubs, that call into the kernel. NtTraceEvent submits trace events, so patching it lets a process suppress events it would otherwise hand to ETW. Writing 0xC3, the x86 ret instruction, to the function's first byte makes it return before emitting anything. The report saw this during research into TELEPUZ and notes EDR products use the same protection change to install hooks.
-
-- Page granularity: VirtualProtect changes page protections in the calling process and VirtualProtectEx does the same in another. Windows applies the change to whole pages, typically 4 KiB on x64, so any request touching the page holding NtTraceEvent exposes the function. The report's test program requested a range starting 0x100 bytes before the function and ending just past it. It wrote the ret byte, then restored the original read and execute protection.
-
-- The gap: In the report's test, a request that began at an offset from NtTraceEvent but still covered it made the function writable without firing the function-specific alert. Why the starting address mattered became the open question behind the change. Elastic Defend 9.7 adds section-level reporting so .text shows up whether or not the function alert fires. Pair that section value with the requested protection and the calling process when you triage.
-
-- Telemetry: The section value lands in process.Ext.api.metadata.target_section and currently covers .text only. Enrichment is enabled by default and can be disabled by setting windows.advanced.events.system_dll_enrichment to false in the Advanced Policy. The field sits alongside existing rule engine logic for NTDLL unhooking, NTDLL memory protection changes, and writes into these functions through WriteVirtualMemory. Use it to detect any change that makes ntdll.dll executable code writable.
-
-- Triage: When a process makes part of ntdll.dll's .text section writable, identify the requesting process first. Rule out expected sources, since security software, network monitoring tools, and application compatibility components change page protections legitimately. Where call stack information exists, check the calling module to judge whether the activity fits your environment. Record the address range, the requested protection value, and the requesting process together for the ticket.
-
-Takeaway: Hunt VirtualProtect and VirtualProtectEx events whose target resolves into ntdll.dll .text, then pivot on the requesting process, the requested protection, and the calling module. The report includes a C program that patches NtTraceEvent, so you can run it on a test host to confirm your pipeline captures the section field.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135043654309814433</description>
-      <content:encoded><![CDATA[<p>Patching NtTraceEvent&#x27;s page in ntdll.dll lets malware return early and drop ETW events. In its own testing, Elastic Defend found a protection change starting far from that function dodges function alerts. Elastic Defend 9.7 now tags the targeted section.</p><p>Technical details:</p><p>- Mechanism: ntdll.dll loads into every process and exposes native routines, including syscall stubs, that call into the kernel. NtTraceEvent submits trace events, so patching it lets a process suppress events it would otherwise hand to ETW. Writing 0xC3, the x86 ret instruction, to the function&#x27;s first byte makes it return before emitting anything. The report saw this during research into TELEPUZ and notes EDR products use the same protection change to install hooks.</p><p>- Page granularity: VirtualProtect changes page protections in the calling process and VirtualProtectEx does the same in another. Windows applies the change to whole pages, typically 4 KiB on x64, so any request touching the page holding NtTraceEvent exposes the function. The report&#x27;s test program requested a range starting 0x100 bytes before the function and ending just past it. It wrote the ret byte, then restored the original read and execute protection.</p><p>- The gap: In the report&#x27;s test, a request that began at an offset from NtTraceEvent but still covered it made the function writable without firing the function-specific alert. Why the starting address mattered became the open question behind the change. Elastic Defend 9.7 adds section-level reporting so .text shows up whether or not the function alert fires. Pair that section value with the requested protection and the calling process when you triage.</p><p>- Telemetry: The section value lands in process.Ext.api.metadata.target_section and currently covers .text only. Enrichment is enabled by default and can be disabled by setting windows.advanced.events.system_dll_enrichment to false in the Advanced Policy. The field sits alongside existing rule engine logic for NTDLL unhooking, NTDLL memory protection changes, and writes into these functions through WriteVirtualMemory. Use it to detect any change that makes ntdll.dll executable code writable.</p><p>- Triage: When a process makes part of ntdll.dll&#x27;s .text section writable, identify the requesting process first. Rule out expected sources, since security software, network monitoring tools, and application compatibility components change page protections legitimately. Where call stack information exists, check the calling module to judge whether the activity fits your environment. Record the address range, the requested protection value, and the requesting process together for the ticket.</p><p>Takeaway: Hunt VirtualProtect and VirtualProtectEx events whose target resolves into ntdll.dll .text, then pivot on the requesting process, the requested protection, and the calling module. The report includes a C program that patches NtTraceEvent, so you can run it on a test host to confirm your pipeline captures the section field.</p><p>#DFIR_Radar</p><p><a href="https://www.elastic.co/security-labs/blog/ntdll-code-tampering-elastic-defend">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135043654309814433">View on X</a></p>]]></content:encoded>
-      <dc:creator>Elastic Security Labs</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135043654309814433</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2135043654309814433">DFIR Radar</source>
-      <pubDate>Mon, 21 Dec 2026 16:04:10 +0000</pubDate>
-      <guid isPermaLink="false">2135043654309814433</guid>
     </item>
   </channel>
 </rss>
