@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 06:01:59 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 07:02:23 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</title>
+      <link>https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html</link>
+      <description>Unauthenticated Cacti admin accounts can be created via /cacti/user_admin.php/logout.php/ where nginx skips file checks, CVSS 9.8, no fix, GHSA-qpc4-4j9q-wc9g. Review Cacti users for rogue admins.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137444029617021237</description>
+      <content:encoded><![CDATA[<p>Unauthenticated Cacti admin accounts can be created via /cacti/user_admin.php/logout.php/ where nginx skips file checks, CVSS 9.8, no fix, GHSA-qpc4-4j9q-wc9g. Review Cacti users for rogue admins.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137444029617021237">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137444029617021237</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137444029617021237">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 07:02:23 +0000</pubDate>
+      <guid isPermaLink="false">2137444029617021237</guid>
+    </item>
     <item>
       <title>Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</title>
       <link>https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html</link>
@@ -2226,36 +2240,6 @@ Action: Rotate secrets, API keys, and service account credentials shared with Iv
       <source url="https://x.com/DFIR_Radar/status/2135496093064384844">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 22:01:59 +0000</pubDate>
       <guid isPermaLink="false">2135496093064384844</guid>
-    </item>
-    <item>
-      <title>Analysis of a proprietary mesh network protocol</title>
-      <link>http://blog.quarkslab.com/analysis-of-a-proprietary-mesh-network-protocol.html</link>
-      <description>The mesh key protecting Awox's Telink Mesh bulbs is 8 hex characters zero-padded to 16 bytes, and researchers brute-force the whole keyspace in about 4 minutes on a 16-core machine, then decrypt and inject mesh traffic.
-
-Technical details:
-
-- The shared LTK is generated on Awox's servers from the set 0-9 a-f and left-padded with zeros to 16 bytes, so only 16^8 values, roughly 4 billion, stand between radio proximity and the key. Once known, the LTK decrypts payloads and lets an attacker inject new ones, because the scheme mirrors AES-CCM, CTR mode for confidentiality plus a CBC-MAC and a 4-byte MIC.
-
-- Frames run standard BLE through L2CAP and then carry the Telink Mesh payload: SNO sequence number, SRC, DST, TTL for routing, then Opcode and Params. The 16-byte mesh name and 16-byte mesh password come from the companion app, derive the access address that isolates one network from another, and double as the BLE interface credentials.
-
-- OTA-over-mesh sends opcode 0xC6 with vendor ID 0x0211 carrying 13-byte chunks addressed by index, and 0xC7 and 0xC8 packets handle missed-chunk recovery. The index is never bounds-checked: flash address = chunk_index × 0xD, so requesting indices 0x9278 and 0x9279 makes the master resend the bytes spanning 0x77020, where the mesh password sits. The readable range is 0x0 to 0x7FFFF, and an authenticated BLE connection must already exist before the OTA starts.
-
-- On the slave the same unchecked index writes to 0x40000 + chunk_index × 0xD after a forged OTA-start packet, 0xC6 0x0211 01 ff, where only the second and fourth version bytes are validated so 0xFF passes, plus a required 0x04 flag. NOR flash limits this to clearing bits, yet 0xFF-padded chunks at indices 0x43B3 and 0x43B4 zero the 16-byte password at 0x77020, after which the normal pairing flow installs a new one.
-
-- The BLE interface fails on its own too. The pairing characteristic buffer is never reset after a legitimate client disconnects, so an attacker who reads the stored random value and proof and writes it back authenticates without knowing the mesh name or password. OTA packets on that characteristic are unencrypted and firmware is unsigned, so the researchers pushed a minimal firmware that broadcasts the mesh password in BLE advertising packets. A failed proof in the LTK-retrieval flow also leaves the temporary session key derived from the attacker's random value, so a request ending in the proof aa aa aa aa aa aa aa aa bb cc dd ee ff 11 22 33 sets the key to aa aa aa aa aa aa aa aa 00 00 00 00 00 00 00 00.
-
-- An unsanitized L2CAP length lets decryption run up to 230 bytes past the payload into the DMA ring buffer, 4 slots of 64 bytes with 12-byte headers, XORing a keystream built from attacker-controlled IV and session key bytes, enough to overwrite a function pointer and plant TC32 shellcode calling mesh_security_enable(0) from 8-byte light-scene containers. On Awox firmware the memory layout blocks that route to code execution. The firmware work required pulling over 130 TC32 images from the Smart Control APK, building a Ghidra Sleigh spec for the instruction set, and flashing a TLSR8266F512 over SWS with a Telink BDT programmer.
-
-Takeaway: Treat BLE proximity to a mesh device as network access. Rotate any 8-hex-character LTK for a full random 16-byte key, and hunt for reads of the pairing characteristic on devices with no live BLE session, since that read is the replay bootstrap. The analysis confirms the BLE flaws are present on the Awox devices tested.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135481302837321815</description>
-      <content:encoded><![CDATA[<p>The mesh key protecting Awox&#x27;s Telink Mesh bulbs is 8 hex characters zero-padded to 16 bytes, and researchers brute-force the whole keyspace in about 4 minutes on a 16-core machine, then decrypt and inject mesh traffic.</p><p>Technical details:</p><p>- The shared LTK is generated on Awox&#x27;s servers from the set 0-9 a-f and left-padded with zeros to 16 bytes, so only 16^8 values, roughly 4 billion, stand between radio proximity and the key. Once known, the LTK decrypts payloads and lets an attacker inject new ones, because the scheme mirrors AES-CCM, CTR mode for confidentiality plus a CBC-MAC and a 4-byte MIC.</p><p>- Frames run standard BLE through L2CAP and then carry the Telink Mesh payload: SNO sequence number, SRC, DST, TTL for routing, then Opcode and Params. The 16-byte mesh name and 16-byte mesh password come from the companion app, derive the access address that isolates one network from another, and double as the BLE interface credentials.</p><p>- OTA-over-mesh sends opcode 0xC6 with vendor ID 0x0211 carrying 13-byte chunks addressed by index, and 0xC7 and 0xC8 packets handle missed-chunk recovery. The index is never bounds-checked: flash address = chunk_index × 0xD, so requesting indices 0x9278 and 0x9279 makes the master resend the bytes spanning 0x77020, where the mesh password sits. The readable range is 0x0 to 0x7FFFF, and an authenticated BLE connection must already exist before the OTA starts.</p><p>- On the slave the same unchecked index writes to 0x40000 + chunk_index × 0xD after a forged OTA-start packet, 0xC6 0x0211 01 ff, where only the second and fourth version bytes are validated so 0xFF passes, plus a required 0x04 flag. NOR flash limits this to clearing bits, yet 0xFF-padded chunks at indices 0x43B3 and 0x43B4 zero the 16-byte password at 0x77020, after which the normal pairing flow installs a new one.</p><p>- The BLE interface fails on its own too. The pairing characteristic buffer is never reset after a legitimate client disconnects, so an attacker who reads the stored random value and proof and writes it back authenticates without knowing the mesh name or password. OTA packets on that characteristic are unencrypted and firmware is unsigned, so the researchers pushed a minimal firmware that broadcasts the mesh password in BLE advertising packets. A failed proof in the LTK-retrieval flow also leaves the temporary session key derived from the attacker&#x27;s random value, so a request ending in the proof aa aa aa aa aa aa aa aa bb cc dd ee ff 11 22 33 sets the key to aa aa aa aa aa aa aa aa 00 00 00 00 00 00 00 00.</p><p>- An unsanitized L2CAP length lets decryption run up to 230 bytes past the payload into the DMA ring buffer, 4 slots of 64 bytes with 12-byte headers, XORing a keystream built from attacker-controlled IV and session key bytes, enough to overwrite a function pointer and plant TC32 shellcode calling mesh_security_enable(0) from 8-byte light-scene containers. On Awox firmware the memory layout blocks that route to code execution. The firmware work required pulling over 130 TC32 images from the Smart Control APK, building a Ghidra Sleigh spec for the instruction set, and flashing a TLSR8266F512 over SWS with a Telink BDT programmer.</p><p>Takeaway: Treat BLE proximity to a mesh device as network access. Rotate any 8-hex-character LTK for a full random 16-byte key, and hunt for reads of the pairing characteristic on devices with no live BLE session, since that read is the replay bootstrap. The analysis confirms the BLE flaws are present on the Awox devices tested.</p><p>#DFIR_Radar</p><p><a href="http://blog.quarkslab.com/analysis-of-a-proprietary-mesh-network-protocol.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135481302837321815">View on X</a></p>]]></content:encoded>
-      <dc:creator>Quarkslab</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135481302837321815</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2135481302837321815">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 21:03:13 +0000</pubDate>
-      <guid isPermaLink="false">2135481302837321815</guid>
     </item>
   </channel>
 </rss>
