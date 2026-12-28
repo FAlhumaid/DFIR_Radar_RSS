@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 14:03:56 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 15:04:31 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Free open-source scanner finds AWS roles that can make themselves admin</title>
+      <link>https://www.helpnetsecurity.com/2026/12/28/pathbreak-audit-aws-privilege-escalation/</link>
+      <description>Pathbreak's free pathbreak-audit flags AWS IAM privilege escalation, including iam:PassRole plus lambda:CreateFunction and iam:CreatePolicyVersion. Treat findings as leads: it ignores SCPs and permission boundaries, and misses 10 of 91 paths.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137565360870318341</description>
+      <content:encoded><![CDATA[<p>Pathbreak&#x27;s free pathbreak-audit flags AWS IAM privilege escalation, including iam:PassRole plus lambda:CreateFunction and iam:CreatePolicyVersion. Treat findings as leads: it ignores SCPs and permission boundaries, and misses 10 of 91 paths.</p><p>#DFIR_Radar</p><p><a href="https://www.helpnetsecurity.com/2026/12/28/pathbreak-audit-aws-privilege-escalation/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137565360870318341">View on X</a></p>]]></content:encoded>
+      <dc:creator>Help Net Security</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137565360870318341</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137565360870318341">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 15:04:31 +0000</pubDate>
+      <guid isPermaLink="false">2137565360870318341</guid>
+    </item>
     <item>
       <title>InfoSec News Nuggets: 12/28/2026</title>
       <link>https://aboutdfir.com/infosec-news-nuggets-12-28-2026/</link>
@@ -2170,34 +2184,6 @@ Action: Check handsets with *#21# and clear forwarding with ##21#, block MSBuild
       <source url="https://x.com/DFIR_Radar/status/2135617545730470346">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 06:04:36 +0000</pubDate>
       <guid isPermaLink="false">2135617545730470346</guid>
-    </item>
-    <item>
-      <title>Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access</title>
-      <link>https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/</link>
-      <description>Storm-3429 used client secrets exposed in an Ivanti ITSM database to sign in app-only as each tenant's own Ivanti integrations, mapped tenants through Microsoft Graph and searched mailboxes for passwords and secrets.
-
-Technical details:
-
-- Initial access: no user account, no interactive sign-in, no MFA. The actor authenticated app-only as each tenant's single-tenant Ivanti integrations, display names such as Ivanti Entra ID Connector, Ivanti Service Manager (ISM) and Ivanti ITSM Email, using client secrets stored in Ivanti ITSM, so every tenant has its own application ID that only that tenant can rotate or disable. First confirmed sign-in 08:13 UTC on December 18, 2026, then a wider wave from 22:16 UTC December 19 to 01:40 UTC December 20 (burst 01:35 to 01:40) from 23 cloud-hosted IPs in one autonomous system geolocating to Hong Kong, each address used against 13 to 24 tenants. User agents were python-requests/2.31.0, Python-urllib/3.12 and curl/7.88.1. Failed attempts return AADSTS7000215 and AADSTS7000222, meaning the secret had been replaced or expired. The addresses are in the report's IOC table, for example 43.162.217[.]241 and 101.32.76[.]2.
-
-- Recon: Graph reads tracked each application's permissions and covered tenant details, users, groups, directory roles, and applications and service principals with their permission grants and credential metadata. Where Intune permissions existed it also read managed devices, compliance state, app assignments, Win32 app content versions, scripts and enrollment configurations, which exposes the device and software inventory of the tenant.
-
-- Persistence: between December 18 and 21 the actor used app-only tokens to add client secrets and certificates to other applications and service principals in the same tenant and later signed in with them. Added secrets were set to expire in December 2028, certificates in January 2027. Join SignInActivityId in Microsoft Graph activity logs to UniqueTokenIdentifier in service principal sign-in logs, match ServicePrincipalCredentialKeyId on the later sign-ins, and check ClientAuthMethod (1 for a secret, 2 for a certificate).
-
-- Collection: mailbox searches looked like GET /users/{mailbox}/messages?$search="password" OR "secret" OR vpn OR sql OR "connection string" OR "api key" OR "passwd" with select on subject, from, receivedDateTime, bodyPreview and hasAttachments, then GET /users/{mailbox}/messages/{message-id} for full bodies. The terms land in the RequestUri field of Microsoft Graph activity logs, and Exchange Online mailbox audit records including MailItemsAccessed events should be reviewed.
-
-- Azure: POST listKeys on storage accounts, listClusterAdminCredential on AKS clusters (returning a kubeconfig with cluster-admin), a Key Vault role assignment read, and a virtualMachines runCommand request to start a VM whose output was not observed. Key Vault logs show the scripted probes as SecretList, KeyList and CertificateList.
-
-Action: Hunt service principal sign-in logs, Microsoft Graph activity logs and Entra audit logs from December 17, 2026, focusing on credentials added by an application rather than a user. The report publishes the hunting queries, the IOC table and two Defender XDR alerts for this activity. Export logs before retention expires, then disable sign-in on affected service principals instead of deleting them and rotate every exposed secret.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135602023890362546</description>
-      <content:encoded><![CDATA[<p>Storm-3429 used client secrets exposed in an Ivanti ITSM database to sign in app-only as each tenant&#x27;s own Ivanti integrations, mapped tenants through Microsoft Graph and searched mailboxes for passwords and secrets.</p><p>Technical details:</p><p>- Initial access: no user account, no interactive sign-in, no MFA. The actor authenticated app-only as each tenant&#x27;s single-tenant Ivanti integrations, display names such as Ivanti Entra ID Connector, Ivanti Service Manager (ISM) and Ivanti ITSM Email, using client secrets stored in Ivanti ITSM, so every tenant has its own application ID that only that tenant can rotate or disable. First confirmed sign-in 08:13 UTC on December 18, 2026, then a wider wave from 22:16 UTC December 19 to 01:40 UTC December 20 (burst 01:35 to 01:40) from 23 cloud-hosted IPs in one autonomous system geolocating to Hong Kong, each address used against 13 to 24 tenants. User agents were python-requests/2.31.0, Python-urllib/3.12 and curl/7.88.1. Failed attempts return AADSTS7000215 and AADSTS7000222, meaning the secret had been replaced or expired. The addresses are in the report&#x27;s IOC table, for example 43.162.217[.]241 and 101.32.76[.]2.</p><p>- Recon: Graph reads tracked each application&#x27;s permissions and covered tenant details, users, groups, directory roles, and applications and service principals with their permission grants and credential metadata. Where Intune permissions existed it also read managed devices, compliance state, app assignments, Win32 app content versions, scripts and enrollment configurations, which exposes the device and software inventory of the tenant.</p><p>- Persistence: between December 18 and 21 the actor used app-only tokens to add client secrets and certificates to other applications and service principals in the same tenant and later signed in with them. Added secrets were set to expire in December 2028, certificates in January 2027. Join SignInActivityId in Microsoft Graph activity logs to UniqueTokenIdentifier in service principal sign-in logs, match ServicePrincipalCredentialKeyId on the later sign-ins, and check ClientAuthMethod (1 for a secret, 2 for a certificate).</p><p>- Collection: mailbox searches looked like GET /users/{mailbox}/messages?$search=&quot;password&quot; OR &quot;secret&quot; OR vpn OR sql OR &quot;connection string&quot; OR &quot;api key&quot; OR &quot;passwd&quot; with select on subject, from, receivedDateTime, bodyPreview and hasAttachments, then GET /users/{mailbox}/messages/{message-id} for full bodies. The terms land in the RequestUri field of Microsoft Graph activity logs, and Exchange Online mailbox audit records including MailItemsAccessed events should be reviewed.</p><p>- Azure: POST listKeys on storage accounts, listClusterAdminCredential on AKS clusters (returning a kubeconfig with cluster-admin), a Key Vault role assignment read, and a virtualMachines runCommand request to start a VM whose output was not observed. Key Vault logs show the scripted probes as SecretList, KeyList and CertificateList.</p><p>Action: Hunt service principal sign-in logs, Microsoft Graph activity logs and Entra audit logs from December 17, 2026, focusing on credentials added by an application rather than a user. The report publishes the hunting queries, the IOC table and two Defender XDR alerts for this activity. Export logs before retention expires, then disable sign-in on affected service principals instead of deleting them and rotate every exposed secret.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135602023890362546">View on X</a></p>]]></content:encoded>
-      <dc:creator>Microsoft Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135602023890362546</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135602023890362546">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 05:02:55 +0000</pubDate>
-      <guid isPermaLink="false">2135602023890362546</guid>
     </item>
   </channel>
 </rss>
