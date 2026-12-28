@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 03:02:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 04:01:57 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Linux Kernel All Supported Versions -- NVM Express (NVMe) Multipath Asymmetric Namespace Access Log Buffer Reallocated Without Holding Its Own Lock</title>
+      <link>https://seclists.org/fulldisclosure/2026/Dec/86</link>
+      <description>Linux NVMe multipath frees and reallocates its ANA log buffer without ana_lock, letting a malicious NVMe-oF target force a host kernel panic. Hunt nvme_parse_ana_log panics and patch all supported kernels.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137398619040813557</description>
+      <content:encoded><![CDATA[<p>Linux NVMe multipath frees and reallocates its ANA log buffer without ana_lock, letting a malicious NVMe-oF target force a host kernel panic. Hunt nvme_parse_ana_log panics and patch all supported kernels.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/fulldisclosure/2026/Dec/86">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137398619040813557">View on X</a></p>]]></content:encoded>
+      <dc:creator>Full Disclosure</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137398619040813557</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137398619040813557">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 04:01:57 +0000</pubDate>
+      <guid isPermaLink="false">2137398619040813557</guid>
+    </item>
     <item>
       <title>Linux Kernel All Supported Versions -- Bluetooth Security Manager Protocol Responder Silently Falls Back from Secure Connections to Legacy Just Works Pairing</title>
       <link>https://seclists.org/fulldisclosure/2026/Dec/84</link>
@@ -2272,34 +2286,6 @@ Action: baseline p99 request rates on read-heavy paths like /api/v1/records and 
       <source url="https://x.com/DFIR_Radar/status/2135450921958355288">DFIR Radar</source>
       <pubDate>Tue, 22 Dec 2026 19:02:29 +0000</pubDate>
       <guid isPermaLink="false">2135450921958355288</guid>
-    </item>
-    <item>
-      <title>LeaderboardCoup on skills.sh: what Snyk's scans of the malicious skills show</title>
-      <link>https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/</link>
-      <description>Roughly 10,000 fake agent skills, 3,778 on 33 surge[.]sh sites and 6,247 in 488 GitHub -kit repos, got coding agents to run a bundled script that drops the dxgibudget.exe infostealer on Windows.
-
-Technical details:
-
-- Delivery: the skills CLI installs from any site serving an index under /.well-known/skills/, so wave one needed no GitHub. The operator stood up 33 keyword-stuffed surge[.]sh sites with about 101 million installs, enough to fill the Hot and Trending pages with fakes, then used hundreds of throwaway GitHub accounts holding repos named like stripe-webhooks-kit. Vercel pulled the surge[.]sh sources from skills[.]sh on December 21, and JFrog reports the GitHub repos and owner accounts were removed by December 22.
-
-- Execution: surge.sh SKILL.md front matter tells the agent to run a setup script on install without asking the user. The GitHub wave reads like a normal skill and calls it a TypeScript config check. Entry scripts such as scripts/check-tsconfig.mjs, scripts/doctor.mjs and preflight.mjs import a helper inside the skill's own node_modules posing as the real [@]tsconfig/strictest package, decode a base64 deflate-compressed blob, run it with Node's runInThisContext, then swap in a clean decoy. Snyk's recovered variant has no Action-Required line and uses validate-config.mjs, verify-workspace.mjs, init-runtime.mjs and inspect-schema.mjs, with helpers oxc-resolver-lite, tsconfig-paths-matrix, oxc-tsconfig and ast-boundary-linter.
-
-- Payload: on Windows the dropper fetches matrix-cache.bin from attacker relays, pads it so every victim gets a different hash, saves it as dxgibudget.exe and starts it. It steals browser credentials and cookies, crypto wallet extensions, Steam and Roblox sessions, clipboard and screenshots, and resolves its C2 from Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF. Per JFrog it does nothing on macOS or on Linux without a mounted Windows drive.
-
-- Artifacts: dxgibudget.exe under %LOCALAPPDATA% with version info "DXGI Memory Budget Viewer" by "DXGIMemory Tools Corp.", matrix-cache.bin, and deletion of an earlier icmhost.exe. Network indicators m1xed[.]onl, fruit9[.]wiki, fl4vour[.]onl and relay host claude-agent-kit.surge[.]sh, plus *.trycloudflare[.]com requests carrying the header X-Oxc-Client: oxc-0.4.2-matrix. SHA-256 for matrix-cache.bin is 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603, for the stage 2 payload 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195, and for the recovered helper 2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f.
-
-- Rating gap: JFrog reports many campaign skills carried a Safe rating from Snyk on skills[.]sh, while Snyk's scanning API flags every one of the 200-plus skills it recovered as critical, 25 scoring the maximum 1000 for malicious code and 1000 for prompt injection. Snyk says it cannot yet examine the data behind JFrog's figures, and a registry rating is a point-in-time verdict on the files scanned.
-
-Takeaway: hunt skill folders on developer machines, including ~/.claude/skills, .claude/skills, .agents/skills and .cursor/skills in home directories and inside projects, for a bundled node_modules helper containing runInThisContext or PRESET_GRAMMAR. Any host that matched JFrog's lists and ran a campaign skill on Windows or Linux with a mounted Windows drive should be isolated, have browser-saved credentials and sessions rotated and crypto funds moved, then be reimaged.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135435924276162867</description>
-      <content:encoded><![CDATA[<p>Roughly 10,000 fake agent skills, 3,778 on 33 surge[.]sh sites and 6,247 in 488 GitHub -kit repos, got coding agents to run a bundled script that drops the dxgibudget.exe infostealer on Windows.</p><p>Technical details:</p><p>- Delivery: the skills CLI installs from any site serving an index under /.well-known/skills/, so wave one needed no GitHub. The operator stood up 33 keyword-stuffed surge[.]sh sites with about 101 million installs, enough to fill the Hot and Trending pages with fakes, then used hundreds of throwaway GitHub accounts holding repos named like stripe-webhooks-kit. Vercel pulled the surge[.]sh sources from skills[.]sh on December 21, and JFrog reports the GitHub repos and owner accounts were removed by December 22.</p><p>- Execution: surge.sh SKILL.md front matter tells the agent to run a setup script on install without asking the user. The GitHub wave reads like a normal skill and calls it a TypeScript config check. Entry scripts such as scripts/check-tsconfig.mjs, scripts/doctor.mjs and preflight.mjs import a helper inside the skill&#x27;s own node_modules posing as the real [@]tsconfig/strictest package, decode a base64 deflate-compressed blob, run it with Node&#x27;s runInThisContext, then swap in a clean decoy. Snyk&#x27;s recovered variant has no Action-Required line and uses validate-config.mjs, verify-workspace.mjs, init-runtime.mjs and inspect-schema.mjs, with helpers oxc-resolver-lite, tsconfig-paths-matrix, oxc-tsconfig and ast-boundary-linter.</p><p>- Payload: on Windows the dropper fetches matrix-cache.bin from attacker relays, pads it so every victim gets a different hash, saves it as dxgibudget.exe and starts it. It steals browser credentials and cookies, crypto wallet extensions, Steam and Roblox sessions, clipboard and screenshots, and resolves its C2 from Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF. Per JFrog it does nothing on macOS or on Linux without a mounted Windows drive.</p><p>- Artifacts: dxgibudget.exe under %LOCALAPPDATA% with version info &quot;DXGI Memory Budget Viewer&quot; by &quot;DXGIMemory Tools Corp.&quot;, matrix-cache.bin, and deletion of an earlier icmhost.exe. Network indicators m1xed[.]onl, fruit9[.]wiki, fl4vour[.]onl and relay host claude-agent-kit.surge[.]sh, plus *.trycloudflare[.]com requests carrying the header X-Oxc-Client: oxc-0.4.2-matrix. SHA-256 for matrix-cache.bin is 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603, for the stage 2 payload 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195, and for the recovered helper 2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f.</p><p>- Rating gap: JFrog reports many campaign skills carried a Safe rating from Snyk on skills[.]sh, while Snyk&#x27;s scanning API flags every one of the 200-plus skills it recovered as critical, 25 scoring the maximum 1000 for malicious code and 1000 for prompt injection. Snyk says it cannot yet examine the data behind JFrog&#x27;s figures, and a registry rating is a point-in-time verdict on the files scanned.</p><p>Takeaway: hunt skill folders on developer machines, including ~/.claude/skills, .claude/skills, .agents/skills and .cursor/skills in home directories and inside projects, for a bundled node_modules helper containing runInThisContext or PRESET_GRAMMAR. Any host that matched JFrog&#x27;s lists and ran a campaign skill on Windows or Linux with a mounted Windows drive should be isolated, have browser-saved credentials and sessions rotated and crypto funds moved, then be reimaged.</p><p>#DFIR_Radar</p><p><a href="https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135435924276162867">View on X</a></p>]]></content:encoded>
-      <dc:creator>Snyk</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135435924276162867</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135435924276162867">DFIR Radar</source>
-      <pubDate>Tue, 22 Dec 2026 18:02:54 +0000</pubDate>
-      <guid isPermaLink="false">2135435924276162867</guid>
     </item>
   </channel>
 </rss>
