@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 21:02:35 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 22:02:49 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget</title>
+      <link>https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html</link>
+      <description>Attacker chained React2Shell (CVE-2025-55182) into a Turkish 🇹🇷 firm's Kubernetes cluster, stole the LiteLLM master key and minted a $1,000,000 virtual key. Audit LiteLLM keys and database access.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137670629033734264</description>
+      <content:encoded><![CDATA[<p>Attacker chained React2Shell (CVE-2025-55182) into a Turkish 🇹🇷 firm&#x27;s Kubernetes cluster, stole the LiteLLM master key and minted a $1,000,000 virtual key. Audit LiteLLM keys and database access.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137670629033734264">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137670629033734264</comments>
+      <category>CLOUD SECURITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137670629033734264">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 22:02:49 +0000</pubDate>
+      <guid isPermaLink="false">2137670629033734264</guid>
+    </item>
     <item>
       <title>CVE-2026-139910: Apache Karaf: console file-access built-ins are not restricted by RBAC</title>
       <link>https://seclists.org/oss-sec/2026/q4/1369</link>
@@ -2118,34 +2132,6 @@ Action: Compare install sources in shell history and agent skill directories aga
       <source url="https://x.com/DFIR_Radar/status/2135722897524109537">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 13:03:13 +0000</pubDate>
       <guid isPermaLink="false">2135722897524109537</guid>
-    </item>
-    <item>
-      <title>The signed checkpoint that told two different stories: the Verus-Ethereum incident</title>
-      <link>https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/</link>
-      <description>A valid notary signature was not enough. On 23 July 2026 the Verus-Ethereum bridge paid out roughly $7.32M to $7.54M because Verus and Ethereum parsed the same signed notarization and selected different state roots.
-
-Technical details:
-
-- The divergence is in duplicate proof root entries. Verus inserts each proof root into a std::map keyed by system ID with proofRoots.insert(std::make_pair(oneRoot.systemID, oneRoot)), so a plain insert keeps the first matching entry and later duplicates sit behind it. The Ethereum Solidity parser loops the array and reassigns stateRoot on every entry where systemID == VERUS, so the last match wins. Eleven legitimate notary daemons validated the serialized bytes on the Verus interpretation and signed, leaving no broken signature and no stolen validator key.
-
-- Timeline as reconstructed from public sources: at 01:48 UTC the attacker ran a genuine 0.01 VRSC cross-chain export through the normal converter and export workflow to generate real bridge transaction structure and references. Two Ethereum transactions called setLatestData() at 03:23:35 and 03:41:47 UTC, carrying the malicious notarizations and leaving Ethereum trusting the attacker's root. At 03:45:59 UTC the fabricated import landed, with tampered CrossChainExport fields hashtransfers, numInputs and firstinput, and the contract released reserves.
-
-- A second, independent failure made the payout possible: the VerusProof contract checks hashedTransfers == hashReserveTransfers, systemSourceID == VERUS and destSystemID == VETH, which confirms internal consistency but not economic backing on the source chain. Backward Labs published a proof-of-concept showing the full transfer lifecycle is not verified on the Verus side, including origin, transfer identity, count and backing value, and that nothing confirms the export object genuinely authorizes the requested amount.
-
-- Evidence handling matters here. The Verus block explorer displayed only the decoded, normalized legitimate roots, so the extra malicious entries were invisible in its view. Preserve the complete serialized notarizations and record every proof root entry in original order, including repeated system IDs, plus block context, notarization references, signature evidence and the source transactions. On Ethereum pull raw calldata and receipts for both setLatestData() calls, compare the stored trusted root before and after each, then retain the exploit transaction's calldata, execution trace, storage changes and transfer logs. Off-chain, collect Bridgekeeper logs, node and RPC records, deployment histories, release versions and the exact deployed bytecode with compiler settings before they age out.
-
-- This is not the first hit. A May 2026 incident on the same bridge was reported at roughly $11.58M, and Verus shipped v1.2.17 on 3 July 2026 with a hardened transaction proof aimed at helping the Ethereum contract distinguish a validated export from data that resembles one. That fix corrected one exploited path, and the duplicate-root mechanics and over-value payouts remained. The report publishes an IOC table covering the exploit transaction, attacker address, profit address, bridge contract, VerusProof contract, both state updates and the export request.
-
-Takeaway: build detection before payout, not after. Quarantine any notarization carrying more than one proof root for the same system ID, decode the same serialized bytes with separate Verus-side, Ethereum-side and reference parsers and alert on any disagreement in selected root, system ID, block height or amount, and compare verified source value against the requested release asset by asset. The report's IOCs and its monitoring and differential-testing model give you the starting points.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135707756002783355</description>
-      <content:encoded><![CDATA[<p>A valid notary signature was not enough. On 23 July 2026 the Verus-Ethereum bridge paid out roughly $7.32M to $7.54M because Verus and Ethereum parsed the same signed notarization and selected different state roots.</p><p>Technical details:</p><p>- The divergence is in duplicate proof root entries. Verus inserts each proof root into a std::map keyed by system ID with proofRoots.insert(std::make_pair(oneRoot.systemID, oneRoot)), so a plain insert keeps the first matching entry and later duplicates sit behind it. The Ethereum Solidity parser loops the array and reassigns stateRoot on every entry where systemID == VERUS, so the last match wins. Eleven legitimate notary daemons validated the serialized bytes on the Verus interpretation and signed, leaving no broken signature and no stolen validator key.</p><p>- Timeline as reconstructed from public sources: at 01:48 UTC the attacker ran a genuine 0.01 VRSC cross-chain export through the normal converter and export workflow to generate real bridge transaction structure and references. Two Ethereum transactions called setLatestData() at 03:23:35 and 03:41:47 UTC, carrying the malicious notarizations and leaving Ethereum trusting the attacker&#x27;s root. At 03:45:59 UTC the fabricated import landed, with tampered CrossChainExport fields hashtransfers, numInputs and firstinput, and the contract released reserves.</p><p>- A second, independent failure made the payout possible: the VerusProof contract checks hashedTransfers == hashReserveTransfers, systemSourceID == VERUS and destSystemID == VETH, which confirms internal consistency but not economic backing on the source chain. Backward Labs published a proof-of-concept showing the full transfer lifecycle is not verified on the Verus side, including origin, transfer identity, count and backing value, and that nothing confirms the export object genuinely authorizes the requested amount.</p><p>- Evidence handling matters here. The Verus block explorer displayed only the decoded, normalized legitimate roots, so the extra malicious entries were invisible in its view. Preserve the complete serialized notarizations and record every proof root entry in original order, including repeated system IDs, plus block context, notarization references, signature evidence and the source transactions. On Ethereum pull raw calldata and receipts for both setLatestData() calls, compare the stored trusted root before and after each, then retain the exploit transaction&#x27;s calldata, execution trace, storage changes and transfer logs. Off-chain, collect Bridgekeeper logs, node and RPC records, deployment histories, release versions and the exact deployed bytecode with compiler settings before they age out.</p><p>- This is not the first hit. A May 2026 incident on the same bridge was reported at roughly $11.58M, and Verus shipped v1.2.17 on 3 July 2026 with a hardened transaction proof aimed at helping the Ethereum contract distinguish a validated export from data that resembles one. That fix corrected one exploited path, and the duplicate-root mechanics and over-value payouts remained. The report publishes an IOC table covering the exploit transaction, attacker address, profit address, bridge contract, VerusProof contract, both state updates and the export request.</p><p>Takeaway: build detection before payout, not after. Quarantine any notarization carrying more than one proof root for the same system ID, decode the same serialized bytes with separate Verus-side, Ethereum-side and reference parsers and alert on any disagreement in selected root, system ID, block height or amount, and compare verified source value against the requested release asset by asset. The report&#x27;s IOCs and its monitoring and differential-testing model give you the starting points.</p><p>#DFIR_Radar</p><p><a href="https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135707756002783355">View on X</a></p>]]></content:encoded>
-      <dc:creator>Kaspersky SecureList</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135707756002783355</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135707756002783355">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 12:03:03 +0000</pubDate>
-      <guid isPermaLink="false">2135707756002783355</guid>
     </item>
   </channel>
 </rss>
