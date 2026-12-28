@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 13:04:37 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:03:56 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>InfoSec News Nuggets: 12/28/2026</title>
+      <link>https://aboutdfir.com/infosec-news-nuggets-12-28-2026/</link>
+      <description>Vim CVE-2026-160591 (CVSS 8.5) lets crafted text files run commands in terminal Vim before 9.2.1608. ScyllaDB Cloud's SSRF breach exposed 11 customers' code and credentials. Patch Vim, rotate ScyllaDB secrets.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137550113102835820</description>
+      <content:encoded><![CDATA[<p>Vim CVE-2026-160591 (CVSS 8.5) lets crafted text files run commands in terminal Vim before 9.2.1608. ScyllaDB Cloud&#x27;s SSRF breach exposed 11 customers&#x27; code and credentials. Patch Vim, rotate ScyllaDB secrets.</p><p>#DFIR_Radar</p><p><a href="https://aboutdfir.com/infosec-news-nuggets-12-28-2026/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137550113102835820">View on X</a></p>]]></content:encoded>
+      <dc:creator>AboutDFIR</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137550113102835820</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137550113102835820">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 14:03:56 +0000</pubDate>
+      <guid isPermaLink="false">2137550113102835820</guid>
+    </item>
     <item>
       <title>Investigate Timelines Manually in Timesketch</title>
       <link>https://www.halkynconsulting.co.uk/a/2026/12/timesketch-manual-investigation/</link>
@@ -2184,34 +2198,6 @@ Action: Hunt service principal sign-in logs, Microsoft Graph activity logs and E
       <source url="https://x.com/DFIR_Radar/status/2135602023890362546">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 05:02:55 +0000</pubDate>
       <guid isPermaLink="false">2135602023890362546</guid>
-    </item>
-    <item>
-      <title>Defending against a critical JSON.parse vulnerability in Node.js</title>
-      <link>https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/</link>
-      <description>CVE-2026-143945 (CVSS 9.8): a use-after-free in Node.js 26's V8 14.6 JSON.parse(). One malformed nested JSON request crashes the process, and RCE has been reproduced under narrow conditions. No in-the-wild exploitation observed.
-
-Technical details:
-
-- The flaw is a use-after-free (CWE-416) in the JSON parser of V8 14.6, the engine shipped with Node.js 26. When JSON.parse() rejects certain deeply nested, malformed documents it throws the expected SyntaxError but the process keeps running with corrupted memory. Catching the error does not stop the corruption, and neither does a web framework's built-in JSON body parser. No privileges or user interaction are required, so any unauthenticated attacker who can send JSON to the app can trigger it. Disclosed December 17, 2026, CVE assigned by the OpenJS Foundation.
-
-- Impact splits two ways in the report's terms. Denial of service: the Node.js process can crash even behind a reverse proxy such as nginx. RCE: a privately reported exploit achieved code execution against a minimal HTTP app on an official Node.js 26.15.0 build, and the Node.js security team reproduced it. Public proof-of-concept code crashes a vulnerable app with a single request. The report assesses denial of service likely presents the more immediate threat, with no exploitation observed in Microsoft customer environments.
-
-- The reported RCE needed all three of: the application returns the parsed JSON in its HTTP response (attacker-controlled response size), the exact Node.js build the exploit was written for, and direct HTTP access with no reverse proxy in the path. nginx in front stopped the reported exploit, though it does not prevent crashes. Those conditions are specific to that exploit, and Microsoft notes other ways to turn the corruption into code execution may exist. Affected: Node.js 26 through 26.15.0 and Node.js 27 alpha through 27.0.0-alpha.0.3.0. Node.js 22 and 24 use earlier V8 versions without the vulnerable code.
-
-- Post-exploitation pattern Microsoft maps to this path: reconnaissance commands whoami, id, pwd, or uname launched by a Node.js process, then a payload downloaded with curl or wget and piped into sh or bash to open a reverse shell. Microsoft Defender Antivirus names the PoC as Trojan:JS/CVE-2026-143945.DA!MTB and Trojan:JS/CVE-2026-143945.DD!MTB, with Linux detections HackTool:Linux/NodeRevShell.A, HackTool:Linux/NodeRevShell.B, HackTool:Linux/SuspNodeActivity.A, and HackTool:Linux/SuspNodeActivity.B. Mapped techniques are T1190, T1499.004, T1059.004, T1105, T1033, and T1082, which the report states are potential, not observed.
-
-- The report ships five advanced hunting queries using Defender Vulnerability Management assessment data, software inventory, and Defender for Endpoint process data: one for assets with Defender Vulnerability Management assessment data for the CVE (including non-onboarded internet-facing cloud assets), one for vulnerable Node.js 26 and 27 alpha installations listed internet-facing first, one for devices that recently ran a vulnerable version in the last 30 days, one for Node.js processes spawning a shell, and one for Node.js spawning sh, bash, or dash with curl or wget piped to a shell. Treat unexpected Node.js crashes, repeated malformed JSON requests, unusual child processes, unauthorized file changes, and suspicious outbound connections as leads, not proof of exploitation.
-
-Action: Run query 4 to catch Node.js spawning sh, bash, cmd.exe, or powershell.exe, and query 5 for node or nodejs spawning sh, bash, or dash with curl or wget piped into a shell. Use queries 1 and 2 to find internet-facing assets on vulnerable builds, noting query 2 relies on inventory and does not show the runtime version in use. Upgrade to Node.js 26.15.1 or 27.0.0-alpha.0.4.0, restart every Node.js process, and rebuild containers from fixed base images, since upgrade alone does not evict an attacker already on the host.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135586768162283968</description>
-      <content:encoded><![CDATA[<p>CVE-2026-143945 (CVSS 9.8): a use-after-free in Node.js 26&#x27;s V8 14.6 JSON.parse(). One malformed nested JSON request crashes the process, and RCE has been reproduced under narrow conditions. No in-the-wild exploitation observed.</p><p>Technical details:</p><p>- The flaw is a use-after-free (CWE-416) in the JSON parser of V8 14.6, the engine shipped with Node.js 26. When JSON.parse() rejects certain deeply nested, malformed documents it throws the expected SyntaxError but the process keeps running with corrupted memory. Catching the error does not stop the corruption, and neither does a web framework&#x27;s built-in JSON body parser. No privileges or user interaction are required, so any unauthenticated attacker who can send JSON to the app can trigger it. Disclosed December 17, 2026, CVE assigned by the OpenJS Foundation.</p><p>- Impact splits two ways in the report&#x27;s terms. Denial of service: the Node.js process can crash even behind a reverse proxy such as nginx. RCE: a privately reported exploit achieved code execution against a minimal HTTP app on an official Node.js 26.15.0 build, and the Node.js security team reproduced it. Public proof-of-concept code crashes a vulnerable app with a single request. The report assesses denial of service likely presents the more immediate threat, with no exploitation observed in Microsoft customer environments.</p><p>- The reported RCE needed all three of: the application returns the parsed JSON in its HTTP response (attacker-controlled response size), the exact Node.js build the exploit was written for, and direct HTTP access with no reverse proxy in the path. nginx in front stopped the reported exploit, though it does not prevent crashes. Those conditions are specific to that exploit, and Microsoft notes other ways to turn the corruption into code execution may exist. Affected: Node.js 26 through 26.15.0 and Node.js 27 alpha through 27.0.0-alpha.0.3.0. Node.js 22 and 24 use earlier V8 versions without the vulnerable code.</p><p>- Post-exploitation pattern Microsoft maps to this path: reconnaissance commands whoami, id, pwd, or uname launched by a Node.js process, then a payload downloaded with curl or wget and piped into sh or bash to open a reverse shell. Microsoft Defender Antivirus names the PoC as Trojan:JS/CVE-2026-143945.DA!MTB and Trojan:JS/CVE-2026-143945.DD!MTB, with Linux detections HackTool:Linux/NodeRevShell.A, HackTool:Linux/NodeRevShell.B, HackTool:Linux/SuspNodeActivity.A, and HackTool:Linux/SuspNodeActivity.B. Mapped techniques are T1190, T1499.004, T1059.004, T1105, T1033, and T1082, which the report states are potential, not observed.</p><p>- The report ships five advanced hunting queries using Defender Vulnerability Management assessment data, software inventory, and Defender for Endpoint process data: one for assets with Defender Vulnerability Management assessment data for the CVE (including non-onboarded internet-facing cloud assets), one for vulnerable Node.js 26 and 27 alpha installations listed internet-facing first, one for devices that recently ran a vulnerable version in the last 30 days, one for Node.js processes spawning a shell, and one for Node.js spawning sh, bash, or dash with curl or wget piped to a shell. Treat unexpected Node.js crashes, repeated malformed JSON requests, unusual child processes, unauthorized file changes, and suspicious outbound connections as leads, not proof of exploitation.</p><p>Action: Run query 4 to catch Node.js spawning sh, bash, cmd.exe, or powershell.exe, and query 5 for node or nodejs spawning sh, bash, or dash with curl or wget piped into a shell. Use queries 1 and 2 to find internet-facing assets on vulnerable builds, noting query 2 relies on inventory and does not show the runtime version in use. Upgrade to Node.js 26.15.1 or 27.0.0-alpha.0.4.0, restart every Node.js process, and rebuild containers from fixed base images, since upgrade alone does not evict an attacker already on the host.</p><p>#DFIR_Radar</p><p><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135586768162283968">View on X</a></p>]]></content:encoded>
-      <dc:creator>Microsoft Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135586768162283968</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2135586768162283968">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 04:02:18 +0000</pubDate>
-      <guid isPermaLink="false">2135586768162283968</guid>
     </item>
   </channel>
 </rss>
