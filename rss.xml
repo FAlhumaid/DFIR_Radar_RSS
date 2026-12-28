@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 18:03:04 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:02:23 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo</title>
+      <link>https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html</link>
+      <description>SafeDep tied npm packages raster-svg, raster-decode, raster-run to CryRaster, hiding a 64 MB installer in an SVG to drop CryBound RAT. Hunt for breakingxz[.]lat traffic, then remove both packages.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137625224120304125</description>
+      <content:encoded><![CDATA[<p>SafeDep tied npm packages raster-svg, raster-decode, raster-run to CryRaster, hiding a 64 MB installer in an SVG to drop CryBound RAT. Hunt for breakingxz[.]lat traffic, then remove both packages.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137625224120304125">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137625224120304125</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2137625224120304125">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 19:02:23 +0000</pubDate>
+      <guid isPermaLink="false">2137625224120304125</guid>
+    </item>
     <item>
       <title>Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation</title>
       <link>https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html</link>
@@ -2144,36 +2158,6 @@ Takeaway: Preserve Entra ID sign-in and audit logs, Microsoft Graph activity rec
       <source url="https://x.com/DFIR_Radar/status/2135677724769255909">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 10:03:43 +0000</pubDate>
       <guid isPermaLink="false">2135677724769255909</guid>
-    </item>
-    <item>
-      <title>Anatomy of a Linux Kill-Chain: Phantom Droppers, Rootkits, and the Criticality of Ecosystem-Wide Incident Response</title>
-      <link>https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit/</link>
-      <description>After Group-IB contained an XMRig cryptominer, the actors re-entered through a trusted third party and used GDB to inject libaudit.so into live sshd, hooking pam_authenticate to steal credentials in memory.
-
-Technical details:
-
-- The second wave came through IP space belonging to a trusted third party, not through the hardened internal perimeter. Containment of the first XMRig breach left that supply-chain blind spot open, which is how the actors regained a foothold.
-
-- First stage, the "Phantom Dropper", is a statically linked C ELF packed with UPX. Its large size is deliberate: it bundles the C standard libraries so it runs on any Linux distribution. It does not carry the malware itself. It uses the system's own curl and tar to pull the payload, so egress and archive extraction come from legitimate binaries rather than a staged dropper.
-
-- Fileless execution runs through Perl issuing syscall 319 (memfd_create) on x86_64, allocating an anonymous file in RAM, piping the downloaded binary into it and executing from memory. The exec command renames the malicious thread to /usr/bin/python3 -q so it blends into top and ps. Hunt memfd-backed executables: /proc/&lt;pid&gt;/exe resolving to /memfd:name, dlopen/execve of anonymous memory, and python3 -q command lines on hosts with no script that would justify them.
-
-- Second stage is a 3MB statically linked C++ binary that drops its library (libaudit.so) and timestomps before anchoring. Because the report shows deliberate timestamp manipulation, dates read from the filesystem on these hosts are not a reliable timeline. Date the intrusion from process, login and network records, and treat libaudit.so outside its expected library path or with timestamps inconsistent with its package as suspect.
-
-- Live process injection targets running SSH daemons. The malware enumerates them with pgrep sshd, then weaponizes the system's own GNU Debugger: gdb attaches to the live legitimate sshd process and forces dlopen, loading libaudit.so into that process's memory space. Constructors inside the C++ library run on load and hook the active pam_authenticate functions, so typed credentials are captured within milliseconds and exfiltrated to a local compromised host and a remote C2 server without dropping a single connection. Look for gdb attached to sshd, ptrace activity against sshd, and libaudit.so appearing in /proc/&lt;pid&gt;/maps for a process that should never have loaded it.
-
-- For durable access across future sessions the actors deploy a Ring 3 (userland) rootkit that manipulates the Pluggable Authentication Modules architecture, so captured authentication flows and PAM behavior can no longer be trusted as evidence. The report's IOC table lists the C2 domain login.thegov[.]win alongside SHA-256, SHA-1 and MD5 hashes for the payloads.
-
-Action: On any host where SSH credential exposure is suspected, check for gdb or ptrace attached to sshd, libaudit.so mapped into sshd, and memfd-executed processes, then verify PAM configuration and module hashes against a known-good baseline rather than trusting file timestamps. IOCs are in Group-IB's report.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135662394370052541</description>
-      <content:encoded><![CDATA[<p>After Group-IB contained an XMRig cryptominer, the actors re-entered through a trusted third party and used GDB to inject libaudit.so into live sshd, hooking pam_authenticate to steal credentials in memory.</p><p>Technical details:</p><p>- The second wave came through IP space belonging to a trusted third party, not through the hardened internal perimeter. Containment of the first XMRig breach left that supply-chain blind spot open, which is how the actors regained a foothold.</p><p>- First stage, the &quot;Phantom Dropper&quot;, is a statically linked C ELF packed with UPX. Its large size is deliberate: it bundles the C standard libraries so it runs on any Linux distribution. It does not carry the malware itself. It uses the system&#x27;s own curl and tar to pull the payload, so egress and archive extraction come from legitimate binaries rather than a staged dropper.</p><p>- Fileless execution runs through Perl issuing syscall 319 (memfd_create) on x86_64, allocating an anonymous file in RAM, piping the downloaded binary into it and executing from memory. The exec command renames the malicious thread to /usr/bin/python3 -q so it blends into top and ps. Hunt memfd-backed executables: /proc/&lt;pid&gt;/exe resolving to /memfd:name, dlopen/execve of anonymous memory, and python3 -q command lines on hosts with no script that would justify them.</p><p>- Second stage is a 3MB statically linked C++ binary that drops its library (libaudit.so) and timestomps before anchoring. Because the report shows deliberate timestamp manipulation, dates read from the filesystem on these hosts are not a reliable timeline. Date the intrusion from process, login and network records, and treat libaudit.so outside its expected library path or with timestamps inconsistent with its package as suspect.</p><p>- Live process injection targets running SSH daemons. The malware enumerates them with pgrep sshd, then weaponizes the system&#x27;s own GNU Debugger: gdb attaches to the live legitimate sshd process and forces dlopen, loading libaudit.so into that process&#x27;s memory space. Constructors inside the C++ library run on load and hook the active pam_authenticate functions, so typed credentials are captured within milliseconds and exfiltrated to a local compromised host and a remote C2 server without dropping a single connection. Look for gdb attached to sshd, ptrace activity against sshd, and libaudit.so appearing in /proc/&lt;pid&gt;/maps for a process that should never have loaded it.</p><p>- For durable access across future sessions the actors deploy a Ring 3 (userland) rootkit that manipulates the Pluggable Authentication Modules architecture, so captured authentication flows and PAM behavior can no longer be trusted as evidence. The report&#x27;s IOC table lists the C2 domain login.thegov[.]win alongside SHA-256, SHA-1 and MD5 hashes for the payloads.</p><p>Action: On any host where SSH credential exposure is suspected, check for gdb or ptrace attached to sshd, libaudit.so mapped into sshd, and memfd-executed processes, then verify PAM configuration and module hashes against a known-good baseline rather than trusting file timestamps. IOCs are in Group-IB&#x27;s report.</p><p>#DFIR_Radar</p><p><a href="https://www.group-ib.com/blog/linux-kill-chain-phantom-dropper-rootkit/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135662394370052541">View on X</a></p>]]></content:encoded>
-      <dc:creator>Group-IB</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135662394370052541</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135662394370052541">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 09:02:48 +0000</pubDate>
-      <guid isPermaLink="false">2135662394370052541</guid>
     </item>
   </channel>
 </rss>
