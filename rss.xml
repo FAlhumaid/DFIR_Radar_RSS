@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 17:02:49 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 18:03:04 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation</title>
+      <link>https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html</link>
+      <description>Unknown actors backdoored nine AdalFlow PyPI releases (1.1.5 to 1.1.13) with a stealer that persists via a .pth file. Hunt site-packages for zzzz_adlrt.pth and dbus-session-helper persistence.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137610294839173499</description>
+      <content:encoded><![CDATA[<p>Unknown actors backdoored nine AdalFlow PyPI releases (1.1.5 to 1.1.13) with a stealer that persists via a .pth file. Hunt site-packages for zzzz_adlrt.pth and dbus-session-helper persistence.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137610294839173499">View on X</a></p>]]></content:encoded>
+      <dc:creator>The Hacker News</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137610294839173499</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2137610294839173499">DFIR Radar</source>
+      <pubDate>Mon, 28 Dec 2026 18:03:04 +0000</pubDate>
+      <guid isPermaLink="false">2137610294839173499</guid>
+    </item>
     <item>
       <title>How we traced an AWS intrusion to three CyberStrikeAI hosts</title>
       <link>https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure</link>
@@ -2160,34 +2174,6 @@ Action: On any host where SSH credential exposure is suspected, check for gdb or
       <source url="https://x.com/DFIR_Radar/status/2135662394370052541">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 09:02:48 +0000</pubDate>
       <guid isPermaLink="false">2135662394370052541</guid>
-    </item>
-    <item>
-      <title>Global Kerberos SPN in Server 2028: krbdsvc Explained</title>
-      <link>https://www.huntress.com/blog/global-kerberos-spn-krbdsvc</link>
-      <description>Windows Server 2028 preview builds ship a new Kerberos principal, KrbGlobal, held by auto-created dMSA krbdsvc. Forging its key yields a silver ticket that opened a DC C$ share in the lab.
-
-Technical details:
-
-- Feature_GlobalSPNFeature in kdcsvc.dll is a WIL flag, id 60678017 (0x039DDF81), off by default and gated by functional level 11. With it on, a cifs/&lt;domain&gt; request that sets the canonicalize KDC option is rewritten to KrbGlobal/&lt;domain&gt; and returned as an AES256 service ticket encrypted under krbdsvc. Without the bit the KDC returns KDC_ERR_S_PRINCIPAL_UNKNOWN. The DLL path runs I_GetTGSTicket to KdcIsGlobalKerberosSpn, KdcValidateGlobalKerberosSpnPolicy, KdcTryGlobalKerberosSpn, and KdcGetKerbGlobalAccountInfo. EnableGlobalKerberosSpnSupport under HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Kerberos\Parameters is an off switch when set to 0.
-
-- krbdsvc is a dMSA on well-known RID 505, created automatically on a 2028 forest. On the lab DC it appeared about four and a half minutes after the KDS root key passed its 10-hour wait. If an armed KDC asks for its keys at startup and gets 0xC00002A1 (STATUS_DS_NO_ATTRIBUTE_OR_VALUE), it never signals ready, so the KDC can show as started while no Kerberos request works. Snapshot and verify an effective KDS root key before arming.
-
-- The flag is stored obfuscated: 60678017 maps to 64078991 under HKLM\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8, where EnabledState = 2 means enabled and 1 means disabled. The report used ViVeTool /enable /id:60678017 and a reboot, since the KDC runs in lsass and caches the flag. None of the 4,727 feature subkeys on that DC was named 60678017, and the 2028 KDC carries 22 such WIL features.
-
-- Forging: krbdsvc's AES256 key derives from the KDS root key, the Golden dMSA path for recovering dMSA keys offline from ntds.dit, LDAP, or DCSync. The key must match the current 30-day managed password interval or the DC rejects it. The report's Rubeus globalspn command builds a silver ticket with a Domain Admin PAC and sname KrbGlobal/&lt;domain&gt;, and the same command with the present option sends it over raw SMB2, since the normal Windows cache path did not use the imported ticket. Against an armed 2028 DC the session setup returned STATUS_SUCCESS and a tree connect opened C$ with 19 entries.
-
-- Detection: with Kerberos service ticket success auditing, canonicalization writes Event 4769 with ServiceName krbdsvc$. On the preview build all 89 krbdsvc$ events had garbled client address, encryption type, and status because two extra bytes precede the service SID, while about 500 events for other services were fine, so match on service name. The KDC ETW provider Microsoft.Windows.Security.Kdc (GUID F2C3D846-1D17-5388-62FA-3839E9C67C80, keyword 0x400000000000) emits KdcGlobalSpnRequest with Success, IsRodc, and KerbError, and KdcGlobalSpnFeatureState with EnableSource at policy load. Feature flips leave no patch or file change, so audit writes to FeatureManagement\Overrides\* with 4657 or Sysmon Event 13, use Event 12 for first-time subkeys, and correlate with 4698 scheduled tasks or 4624 logon types 3, 4, or 5. The report includes a minimal Sysmon rule tested on a lab DC.
-
-Takeaway: Baseline 4769 ServiceName krbdsvc$ and the two KdcGlobalSpn ETW events, watch the obfuscated override key 64078991 plus EnableGlobalKerberosSpnSupport for changes, and use the minimal Sysmon rule the report includes for the override paths. This is not a vulnerability, because forging needs the KDS root key, which is already Domain Admin territory. Protect that root key, since anyone who has it can compute the krbdsvc key.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135647616369340735</description>
-      <content:encoded><![CDATA[<p>Windows Server 2028 preview builds ship a new Kerberos principal, KrbGlobal, held by auto-created dMSA krbdsvc. Forging its key yields a silver ticket that opened a DC C$ share in the lab.</p><p>Technical details:</p><p>- Feature_GlobalSPNFeature in kdcsvc.dll is a WIL flag, id 60678017 (0x039DDF81), off by default and gated by functional level 11. With it on, a cifs/&lt;domain&gt; request that sets the canonicalize KDC option is rewritten to KrbGlobal/&lt;domain&gt; and returned as an AES256 service ticket encrypted under krbdsvc. Without the bit the KDC returns KDC_ERR_S_PRINCIPAL_UNKNOWN. The DLL path runs I_GetTGSTicket to KdcIsGlobalKerberosSpn, KdcValidateGlobalKerberosSpnPolicy, KdcTryGlobalKerberosSpn, and KdcGetKerbGlobalAccountInfo. EnableGlobalKerberosSpnSupport under HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Kerberos\Parameters is an off switch when set to 0.</p><p>- krbdsvc is a dMSA on well-known RID 505, created automatically on a 2028 forest. On the lab DC it appeared about four and a half minutes after the KDS root key passed its 10-hour wait. If an armed KDC asks for its keys at startup and gets 0xC00002A1 (STATUS_DS_NO_ATTRIBUTE_OR_VALUE), it never signals ready, so the KDC can show as started while no Kerberos request works. Snapshot and verify an effective KDS root key before arming.</p><p>- The flag is stored obfuscated: 60678017 maps to 64078991 under HKLM\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8, where EnabledState = 2 means enabled and 1 means disabled. The report used ViVeTool /enable /id:60678017 and a reboot, since the KDC runs in lsass and caches the flag. None of the 4,727 feature subkeys on that DC was named 60678017, and the 2028 KDC carries 22 such WIL features.</p><p>- Forging: krbdsvc&#x27;s AES256 key derives from the KDS root key, the Golden dMSA path for recovering dMSA keys offline from ntds.dit, LDAP, or DCSync. The key must match the current 30-day managed password interval or the DC rejects it. The report&#x27;s Rubeus globalspn command builds a silver ticket with a Domain Admin PAC and sname KrbGlobal/&lt;domain&gt;, and the same command with the present option sends it over raw SMB2, since the normal Windows cache path did not use the imported ticket. Against an armed 2028 DC the session setup returned STATUS_SUCCESS and a tree connect opened C$ with 19 entries.</p><p>- Detection: with Kerberos service ticket success auditing, canonicalization writes Event 4769 with ServiceName krbdsvc$. On the preview build all 89 krbdsvc$ events had garbled client address, encryption type, and status because two extra bytes precede the service SID, while about 500 events for other services were fine, so match on service name. The KDC ETW provider Microsoft.Windows.Security.Kdc (GUID F2C3D846-1D17-5388-62FA-3839E9C67C80, keyword 0x400000000000) emits KdcGlobalSpnRequest with Success, IsRodc, and KerbError, and KdcGlobalSpnFeatureState with EnableSource at policy load. Feature flips leave no patch or file change, so audit writes to FeatureManagement\Overrides\* with 4657 or Sysmon Event 13, use Event 12 for first-time subkeys, and correlate with 4698 scheduled tasks or 4624 logon types 3, 4, or 5. The report includes a minimal Sysmon rule tested on a lab DC.</p><p>Takeaway: Baseline 4769 ServiceName krbdsvc$ and the two KdcGlobalSpn ETW events, watch the obfuscated override key 64078991 plus EnableGlobalKerberosSpnSupport for changes, and use the minimal Sysmon rule the report includes for the override paths. This is not a vulnerability, because forging needs the KDS root key, which is already Domain Admin territory. Protect that root key, since anyone who has it can compute the krbdsvc key.</p><p>#DFIR_Radar</p><p><a href="https://www.huntress.com/blog/global-kerberos-spn-krbdsvc">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135647616369340735">View on X</a></p>]]></content:encoded>
-      <dc:creator>Huntress</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135647616369340735</comments>
-      <category>DETECTION</category>
-      <source url="https://x.com/DFIR_Radar/status/2135647616369340735">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 08:04:05 +0000</pubDate>
-      <guid isPermaLink="false">2135647616369340735</guid>
     </item>
   </channel>
 </rss>
