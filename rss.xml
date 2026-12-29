@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 14:02:42 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 15:03:33 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Which Emails Did the Threat Actor Access? Investigating a Microsoft 365 Mailbox Compromise</title>
+      <link>https://aboutdfir.com/search-and-lookup-wave-7-microsoft-365-audit-events/</link>
+      <description>Storm-0558 used forged authentication tokens to access roughly 60,000 emails from U.S. 🇺🇸 Department of State mailboxes (Cyber Safety Review Board count), flagged by a MailItemsAccessed detection. Scoping that means reading Bind and Sync records, not counting audit rows.
+
+Technical details:
+
+- In June 2023, State's SOC spotted unusual mail access on June 15 and the next day received alerts from a custom detection it called Big Yellow Taxi, built on the Exchange Online MailItemsAccessed audit operation and previously a source of false positives. Analysts notified Microsoft on June 16, and by June 19 had identified six affected accounts. Microsoft's analysis of Storm-0558 describes the forged tokens behind the access.
+
+- Start in Microsoft Purview Audit: search the Unified Audit Log for MailItemsAccessed across the relevant UTC window and preserve the original export with the search criteria. Confirm licensing, auditing and retention coverage, and check for collection gaps before reading an empty result as a clean mailbox. Limiting the review to accounts with an identified suspicious interactive logon risks excluding mailboxes an application touched.
+
+- Parse the exported AuditData JSON and compare MailboxOwnerUPN with UserId. Review the application identifier, ClientIPAddress, ClientInfoString and SessionId. Ask whether this is a mail client the organization expects, an authorized delegate, or an application operating outside its normal scope.
+
+- MailAccessType in OperationProperties decides what you can tell counsel. For Bind, expand Folders[].FolderItems[].InternetMessageId, resolve each identifier against the target mailbox, and keep folder, timestamps and session context, expecting the same message to appear more than once. For Sync, identify which folders were synchronized and include that folder's contents in the exposure assessment even when the export has no itemized list, kept separate from the individually identified Bind messages. A mailbox access record alone does not prove a person read a message or opened an attachment.
+
+- Once a suspicious application, client and time combination appears, the shared application ID gives you a list to investigate. Comparing it against application permissions and workload sign-ins, attribution of each session takes additional evidence. Then check inbox rules, forwarding, delegated access and sending rights, since a forwarding rule can expose new correspondence long after the last suspicious mailbox session.
+
+Action: Pull the Unified Audit Log for MailItemsAccessed, parse MailAccessType, and give counsel three buckets: messages you can identify, folders with reason to include, and periods where evidence cannot narrow scope. AboutDFIR's Search &amp; Lookup series publishes the mailbox exposure playbook, the sign-in to mailbox evidence walkthrough, the Bind and Sync example and the retention gap playbook, plus an Audit Events catalog covering 1,426 distinct operation names.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137927506577465685</description>
+      <content:encoded><![CDATA[<p>Storm-0558 used forged authentication tokens to access roughly 60,000 emails from U.S. 🇺🇸 Department of State mailboxes (Cyber Safety Review Board count), flagged by a MailItemsAccessed detection. Scoping that means reading Bind and Sync records, not counting audit rows.</p><p>Technical details:</p><p>- In June 2023, State&#x27;s SOC spotted unusual mail access on June 15 and the next day received alerts from a custom detection it called Big Yellow Taxi, built on the Exchange Online MailItemsAccessed audit operation and previously a source of false positives. Analysts notified Microsoft on June 16, and by June 19 had identified six affected accounts. Microsoft&#x27;s analysis of Storm-0558 describes the forged tokens behind the access.</p><p>- Start in Microsoft Purview Audit: search the Unified Audit Log for MailItemsAccessed across the relevant UTC window and preserve the original export with the search criteria. Confirm licensing, auditing and retention coverage, and check for collection gaps before reading an empty result as a clean mailbox. Limiting the review to accounts with an identified suspicious interactive logon risks excluding mailboxes an application touched.</p><p>- Parse the exported AuditData JSON and compare MailboxOwnerUPN with UserId. Review the application identifier, ClientIPAddress, ClientInfoString and SessionId. Ask whether this is a mail client the organization expects, an authorized delegate, or an application operating outside its normal scope.</p><p>- MailAccessType in OperationProperties decides what you can tell counsel. For Bind, expand Folders[].FolderItems[].InternetMessageId, resolve each identifier against the target mailbox, and keep folder, timestamps and session context, expecting the same message to appear more than once. For Sync, identify which folders were synchronized and include that folder&#x27;s contents in the exposure assessment even when the export has no itemized list, kept separate from the individually identified Bind messages. A mailbox access record alone does not prove a person read a message or opened an attachment.</p><p>- Once a suspicious application, client and time combination appears, the shared application ID gives you a list to investigate. Comparing it against application permissions and workload sign-ins, attribution of each session takes additional evidence. Then check inbox rules, forwarding, delegated access and sending rights, since a forwarding rule can expose new correspondence long after the last suspicious mailbox session.</p><p>Action: Pull the Unified Audit Log for MailItemsAccessed, parse MailAccessType, and give counsel three buckets: messages you can identify, folders with reason to include, and periods where evidence cannot narrow scope. AboutDFIR&#x27;s Search &amp; Lookup series publishes the mailbox exposure playbook, the sign-in to mailbox evidence walkthrough, the Bind and Sync example and the retention gap playbook, plus an Audit Events catalog covering 1,426 distinct operation names.</p><p>#DFIR_Radar</p><p><a href="https://aboutdfir.com/search-and-lookup-wave-7-microsoft-365-audit-events/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137927506577465685">View on X</a></p>]]></content:encoded>
+      <dc:creator>AboutDFIR</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137927506577465685</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2137927506577465685">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 15:03:33 +0000</pubDate>
+      <guid isPermaLink="false">2137927506577465685</guid>
+    </item>
     <item>
       <title>CVE-2026-19490 Mass Exploitation Hits 94 NetScaler Endpoints</title>
       <link>https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/</link>
@@ -2052,20 +2080,6 @@ Action: Isolate any host with confirmed command execution, patch both CVEs, rota
       <source url="https://x.com/DFIR_Radar/status/2135964236908249330">DFIR Radar</source>
       <pubDate>Thu, 24 Dec 2026 05:02:13 +0000</pubDate>
       <guid isPermaLink="false">2135964236908249330</guid>
-    </item>
-    <item>
-      <title>CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs</title>
-      <link>https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx</link>
-      <description>Rapid7 found three unauthenticated ScanWorkX flaws, led by CVE-2026-113805 BinaryFormatter deserialization on port 20001 for RCE. Patch, and hunt port 20001 for &lt;LabelArchive&gt; requests.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135949382319038664</description>
-      <content:encoded><![CDATA[<p>Rapid7 found three unauthenticated ScanWorkX flaws, led by CVE-2026-113805 BinaryFormatter deserialization on port 20001 for RCE. Patch, and hunt port 20001 for &lt;LabelArchive&gt; requests.</p><p>#DFIR_Radar</p><p><a href="https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135949382319038664">View on X</a></p>]]></content:encoded>
-      <dc:creator>Rapid7 Blog</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135949382319038664</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2135949382319038664">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 04:03:12 +0000</pubDate>
-      <guid isPermaLink="false">2135949382319038664</guid>
     </item>
   </channel>
 </rss>
