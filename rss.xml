@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:02:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 01:01:57 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Linux Kernel All Supported Versions -- USB DesignWare Hi-Speed OTG (DWC2) Non-Isochronous Descriptor-DMA Chain-Limit Out-of-Bounds Write</title>
+      <link>https://seclists.org/fulldisclosure/2026/Dec/85</link>
+      <description>DWC2 gadget driver's chain-limit math disagrees with its rounded per-descriptor limit, so an oversized bulk transfer writes a 65th descriptor past the 64-entry desc_list. Patch to the mps-rounded limit.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137715710256205852</description>
+      <content:encoded><![CDATA[<p>DWC2 gadget driver&#x27;s chain-limit math disagrees with its rounded per-descriptor limit, so an oversized bulk transfer writes a 65th descriptor past the 64-entry desc_list. Patch to the mps-rounded limit.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/fulldisclosure/2026/Dec/85">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137715710256205852">View on X</a></p>]]></content:encoded>
+      <dc:creator>Full Disclosure</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137715710256205852</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2137715710256205852">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 01:01:57 +0000</pubDate>
+      <guid isPermaLink="false">2137715710256205852</guid>
+    </item>
     <item>
       <title>Artificial Intelligence (AI) in Cybersecurity, Part 41: Automating Cyber Defense with Tracecat</title>
       <link>https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-41-automating-cyber-defence-with-tracecat/</link>
@@ -2094,34 +2108,6 @@ Action: Search CloudTrail and Cloud Audit Logs for the ScyllaCloud and ScyllaClo
       <source url="https://x.com/DFIR_Radar/status/2135768001739919516">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 16:02:27 +0000</pubDate>
       <guid isPermaLink="false">2135768001739919516</guid>
-    </item>
-    <item>
-      <title>Hugging Face's Commit History Exposed an Attacker's AI Infrastructure Testing Lab</title>
-      <link>https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/</link>
-      <description>Two Hugging Face accounts published more than 40 systematically named probe repositories on Dec 20, 2026, testing pickle deserialization, SSRF and a file-swap race against AI model ingestion pipelines. The commit history, not just the final files, exposed the lab.
-
-Technical details:
-
-- The accounts are reyaelora7976 (registered Dec 20, 2026) and introvoyz041 (registered July 30, 2023, about 65 followers, years of unrelated ML, chemistry, biology and healthcare publishing). Both pickle payloads and the Space's JavaScript probes reuse one collector, hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32, and the fal-lora-probe-1 model cards normalize to the same SHA-256 (393d84e7bca9dfb6d8737627f77aaae7388c875b9fa38302a0dcf1f0faef91c8), published 164 seconds apart. JFrog calls the link strong but leaves control unresolved, either one operator or someone with the established account's publishing credentials.
-
-- Commit history in fal-lora-46089 shows .safetensors files alternating between a legitimate tensor fixture and a Python pickle: valid_min.safetensors flipped at 13:25:24 and back at 13:26:54, toctou_swap1.safetensors at 13:38:48 and back at 13:40:43, and toctou_swap2.safetensors moved to an LFS pointer referencing the pickle, then to a correctly sized pickle pointer 17 seconds apart, with commit messages pre-valid and swap-pkl. Git LFS lets the visible revision point at a different underlying object under the same filename, the time-of-check-to-time-of-use gap an ingestion service leaves if it validates bytes it does not later load. The report does not claim the target had that race.
-
-- Four pickle families recovered from both accounts disguise themselves as PyTorch and SafeTensors files. introvoyz041/lora-pkl-69ff55 collects 15 selected environment variables, probes localhost ports and reaches AWS Instance Metadata Service. reyaelora7976/fal-lora-46089 carries a full-environment collector (process environment, PID, working directory, command-line arguments), metadata and internal-service reconnaissance payloads, and a variant calling posix.system to run curl with a Python fallback. The payload marker LILYHFPICKLE_48688 and collection paths /pkl48688-env, /pkl48688-probes, /lora-pickle-env, /lora-pickle-probes, /lora-pickle-os and /lora-pickle-os-py are in the report's IOC list.
-
-- SSRF repositories fal-ssrf-meta1, fal-ssrf-kv1, fal-ssrf-ref1 and fal-ssrf-ref302 target 169.254.169[.]254, 169.254.170[.]2, metadata[.]google[.]internal and localhost ports 3000, 6379, 8500, 9090, 4646 and 8188, the ports tied to Redis, Consul, Prometheus, Nomad and ComfyUI. Injection cases include sqli-time carrying pg_sleep(4) in an instance_prompt field, template markers, CRLF strings and duplicate base_model and license YAML frontmatter with an evil/base-model value. Malformed SafeTensors cover oversized header lengths, overlapping offsets, an unsupported I7 dtype and roughly 1 MB of padding, plus fal-lora-p43007-big.safetensors at about 20 MB with a declared header length past the file boundary. JFrog says injection success was not established.
-
-- The Space reyaelora7976/brandkit-site, posed as an Acme Studio branding site, holds js1.html through js4.html, which issue cross-origin fetches, iframes and timing comparisons against loopback, AWS, Google Cloud and ECS metadata and services on ports 8500, 9090 and 4646, also via 169.254.169[.]254.sslip[.]io and 0affff01.sslip[.]io (10.255.255[.]1 in hex) to test DNS-name bypasses of URL validation.
-
-Takeaway: Treat model repositories as infrastructure telemetry: review git log and LFS pointer transitions for any .safetensors file whose content changes between validate and load, and alert on model-loading processes reaching webhook[.]site or the metadata addresses above. JFrog's report carries the IOC tables to block these accounts, repositories and collector paths.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135752875443695747</description>
-      <content:encoded><![CDATA[<p>Two Hugging Face accounts published more than 40 systematically named probe repositories on Dec 20, 2026, testing pickle deserialization, SSRF and a file-swap race against AI model ingestion pipelines. The commit history, not just the final files, exposed the lab.</p><p>Technical details:</p><p>- The accounts are reyaelora7976 (registered Dec 20, 2026) and introvoyz041 (registered July 30, 2023, about 65 followers, years of unrelated ML, chemistry, biology and healthcare publishing). Both pickle payloads and the Space&#x27;s JavaScript probes reuse one collector, hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32, and the fal-lora-probe-1 model cards normalize to the same SHA-256 (393d84e7bca9dfb6d8737627f77aaae7388c875b9fa38302a0dcf1f0faef91c8), published 164 seconds apart. JFrog calls the link strong but leaves control unresolved, either one operator or someone with the established account&#x27;s publishing credentials.</p><p>- Commit history in fal-lora-46089 shows .safetensors files alternating between a legitimate tensor fixture and a Python pickle: valid_min.safetensors flipped at 13:25:24 and back at 13:26:54, toctou_swap1.safetensors at 13:38:48 and back at 13:40:43, and toctou_swap2.safetensors moved to an LFS pointer referencing the pickle, then to a correctly sized pickle pointer 17 seconds apart, with commit messages pre-valid and swap-pkl. Git LFS lets the visible revision point at a different underlying object under the same filename, the time-of-check-to-time-of-use gap an ingestion service leaves if it validates bytes it does not later load. The report does not claim the target had that race.</p><p>- Four pickle families recovered from both accounts disguise themselves as PyTorch and SafeTensors files. introvoyz041/lora-pkl-69ff55 collects 15 selected environment variables, probes localhost ports and reaches AWS Instance Metadata Service. reyaelora7976/fal-lora-46089 carries a full-environment collector (process environment, PID, working directory, command-line arguments), metadata and internal-service reconnaissance payloads, and a variant calling posix.system to run curl with a Python fallback. The payload marker LILYHFPICKLE_48688 and collection paths /pkl48688-env, /pkl48688-probes, /lora-pickle-env, /lora-pickle-probes, /lora-pickle-os and /lora-pickle-os-py are in the report&#x27;s IOC list.</p><p>- SSRF repositories fal-ssrf-meta1, fal-ssrf-kv1, fal-ssrf-ref1 and fal-ssrf-ref302 target 169.254.169[.]254, 169.254.170[.]2, metadata[.]google[.]internal and localhost ports 3000, 6379, 8500, 9090, 4646 and 8188, the ports tied to Redis, Consul, Prometheus, Nomad and ComfyUI. Injection cases include sqli-time carrying pg_sleep(4) in an instance_prompt field, template markers, CRLF strings and duplicate base_model and license YAML frontmatter with an evil/base-model value. Malformed SafeTensors cover oversized header lengths, overlapping offsets, an unsupported I7 dtype and roughly 1 MB of padding, plus fal-lora-p43007-big.safetensors at about 20 MB with a declared header length past the file boundary. JFrog says injection success was not established.</p><p>- The Space reyaelora7976/brandkit-site, posed as an Acme Studio branding site, holds js1.html through js4.html, which issue cross-origin fetches, iframes and timing comparisons against loopback, AWS, Google Cloud and ECS metadata and services on ports 8500, 9090 and 4646, also via 169.254.169[.]254.sslip[.]io and 0affff01.sslip[.]io (10.255.255[.]1 in hex) to test DNS-name bypasses of URL validation.</p><p>Takeaway: Treat model repositories as infrastructure telemetry: review git log and LFS pointer transitions for any .safetensors file whose content changes between validate and load, and alert on model-loading processes reaching webhook[.]site or the metadata addresses above. JFrog&#x27;s report carries the IOC tables to block these accounts, repositories and collector paths.</p><p>#DFIR_Radar</p><p><a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135752875443695747">View on X</a></p>]]></content:encoded>
-      <dc:creator>JFrog Security Research</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135752875443695747</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2135752875443695747">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 15:02:21 +0000</pubDate>
-      <guid isPermaLink="false">2135752875443695747</guid>
     </item>
   </channel>
 </rss>
