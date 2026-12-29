@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 23:02:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:02:38 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Artificial Intelligence (AI) in Cybersecurity, Part 41: Automating Cyber Defense with Tracecat</title>
+      <link>https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-41-automating-cyber-defence-with-tracecat/</link>
+      <description>A Hackers Arise walkthrough builds a Tracecat, open source SOAR, phishing triage agent that scores emails and opens cases. Review its prompt and tool permissions before scheduling it.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137700780278784482</description>
+      <content:encoded><![CDATA[<p>A Hackers Arise walkthrough builds a Tracecat, open source SOAR, phishing triage agent that scores emails and opens cases. Review its prompt and tool permissions before scheduling it.</p><p>#DFIR_Radar</p><p><a href="https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-41-automating-cyber-defence-with-tracecat/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137700780278784482">View on X</a></p>]]></content:encoded>
+      <dc:creator>Hackers Arise</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137700780278784482</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2137700780278784482">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 00:02:38 +0000</pubDate>
+      <guid isPermaLink="false">2137700780278784482</guid>
+    </item>
     <item>
       <title>Cacti flaws require immediate mitigation</title>
       <link>https://fieldeffect.com/blog/two-unpatched-cacti-vulnerabilities-require-mitigation</link>
@@ -2108,34 +2122,6 @@ Takeaway: Treat model repositories as infrastructure telemetry: review git log a
       <source url="https://x.com/DFIR_Radar/status/2135752875443695747">DFIR Radar</source>
       <pubDate>Wed, 23 Dec 2026 15:02:21 +0000</pubDate>
       <guid isPermaLink="false">2135752875443695747</guid>
-    </item>
-    <item>
-      <title>The Domains of Fuery</title>
-      <link>https://bin.re/blog/advent-of-dgas-day-23/</link>
-      <description>A .NET app named Gratitude Journal unpacks via bitmap steganography into Fuery, whose apparent DGA is a 58-entry hardcoded URL table gated by an HTTP 200 and SUCCESS check.
-
-Technical details:
-
-- The sample is a 1,019,904-byte managed PE32, SHA256 3b7aef4f46ac5cb4887e284afaf805280fd50da6ea38cb913af4ab4aa593ce50 and MD5 b853c03c13dfd2600342910f1f2b8e79, targeting .NET Framework 4.5. Its loader registers a resource-resolution handler that XORs a large embedded array with a value advancing by position and wrapping after 256, producing a raw DEFLATE stream. Inflating the stream recovers a managed DLL holding form resources, including bitmap Clear and PNG aRCUcp.
-
-- The first image is 124 by 123 pixels, so three color channels give 45,756 bytes for a 45,056-byte request. The reader takes RGB components down one column before moving right, loads the resulting assembly in memory, and instantiates its first type. That assembly calls itself TurboBoost. Its constructor passes three strings to a helper, and two decode from hexadecimal into a resource name and token, which is how TurboBoost finds the journal's resource assembly.
-
-- The second reader removes 150 pixels from the right and bottom of a square image, visits the remaining pixels in columns, and serializes all four components as little-endian integers, blue first and alpha last. The first integer gives payload length so unused trailing pixels can be ignored. A repeating XOR recovers a third managed DLL named Vertical Bars, which contains the web client and file download method. The final native executable has Delphi runtime artifacts and a Synapse HTTP client, identified as Fuery. It matches a MalwareBazaar record for another Fuery submission where UnpacMe recovered the executable and a Triage configuration extract began with the same five base URLs.
-
-- Fuery does not generate these names at runtime. All 58 complete HTTP URLs sit in a single table in the native payload, down to the spelling of each compound word, with pointers in the data section leading to length-prefixed strings in the code section. Examples include hxxp://let.mebeyourfriend[.]digital/t, hxxp://if.youwannabemylover[.]life/t, postbellum41.karakurtsoffione[.]digital, epanadiplosis5.misdateswampanoag[.]cyou, and iahfi.visbxskagt[.]com. At the call site the client POSTs to a base URL with the character t appended, and the trailing slash is already part of the stored string.
-
-- The selector starts with a count of 58. A failed candidate advances the pointer by one entry and reduces the count by one. On the request path the client requires an HTTP 200 and processes the response body before comparing it with SUCCESS. An empty result or a different value takes the next-entry branch. Success copies the original base URL into a global variable and ends the search, and a populated global makes later passes return immediately. The HTTP failure path clears that value so another search can run. Exhausting the list reports failure to the caller. The outer worker waits on an event with a 30-second timeout and there is no corresponding pause between adjacent table entries.
-
-Action: Hunt for the Gratitude Journal app and the Fuery executable, then check proxy and DNS logs for POST requests to the 58 hardcoded domains with the trailing /t path and HTTP 200 responses. Pull the in-memory assemblies out of the bitmap pixel data and compare traffic against the URL table from the sample. Block the listed domains and remove the loader before the Fuery payload runs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135738051951251709</description>
-      <content:encoded><![CDATA[<p>A .NET app named Gratitude Journal unpacks via bitmap steganography into Fuery, whose apparent DGA is a 58-entry hardcoded URL table gated by an HTTP 200 and SUCCESS check.</p><p>Technical details:</p><p>- The sample is a 1,019,904-byte managed PE32, SHA256 3b7aef4f46ac5cb4887e284afaf805280fd50da6ea38cb913af4ab4aa593ce50 and MD5 b853c03c13dfd2600342910f1f2b8e79, targeting .NET Framework 4.5. Its loader registers a resource-resolution handler that XORs a large embedded array with a value advancing by position and wrapping after 256, producing a raw DEFLATE stream. Inflating the stream recovers a managed DLL holding form resources, including bitmap Clear and PNG aRCUcp.</p><p>- The first image is 124 by 123 pixels, so three color channels give 45,756 bytes for a 45,056-byte request. The reader takes RGB components down one column before moving right, loads the resulting assembly in memory, and instantiates its first type. That assembly calls itself TurboBoost. Its constructor passes three strings to a helper, and two decode from hexadecimal into a resource name and token, which is how TurboBoost finds the journal&#x27;s resource assembly.</p><p>- The second reader removes 150 pixels from the right and bottom of a square image, visits the remaining pixels in columns, and serializes all four components as little-endian integers, blue first and alpha last. The first integer gives payload length so unused trailing pixels can be ignored. A repeating XOR recovers a third managed DLL named Vertical Bars, which contains the web client and file download method. The final native executable has Delphi runtime artifacts and a Synapse HTTP client, identified as Fuery. It matches a MalwareBazaar record for another Fuery submission where UnpacMe recovered the executable and a Triage configuration extract began with the same five base URLs.</p><p>- Fuery does not generate these names at runtime. All 58 complete HTTP URLs sit in a single table in the native payload, down to the spelling of each compound word, with pointers in the data section leading to length-prefixed strings in the code section. Examples include hxxp://let.mebeyourfriend[.]digital/t, hxxp://if.youwannabemylover[.]life/t, postbellum41.karakurtsoffione[.]digital, epanadiplosis5.misdateswampanoag[.]cyou, and iahfi.visbxskagt[.]com. At the call site the client POSTs to a base URL with the character t appended, and the trailing slash is already part of the stored string.</p><p>- The selector starts with a count of 58. A failed candidate advances the pointer by one entry and reduces the count by one. On the request path the client requires an HTTP 200 and processes the response body before comparing it with SUCCESS. An empty result or a different value takes the next-entry branch. Success copies the original base URL into a global variable and ends the search, and a populated global makes later passes return immediately. The HTTP failure path clears that value so another search can run. Exhausting the list reports failure to the caller. The outer worker waits on an event with a 30-second timeout and there is no corresponding pause between adjacent table entries.</p><p>Action: Hunt for the Gratitude Journal app and the Fuery executable, then check proxy and DNS logs for POST requests to the 58 hardcoded domains with the trailing /t path and HTTP 200 responses. Pull the in-memory assemblies out of the bitmap pixel data and compare traffic against the URL table from the sample. Block the listed domains and remove the loader before the Fuery payload runs.</p><p>#DFIR_Radar</p><p><a href="https://bin.re/blog/advent-of-dgas-day-23/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135738051951251709">View on X</a></p>]]></content:encoded>
-      <dc:creator>Johannes Bader</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135738051951251709</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2135738051951251709">DFIR Radar</source>
-      <pubDate>Wed, 23 Dec 2026 14:03:27 +0000</pubDate>
-      <guid isPermaLink="false">2135738051951251709</guid>
     </item>
   </channel>
 </rss>
