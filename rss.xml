@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 16:02:21 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 17:02:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Portuguese Pop-Up Campaign Uses Browser Extensions to Steal Financial Data</title>
+      <link>https://feeds.fortinet.com/~/978196715/0/fortinet/blog/threat-research~Portuguese-PopUp-Campaign-Uses-Browser-Extensions-to-Steal-Financial-Data</link>
+      <description>A Portuguese-language 🇵🇹 pop-up campaign fakes a Microsoft error dialog, then sideloads a malicious wtsapi32.dll that installs a browser extension harvesting PINs, OTPs and cookies from banks and crypto exchanges.
+
+Technical details:
+
+- Stage 1 is heavily obfuscated JScript posing as a Microsoft update script. It shows the decoy dialog "Erro de Sistema ... 0x80040154", writes run markers, runs anti-VM checks, then decrypts and extracts a DLL sideloading bundle into a folder under %TEMP% that mimics a browser cache directory.
+
+- Stage 2: an LNK launches an executable carrying "BDE UI Launcher" version metadata, which loads a malicious wtsapi32.dll (a legitimate Windows library name abused for sideloading). That DLL RC4-decrypts a payload hidden in its .data section and writes it as a PowerShell script to %TEMP%. The script repeats the same error prompt, checks a registry marker, then pulls a JSON config (fields s, v, ts, c, with the s field pointing at hxxps://update[.]microsoft[.]com/v1 to look like Microsoft) whose XOR-encrypted blob yields another PowerShell stage that fetches a ZIP and runs an MSI through msiexec.
+
+- Stage 4 is an MSI bundling a Python runtime and chromeupdate.exe. After sideloading wtsapi32.dll again, _entry.py dispatches to Cython-compiled submodules _boot, _assist and _edge. Norberto.pyd extracts an xz archive named "vance", forcibly closes the browser to complete the extension installation, injects sensitive victim data, and the extension targets Edge, Chrome, Opera, Brave, Arc and Firefox. It drops two Task Scheduler XML files plus a batch file in the Startup folder for persistence, then deletes earlier-stage artifacts listed in cache.json.
+
+- The extension runs a service worker (service-worker-loader.js) loading background.fl-TWxMFX.js, registers using an HMAC-SHA256 key derived from BUILD_SECRET and MACHINE_ID, reports IP, hostname, username, browser details and installed software, then pulls a new AES key and monitoring config. It uses HTTPS and WebSocket and applies AES-256-GCM to HTTP messages. Config covers banks, investment firms, state-regulated banks, credit unions, crypto exchanges, payment providers, webmail, CMS and hosting platforms, plus all commercial and government domains in Brazil 🇧🇷. The extension also intercepts PIN, OTP and virtual keyboard input with custom selectors. Actions registrar, verificar, enviar_cookies, enviar_screenshot, enviar_request and message types like cpTab show cookies, screenshots and tab data leaving the host.
+
+- Serena.pyd, the remote-assist module, appears to launch a headless Chrome instance, manage it through the Chrome DevTools Protocol and stream real-time JPEG frames of the browser viewport to the C2 over WebSocket, while _edge hides Edge's developer-mode warning. Three dead-drop URLs in earlier stages returned only static HTML, the extension's dead drop served the real C2 URL.
+
+Takeaway: Hunt for wtsapi32.dll in %TEMP% folders disguised as browser cache, executables with "BDE UI Launcher" version metadata, Task Scheduler XML files and Startup batch scripts referencing chromeupdate.exe, and extension service workers beaconing over WebSocket. Then inspect browser storage for C2-supplied AES keys and monitoring configs, which show the extension was registered.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137957559365734676</description>
+      <content:encoded><![CDATA[<p>A Portuguese-language 🇵🇹 pop-up campaign fakes a Microsoft error dialog, then sideloads a malicious wtsapi32.dll that installs a browser extension harvesting PINs, OTPs and cookies from banks and crypto exchanges.</p><p>Technical details:</p><p>- Stage 1 is heavily obfuscated JScript posing as a Microsoft update script. It shows the decoy dialog &quot;Erro de Sistema ... 0x80040154&quot;, writes run markers, runs anti-VM checks, then decrypts and extracts a DLL sideloading bundle into a folder under %TEMP% that mimics a browser cache directory.</p><p>- Stage 2: an LNK launches an executable carrying &quot;BDE UI Launcher&quot; version metadata, which loads a malicious wtsapi32.dll (a legitimate Windows library name abused for sideloading). That DLL RC4-decrypts a payload hidden in its .data section and writes it as a PowerShell script to %TEMP%. The script repeats the same error prompt, checks a registry marker, then pulls a JSON config (fields s, v, ts, c, with the s field pointing at hxxps://update[.]microsoft[.]com/v1 to look like Microsoft) whose XOR-encrypted blob yields another PowerShell stage that fetches a ZIP and runs an MSI through msiexec.</p><p>- Stage 4 is an MSI bundling a Python runtime and chromeupdate.exe. After sideloading wtsapi32.dll again, _entry.py dispatches to Cython-compiled submodules _boot, _assist and _edge. Norberto.pyd extracts an xz archive named &quot;vance&quot;, forcibly closes the browser to complete the extension installation, injects sensitive victim data, and the extension targets Edge, Chrome, Opera, Brave, Arc and Firefox. It drops two Task Scheduler XML files plus a batch file in the Startup folder for persistence, then deletes earlier-stage artifacts listed in cache.json.</p><p>- The extension runs a service worker (service-worker-loader.js) loading background.fl-TWxMFX.js, registers using an HMAC-SHA256 key derived from BUILD_SECRET and MACHINE_ID, reports IP, hostname, username, browser details and installed software, then pulls a new AES key and monitoring config. It uses HTTPS and WebSocket and applies AES-256-GCM to HTTP messages. Config covers banks, investment firms, state-regulated banks, credit unions, crypto exchanges, payment providers, webmail, CMS and hosting platforms, plus all commercial and government domains in Brazil 🇧🇷. The extension also intercepts PIN, OTP and virtual keyboard input with custom selectors. Actions registrar, verificar, enviar_cookies, enviar_screenshot, enviar_request and message types like cpTab show cookies, screenshots and tab data leaving the host.</p><p>- Serena.pyd, the remote-assist module, appears to launch a headless Chrome instance, manage it through the Chrome DevTools Protocol and stream real-time JPEG frames of the browser viewport to the C2 over WebSocket, while _edge hides Edge&#x27;s developer-mode warning. Three dead-drop URLs in earlier stages returned only static HTML, the extension&#x27;s dead drop served the real C2 URL.</p><p>Takeaway: Hunt for wtsapi32.dll in %TEMP% folders disguised as browser cache, executables with &quot;BDE UI Launcher&quot; version metadata, Task Scheduler XML files and Startup batch scripts referencing chromeupdate.exe, and extension service workers beaconing over WebSocket. Then inspect browser storage for C2-supplied AES keys and monitoring configs, which show the extension was registered.</p><p>#DFIR_Radar</p><p><a href="https://feeds.fortinet.com/~/978196715/0/fortinet/blog/threat-research~Portuguese-PopUp-Campaign-Uses-Browser-Extensions-to-Steal-Financial-Data">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137957559365734676">View on X</a></p>]]></content:encoded>
+      <dc:creator>Fortinet Threat Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137957559365734676</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2137957559365734676">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 17:02:59 +0000</pubDate>
+      <guid isPermaLink="false">2137957559365734676</guid>
+    </item>
     <item>
       <title>iPhone Stealer Hides Its Server List Inside Nike, Facebook and Telegram Logos</title>
       <link>https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos</link>
@@ -2054,34 +2082,6 @@ Action: Forward application audit logs and reverse proxy or load balancer access
       <source url="https://x.com/DFIR_Radar/status/2135994517547339864">DFIR Radar</source>
       <pubDate>Thu, 24 Dec 2026 07:02:33 +0000</pubDate>
       <guid isPermaLink="false">2135994517547339864</guid>
-    </item>
-    <item>
-      <title>Artificial Intelligence (AI) in Cybersecurity, Part 39: Scanning Hugging Face GGUF Models for Malware</title>
-      <link>https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-39-scanning-hugging-face-gguf-models-for-malware/</link>
-      <description>Malicious GGUF models on Hugging Face were downloaded thousands of times before takedown, hiding payloads in Jinja2 chat templates and in data appended after the weights.
-
-Technical details:
-
-- A GGUF file is more than weights. It carries a chat_template in its metadata, a Jinja2 program that formats every conversation before the model sees it, and can carry arbitrary bytes appended after the tensors. The report covers late 2025 and 2026 Hugging Face campaigns that abused both spots to plant downloaders and shell commands.
-
-- gguf-radar performs purely static analysis without loading or executing the model. It extracts the chat template from the file metadata, parses it into a syntax tree, and flags attack patterns such as shell commands, downloaders, and agent hijacking instructions.
-
-- For appended payloads the tool calculates where the model weights should end, then analyzes any extra data or non zero padding after the final tensor, which is where hidden content usually sits.
-
-- Remote scans fetch only the beginning of each GGUF file (metadata and chat template) and the end, so checks get skipped and results often come back INCOMPLETE rather than CLEAN. Only a full local scan of the downloaded file gives a true verdict, for example against qwen2.5-0.5b-instruct-q4_k_m.gguf pulled from Qwen/Qwen2.5-0.5B-Instruct-GGUF.
-
-- compare-template diffs the embedded template against the base model's official version, which surfaced only an extra pair of curly braces in the tool calling example on the sample model. extract-template dumps the template to a text file, and sanitize strips flagged content while leaving the original weights intact, producing a copy that rescans CLEAN.
-
-Takeaway: Treat every GGUF as untrusted input until scanned. Run a full local scan before loading a model into Ollama or LM Studio, diff the template against the base model, and sanitize flagged files instead of discarding weights you already validated. Set it up in a disposable virtualenv (python3 -m venv, then pip install gguf-radar) so the tooling goes away when you are done.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2135979454853698043</description>
-      <content:encoded><![CDATA[<p>Malicious GGUF models on Hugging Face were downloaded thousands of times before takedown, hiding payloads in Jinja2 chat templates and in data appended after the weights.</p><p>Technical details:</p><p>- A GGUF file is more than weights. It carries a chat_template in its metadata, a Jinja2 program that formats every conversation before the model sees it, and can carry arbitrary bytes appended after the tensors. The report covers late 2025 and 2026 Hugging Face campaigns that abused both spots to plant downloaders and shell commands.</p><p>- gguf-radar performs purely static analysis without loading or executing the model. It extracts the chat template from the file metadata, parses it into a syntax tree, and flags attack patterns such as shell commands, downloaders, and agent hijacking instructions.</p><p>- For appended payloads the tool calculates where the model weights should end, then analyzes any extra data or non zero padding after the final tensor, which is where hidden content usually sits.</p><p>- Remote scans fetch only the beginning of each GGUF file (metadata and chat template) and the end, so checks get skipped and results often come back INCOMPLETE rather than CLEAN. Only a full local scan of the downloaded file gives a true verdict, for example against qwen2.5-0.5b-instruct-q4_k_m.gguf pulled from Qwen/Qwen2.5-0.5B-Instruct-GGUF.</p><p>- compare-template diffs the embedded template against the base model&#x27;s official version, which surfaced only an extra pair of curly braces in the tool calling example on the sample model. extract-template dumps the template to a text file, and sanitize strips flagged content while leaving the original weights intact, producing a copy that rescans CLEAN.</p><p>Takeaway: Treat every GGUF as untrusted input until scanned. Run a full local scan before loading a model into Ollama or LM Studio, diff the template against the base model, and sanitize flagged files instead of discarding weights you already validated. Set it up in a disposable virtualenv (python3 -m venv, then pip install gguf-radar) so the tooling goes away when you are done.</p><p>#DFIR_Radar</p><p><a href="https://hackers-arise.com/artificial-intelligence-ai-in-cybersecurity-part-39-scanning-hugging-face-gguf-models-for-malware/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2135979454853698043">View on X</a></p>]]></content:encoded>
-      <dc:creator>Hackers Arise</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2135979454853698043</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2135979454853698043">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 06:02:42 +0000</pubDate>
-      <guid isPermaLink="false">2135979454853698043</guid>
     </item>
   </channel>
 </rss>
