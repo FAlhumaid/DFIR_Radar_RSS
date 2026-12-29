@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 18:02:39 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 19:03:14 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>PaladinLoader</title>
+      <link>https://research.openanalysis.net/paladinloader/rat/golang/gcleaner/2026/12/29/paladinloader.html</link>
+      <description>Analysis of eight Go builds of PaladinLoader, a RAT posing as a fake VPN, shows a watchdog DLL that restores deleted files and five builds that pull C2 from smart contracts.
+
+Technical details:
+
+- The working name comes from the default key prefix paladin-loader-secret-key in six of eight builds. Go module names survive: bytecode-agent (three builds, one 32-bit) and runtimesvc (five, all with a watchdog DLL), both still using ByteCodeSvc in persistence. The first runtimesvc build (SHA256 373f18e14473eb7b1851eb5107af10898c1bf84c969cffa6cf9e87d31824a84a) carries a plain-text config: ServerURLs wss://rainmeter[.]icu, Tag windreaper81, BeaconMin 10, BeaconMax 12, InstallServiceName SrvVPNSvc, InstallDisplayName Srv VPN, InstallPublisher Srv Software, InstallVersion 6.0.17767.332. SL_SERVER, SL_TAG and SL_BLOCKCHAIN_CONTRACT override them. Mutex and task names are XORed with a key that increments per byte.
+
+- Five builds embed a contract address and public RPC. The bot sends eth_call and prepends the returned address to its server list, so the operator moves C2 by editing the contract. Two have an empty server list, three list only 127.0.0[.]1:3001. LIA reports GCleaner delivered the windreaper81 builds between 2026-12-25 and 2026-12-29 from 109.238.86[.]13/service, and ErrTraffic delivered the Polygon build on 2026-11-16. Contracts include 0x57a006595189f5444bAbEeda1E9BD91EA1A541C7 on Base and 0x66e795e65287D355320e70B293D557c54Bbc4419 on the BSC testnet. Analysis was static: no C2 contact, no contract queries.
+
+- The bot connects over WebSocket at /ws/tunnel, registers hostname, Windows version, antivirus products and external IP, then awaits tasks. Commands include execute_command, powershell, payload_run for EXE, DLL, MSI, ZIP, PowerShell, VBS or batch, inject for shellcode (runtimesvc builds can also inject a DLL), memload (runtimesvc), file operations, ps, kill, netstat, portscan, screenshot, impersonate, persist, replace_bot and self_destruct. crypto_scan lists application data folders and browser extension IDs to show which wallets are installed. proxy_backconnect (runtimesvc) pulls a proxy from the C2 at /api/proxy/agent-bin, and file transfers carry the X-Agent-Key HTTP header.
+
+- Persistence can use a service, scheduled tasks, a Run key, the Startup folder, a WMI event subscription, UserInitMprLogonScript, the Winlogon Shell value or a hijacked TypeLib key that runs a scriptlet, plus additions via persist. The first sample uses service SrvVPNSvc, task SrvVPNUpdateCore, mutexes Local\SrvVPNTunnel and Global\SrvVPNTunnel, config SrvVPN.conf and WMI subscription DSMEventFilter and DSMEventConsumer. Other builds use IronGateSvc, VaultConnectSvc or NetShieldSvc with matching fake products. All builds use TypeLib key Software\Classes\TypeLib\{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}\1.1\0 and temp prefixes sl-swap- and sl-arc-. The runtimesvc watchdog DLL runs under rundll32.exe, injects into another process, restarts the bot and restores its file from backup. The bot goes dormant while Task Manager, Process Explorer, Process Monitor, x64dbg or IDA runs, sending heartbeats only, though the two BSC testnet builds lack this.
+
+Action: Hunt for SrvVPNSvc, SrvVPNUpdateCore, SrvVPN.conf, the mutexes Local\SrvVPNTunnel and Global\SrvVPNTunnel, the hijacked TypeLib key, sl-swap- and sl-arc- temp files, and rundll32.exe loading the watchdog DLL. Pull memory and disk before remediation, then remove both bot and watchdog persistence or the bot returns from backup. IOCs, build hashes and artifact tables are in this analysis.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2137987825555705900</description>
+      <content:encoded><![CDATA[<p>Analysis of eight Go builds of PaladinLoader, a RAT posing as a fake VPN, shows a watchdog DLL that restores deleted files and five builds that pull C2 from smart contracts.</p><p>Technical details:</p><p>- The working name comes from the default key prefix paladin-loader-secret-key in six of eight builds. Go module names survive: bytecode-agent (three builds, one 32-bit) and runtimesvc (five, all with a watchdog DLL), both still using ByteCodeSvc in persistence. The first runtimesvc build (SHA256 373f18e14473eb7b1851eb5107af10898c1bf84c969cffa6cf9e87d31824a84a) carries a plain-text config: ServerURLs wss://rainmeter[.]icu, Tag windreaper81, BeaconMin 10, BeaconMax 12, InstallServiceName SrvVPNSvc, InstallDisplayName Srv VPN, InstallPublisher Srv Software, InstallVersion 6.0.17767.332. SL_SERVER, SL_TAG and SL_BLOCKCHAIN_CONTRACT override them. Mutex and task names are XORed with a key that increments per byte.</p><p>- Five builds embed a contract address and public RPC. The bot sends eth_call and prepends the returned address to its server list, so the operator moves C2 by editing the contract. Two have an empty server list, three list only 127.0.0[.]1:3001. LIA reports GCleaner delivered the windreaper81 builds between 2026-12-25 and 2026-12-29 from 109.238.86[.]13/service, and ErrTraffic delivered the Polygon build on 2026-11-16. Contracts include 0x57a006595189f5444bAbEeda1E9BD91EA1A541C7 on Base and 0x66e795e65287D355320e70B293D557c54Bbc4419 on the BSC testnet. Analysis was static: no C2 contact, no contract queries.</p><p>- The bot connects over WebSocket at /ws/tunnel, registers hostname, Windows version, antivirus products and external IP, then awaits tasks. Commands include execute_command, powershell, payload_run for EXE, DLL, MSI, ZIP, PowerShell, VBS or batch, inject for shellcode (runtimesvc builds can also inject a DLL), memload (runtimesvc), file operations, ps, kill, netstat, portscan, screenshot, impersonate, persist, replace_bot and self_destruct. crypto_scan lists application data folders and browser extension IDs to show which wallets are installed. proxy_backconnect (runtimesvc) pulls a proxy from the C2 at /api/proxy/agent-bin, and file transfers carry the X-Agent-Key HTTP header.</p><p>- Persistence can use a service, scheduled tasks, a Run key, the Startup folder, a WMI event subscription, UserInitMprLogonScript, the Winlogon Shell value or a hijacked TypeLib key that runs a scriptlet, plus additions via persist. The first sample uses service SrvVPNSvc, task SrvVPNUpdateCore, mutexes Local\SrvVPNTunnel and Global\SrvVPNTunnel, config SrvVPN.conf and WMI subscription DSMEventFilter and DSMEventConsumer. Other builds use IronGateSvc, VaultConnectSvc or NetShieldSvc with matching fake products. All builds use TypeLib key Software\Classes\TypeLib\{EAB22AC0-30C1-11CF-A7EB-0000C05BAE0B}\1.1\0 and temp prefixes sl-swap- and sl-arc-. The runtimesvc watchdog DLL runs under rundll32.exe, injects into another process, restarts the bot and restores its file from backup. The bot goes dormant while Task Manager, Process Explorer, Process Monitor, x64dbg or IDA runs, sending heartbeats only, though the two BSC testnet builds lack this.</p><p>Action: Hunt for SrvVPNSvc, SrvVPNUpdateCore, SrvVPN.conf, the mutexes Local\SrvVPNTunnel and Global\SrvVPNTunnel, the hijacked TypeLib key, sl-swap- and sl-arc- temp files, and rundll32.exe loading the watchdog DLL. Pull memory and disk before remediation, then remove both bot and watchdog persistence or the bot returns from backup. IOCs, build hashes and artifact tables are in this analysis.</p><p>#DFIR_Radar</p><p><a href="https://research.openanalysis.net/paladinloader/rat/golang/gcleaner/2026/12/29/paladinloader.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2137987825555705900">View on X</a></p>]]></content:encoded>
+      <dc:creator>OALabs Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2137987825555705900</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2137987825555705900">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 19:03:14 +0000</pubDate>
+      <guid isPermaLink="false">2137987825555705900</guid>
+    </item>
     <item>
       <title>MFT Forensics: Analyzing File System Metadata and Recovering Deleted Files in NTFS</title>
       <link>https://belkasoft.com/mft-forensics-deleted-file-recovery</link>
@@ -2066,20 +2092,6 @@ Action: Use the report's Python reimplementation with seed 444 and its regex (?i
       <source url="https://x.com/DFIR_Radar/status/2136024714128605282">DFIR Radar</source>
       <pubDate>Thu, 24 Dec 2026 09:02:32 +0000</pubDate>
       <guid isPermaLink="false">2136024714128605282</guid>
-    </item>
-    <item>
-      <title>rsyslog: TLS (OpenSSL driver): wildcard permitted peers match other certificate subject fields, letting non-permitted peers connect (GHSA-cgw2-vc9c-p4g9)</title>
-      <link>https://seclists.org/oss-sec/2026/q4/1301</link>
-      <description>rsyslog OpenSSL driver with wildcard PermittedPeer entries matches the whole certificate subject text, letting non-permitted trusted-CA peers inject forged logs. Grep configs for ossl and x509/name, patch to 8.2612.22.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136009697555620160</description>
-      <content:encoded><![CDATA[<p>rsyslog OpenSSL driver with wildcard PermittedPeer entries matches the whole certificate subject text, letting non-permitted trusted-CA peers inject forged logs. Grep configs for ossl and x509/name, patch to 8.2612.22.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/oss-sec/2026/q4/1301">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136009697555620160">View on X</a></p>]]></content:encoded>
-      <dc:creator>OSS-Security Mailing List</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136009697555620160</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136009697555620160">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 08:02:52 +0000</pubDate>
-      <guid isPermaLink="false">2136009697555620160</guid>
     </item>
   </channel>
 </rss>
