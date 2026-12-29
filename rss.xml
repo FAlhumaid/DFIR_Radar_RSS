@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 20:02:45 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:02:18 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>VOID (XWorm)</title>
+      <link>https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html</link>
+      <description>New .NET 10 RAT dubbed VOID borrows XWorm's check-in fields and command names, harvests SSH credentials and copies itself to other Linux hosts, and its download URL and C2 share one server.
+
+Technical details:
+
+- The build is a .NET single-file bundle, colord.exe (SHA256 1c5ceda3080cb60d2d08e30a56c0615525b334a9577f296d7f201f23d1470ca6), which wraps colord.dll as the main program (aae89872bfba488523efa105b468aa7fba6739a4111541047b4af6dd1024c41c) and libcolord.dll for networking, evasion and persistence (5a8cddcfbea6ac5ceea0d7660d92af1e01b791869fbf1562924439dc6b678374). The crawler caught hxxp://23.155.44[.]149/colord.exe on 2026-10-29, the same host that runs C2 on 23.155.44[.]149:7665. Though packaged for Windows, the code is largely Linux, and no Linux build has been seen.
+
+- Defaults sit in plain text in the main function: server 23.155.44[.]149, port 7665, key f8b6fae5c9cbef71bef9c11a7fb8531e, separator &lt;|&gt;, group Default, each overridable by command line option. The bot opens with KEY_EXCHANGE, then the XWorm-ordered check-in (INFO, ID, user, OS, group, date, USB, admin, camera, CPU, GPU, RAM, antivirus, with USB, admin and camera fixed), encrypted with AES-GCM and an AES-ECB fallback. Traffic can be wrapped in HTTP POST to a random path such as /api/telemetry with a Host header lifted from well-known sites like api.github[.]com while still reaching the C2.
+
+- The Linux spreading module reads command lines of running ssh and sshpass processes, the SSHPASS environment variable, ~/.ssh keys, .env files and wp-config.php, then builds targets from known_hosts, the SSH config, live SSH processes and a scan of the local network. It logs in with /usr/bin/ssh, drops a hidden copy, starts it with setsid, hands it the C2 address, a hop count and an infection limit, and reports back via spread_report.
+
+- Collection targets browsers (Chrome, Chromium, Edge, Brave, Vivaldi, Firefox cookies, saved logins, local storage), wallets (Exodus, Electrum, Phantom, Solana and Ethereum keys and seed phrases), AI service data (ChatGPT and Claude sessions, OpenAI and Google API keys), cloud and developer credentials (AWS, Google Cloud, Docker, Kubernetes, GitHub, GitLab, npm, PyPI), payment data (Stripe and Braintree keys, card numbers) plus shell history, database connection strings, Telegram bot tokens and Discord webhooks. Commands include RunShell, DW, LN, FM, stage, StartDDos, StartClipper, capture_start, screenshot, sethosts and rdp. Clipper addresses are placeholders, the Bitcoin one is the first block's address.
+
+- Persistence leaves clear artifacts. Windows: a copy at Microsoft\Windows\Themes\dllhost.exe, a Run value Themes under HKCU\Software\Microsoft\Windows\CurrentVersion\Run, and a scheduled task Microsoft\Windows\Themes\ThemeSync. Linux: a systemd user service or crontab, process renaming to dbus-daemon or pipewire, and self-deletion while running, plus hidden folders ~/.local/bin, ~/.local/lib, ~/.local/share, ~/.cache, /dev/shm and temporary files /tmp/.self and /tmp/.&lt;random&gt;. Options --spread-credit, --spread-callback, --key-file and --self-erase stand out, as do the build path /home/mnsjtxy/VOID/_run/bootdiag and the VOID_PORT environment variable.
+
+Action: On Windows check for the HKCU Run value Themes, the ThemeSync scheduled task and dllhost.exe under Microsoft\Windows\Themes. On Linux sweep ~/.local/bin, ~/.local/lib, /tmp/.self, /dev/shm and systemd user units or crontab entries, then hunt for outbound traffic to 23.155.44[.]149:7665 even where the Host header reads api.github[.]com. This analysis lists the C2, the download address and the hashes.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138017789738942799</description>
+      <content:encoded><![CDATA[<p>New .NET 10 RAT dubbed VOID borrows XWorm&#x27;s check-in fields and command names, harvests SSH credentials and copies itself to other Linux hosts, and its download URL and C2 share one server.</p><p>Technical details:</p><p>- The build is a .NET single-file bundle, colord.exe (SHA256 1c5ceda3080cb60d2d08e30a56c0615525b334a9577f296d7f201f23d1470ca6), which wraps colord.dll as the main program (aae89872bfba488523efa105b468aa7fba6739a4111541047b4af6dd1024c41c) and libcolord.dll for networking, evasion and persistence (5a8cddcfbea6ac5ceea0d7660d92af1e01b791869fbf1562924439dc6b678374). The crawler caught hxxp://23.155.44[.]149/colord.exe on 2026-10-29, the same host that runs C2 on 23.155.44[.]149:7665. Though packaged for Windows, the code is largely Linux, and no Linux build has been seen.</p><p>- Defaults sit in plain text in the main function: server 23.155.44[.]149, port 7665, key f8b6fae5c9cbef71bef9c11a7fb8531e, separator &lt;|&gt;, group Default, each overridable by command line option. The bot opens with KEY_EXCHANGE, then the XWorm-ordered check-in (INFO, ID, user, OS, group, date, USB, admin, camera, CPU, GPU, RAM, antivirus, with USB, admin and camera fixed), encrypted with AES-GCM and an AES-ECB fallback. Traffic can be wrapped in HTTP POST to a random path such as /api/telemetry with a Host header lifted from well-known sites like api.github[.]com while still reaching the C2.</p><p>- The Linux spreading module reads command lines of running ssh and sshpass processes, the SSHPASS environment variable, ~/.ssh keys, .env files and wp-config.php, then builds targets from known_hosts, the SSH config, live SSH processes and a scan of the local network. It logs in with /usr/bin/ssh, drops a hidden copy, starts it with setsid, hands it the C2 address, a hop count and an infection limit, and reports back via spread_report.</p><p>- Collection targets browsers (Chrome, Chromium, Edge, Brave, Vivaldi, Firefox cookies, saved logins, local storage), wallets (Exodus, Electrum, Phantom, Solana and Ethereum keys and seed phrases), AI service data (ChatGPT and Claude sessions, OpenAI and Google API keys), cloud and developer credentials (AWS, Google Cloud, Docker, Kubernetes, GitHub, GitLab, npm, PyPI), payment data (Stripe and Braintree keys, card numbers) plus shell history, database connection strings, Telegram bot tokens and Discord webhooks. Commands include RunShell, DW, LN, FM, stage, StartDDos, StartClipper, capture_start, screenshot, sethosts and rdp. Clipper addresses are placeholders, the Bitcoin one is the first block&#x27;s address.</p><p>- Persistence leaves clear artifacts. Windows: a copy at Microsoft\Windows\Themes\dllhost.exe, a Run value Themes under HKCU\Software\Microsoft\Windows\CurrentVersion\Run, and a scheduled task Microsoft\Windows\Themes\ThemeSync. Linux: a systemd user service or crontab, process renaming to dbus-daemon or pipewire, and self-deletion while running, plus hidden folders ~/.local/bin, ~/.local/lib, ~/.local/share, ~/.cache, /dev/shm and temporary files /tmp/.self and /tmp/.&lt;random&gt;. Options --spread-credit, --spread-callback, --key-file and --self-erase stand out, as do the build path /home/mnsjtxy/VOID/_run/bootdiag and the VOID_PORT environment variable.</p><p>Action: On Windows check for the HKCU Run value Themes, the ThemeSync scheduled task and dllhost.exe under Microsoft\Windows\Themes. On Linux sweep ~/.local/bin, ~/.local/lib, /tmp/.self, /dev/shm and systemd user units or crontab entries, then hunt for outbound traffic to 23.155.44[.]149:7665 even where the Host header reads api.github[.]com. This analysis lists the C2, the download address and the hashes.</p><p>#DFIR_Radar</p><p><a href="https://research.openanalysis.net/void/xworm/rat/worm/linux/dotnet/2026/12/29/void-xworm.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138017789738942799">View on X</a></p>]]></content:encoded>
+      <dc:creator>OALabs Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138017789738942799</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138017789738942799">DFIR Radar</source>
+      <pubDate>Tue, 29 Dec 2026 21:02:18 +0000</pubDate>
+      <guid isPermaLink="false">2138017789738942799</guid>
+    </item>
     <item>
       <title>KASAMAX B1</title>
       <link>https://research.openanalysis.net/kasamax/kamasers/bot/ddos/2026/12/29/kasamax-b1.html</link>
@@ -2078,20 +2106,6 @@ Takeaway: Route remote agent traffic through an inspecting proxy that blocks /fe
       <source url="https://x.com/DFIR_Radar/status/2136055050598244591">DFIR Radar</source>
       <pubDate>Thu, 24 Dec 2026 11:03:05 +0000</pubDate>
       <guid isPermaLink="false">2136055050598244591</guid>
-    </item>
-    <item>
-      <title>Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks</title>
-      <link>https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html</link>
-      <description>Kaspersky attributes Belarus 🇧🇾 Telegram phishing delivering ValleyRAT to Chinese 🇨🇳 Silver Fox, medium confidence. Hunt chgport.exe and vmtoolsd.exe DLL sideloading, autorun persistence and 82.23.246[.]75.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136039899778121915</description>
-      <content:encoded><![CDATA[<p>Kaspersky attributes Belarus 🇧🇾 Telegram phishing delivering ValleyRAT to Chinese 🇨🇳 Silver Fox, medium confidence. Hunt chgport.exe and vmtoolsd.exe DLL sideloading, autorun persistence and 82.23.246[.]75.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136039899778121915">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136039899778121915</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2136039899778121915">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 10:02:53 +0000</pubDate>
-      <guid isPermaLink="false">2136039899778121915</guid>
     </item>
   </channel>
 </rss>
