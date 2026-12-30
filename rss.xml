@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 14:02:33 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:02:19 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hyflock: Behind the Mask</title>
+      <link>https://ransom-isac.org/blog/hyflock-behind-the-mask/</link>
+      <description>An open directory on 46.151.182[.]234:8899 exposed HYFLOCK's live intrusion: one CyberStrikeAI project, about 1,000 attack scripts from a single week, and a custom Rust encryptor built for one victim. VPN login to encryption took six days.
+
+Technical details:
+
+- hd.py, one of 26 scripts carrying the project path (workspace UUID 8f6a919a-81c1-4874-a751-99be99e96506), served that CyberStrikeAI folder over plain HTTP on port 8899 with 2,973 root entries, holding encryptor builds, deployment and exfil scripts and the operator's Chinese 🇨🇳 playbooks. A second directory on port 8777 held a public FortiGate exploit kit for CVE-2024-21762 and CVE-2023-27997 (both CVSS 9.8), run against one firewall on 28 and 29 December with no success shown. The brand is a costume: Russian-language 🇷🇺 forum posts translated from the English and ending in a language-model end-of-sequence token, one Chinese 🇨🇳 error string in the panel code, Chinese 🇨🇳 playbooks, leak-site post times stored in UTC+8, and a full intrusion at a manufacturer in China 🇨🇳 that the advertised CIS ban would not cover.
+
+- Killchain: FortiGate SSL-VPN sign-in through Tor, DCSync of domain hashes, about 190 GB uploaded with Rclone to s3.fi-hel-1.imprezahost[.]com, then del.ps1 ran Dell SMcli.exe to delete three storage-array virtual disks, about 420 TB, the day before encryption. Separate tools load the signed vulnerable driver K7RKScan.sys, register it as a service and send IOCTL 0x222018 to kill MpDefenderCoreService.exe and other Defender processes. The encryptor mn.bin (x64, SHA-256 0e7cc2b2a5a658dea5548bdbf745d670c7cc8f29f2cd1cb9291202b1a9866928) reads a JSON config after the marker HYFLOCK_NIS_CFG, uses AES-128-CTR or ChaCha8 with a per-run RSA-4096 wrapped key and encrypts only part of each file. Extensions .locked and .locked_ plus 12 characters, .hyflock_claim marks shares, the note is How to Restore My Files.txt and the wallpaper changes.
+
+- Print bombing: 95 scripts in the folder touch the print system. rprint.py uses Impacket over MS-RPRN (StartDocPrinter, WritePrinter) on the \\pipe\spoolss pipe with stolen service-account hashes to push a job titled HYFLOCK SEGURIDAD - COMO RESTAURAR MIS ARCHIVOS to a network printer, and ploop.ps1 repeats it 15 times, every 2 seconds, to the printer and a local queue named HYFLOCK2. Fake PrintFix MSI installers run a .NET launcher p6.exe as SYSTEM via a custom action of type 3154, which starts a hidden cmd.exe calling C:\Users\Public\sy.bat, never recovered. The .NET Defender killer k.exe keeps scheduled tasks WindowsDefenderHealth and WindowsDefenderBoot and logs FINAL_ENGINE and KILLED_TOTAL to C:\ProgramData\k.log.
+
+- Detection content is published: 8 YARA rules (HYFLOCK_Nishi_Build_Config, HYFLOCK_K7Terminator, HYFLOCK_K7_Native_Loader, HYFLOCK_DefenderKiller_K, HYFLOCK_LSASS_Dumper, HYFLOCK_NamedPipe_Impersonator, CyberStrike_Project_Workspace_HYFLOCK, HYFLOCK_Registry_Credential_Access_M4_M6), a MISP event, an IOC CSV and the full hash list for the files recovered from the open directory and the shared leak-site storage. Alert on event 4624 or 4625 with workstation name kali, 5145 with access mask 0x3 on IPC$ pipes samr, lsarpc and srvsvc, and 4662 using replication rights on the domain object from a non-domain-controller account.
+
+Takeaway: hunt workstation name kali in logon events, DCSync replication rights, K7RKScan.sys service loads, Defender processes vanishing across many hosts within minutes, and print jobs from servers or service accounts. A victim in negotiation should draft messages outside the Hyflock panel and paste them, because the room sends the first 140 characters while they type. IOCs and the YARA rules are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138304680966988208</description>
+      <content:encoded><![CDATA[<p>An open directory on 46.151.182[.]234:8899 exposed HYFLOCK&#x27;s live intrusion: one CyberStrikeAI project, about 1,000 attack scripts from a single week, and a custom Rust encryptor built for one victim. VPN login to encryption took six days.</p><p>Technical details:</p><p>- hd.py, one of 26 scripts carrying the project path (workspace UUID 8f6a919a-81c1-4874-a751-99be99e96506), served that CyberStrikeAI folder over plain HTTP on port 8899 with 2,973 root entries, holding encryptor builds, deployment and exfil scripts and the operator&#x27;s Chinese 🇨🇳 playbooks. A second directory on port 8777 held a public FortiGate exploit kit for CVE-2024-21762 and CVE-2023-27997 (both CVSS 9.8), run against one firewall on 28 and 29 December with no success shown. The brand is a costume: Russian-language 🇷🇺 forum posts translated from the English and ending in a language-model end-of-sequence token, one Chinese 🇨🇳 error string in the panel code, Chinese 🇨🇳 playbooks, leak-site post times stored in UTC+8, and a full intrusion at a manufacturer in China 🇨🇳 that the advertised CIS ban would not cover.</p><p>- Killchain: FortiGate SSL-VPN sign-in through Tor, DCSync of domain hashes, about 190 GB uploaded with Rclone to s3.fi-hel-1.imprezahost[.]com, then del.ps1 ran Dell SMcli.exe to delete three storage-array virtual disks, about 420 TB, the day before encryption. Separate tools load the signed vulnerable driver K7RKScan.sys, register it as a service and send IOCTL 0x222018 to kill MpDefenderCoreService.exe and other Defender processes. The encryptor mn.bin (x64, SHA-256 0e7cc2b2a5a658dea5548bdbf745d670c7cc8f29f2cd1cb9291202b1a9866928) reads a JSON config after the marker HYFLOCK_NIS_CFG, uses AES-128-CTR or ChaCha8 with a per-run RSA-4096 wrapped key and encrypts only part of each file. Extensions .locked and .locked_ plus 12 characters, .hyflock_claim marks shares, the note is How to Restore My Files.txt and the wallpaper changes.</p><p>- Print bombing: 95 scripts in the folder touch the print system. rprint.py uses Impacket over MS-RPRN (StartDocPrinter, WritePrinter) on the \\pipe\spoolss pipe with stolen service-account hashes to push a job titled HYFLOCK SEGURIDAD - COMO RESTAURAR MIS ARCHIVOS to a network printer, and ploop.ps1 repeats it 15 times, every 2 seconds, to the printer and a local queue named HYFLOCK2. Fake PrintFix MSI installers run a .NET launcher p6.exe as SYSTEM via a custom action of type 3154, which starts a hidden cmd.exe calling C:\Users\Public\sy.bat, never recovered. The .NET Defender killer k.exe keeps scheduled tasks WindowsDefenderHealth and WindowsDefenderBoot and logs FINAL_ENGINE and KILLED_TOTAL to C:\ProgramData\k.log.</p><p>- Detection content is published: 8 YARA rules (HYFLOCK_Nishi_Build_Config, HYFLOCK_K7Terminator, HYFLOCK_K7_Native_Loader, HYFLOCK_DefenderKiller_K, HYFLOCK_LSASS_Dumper, HYFLOCK_NamedPipe_Impersonator, CyberStrike_Project_Workspace_HYFLOCK, HYFLOCK_Registry_Credential_Access_M4_M6), a MISP event, an IOC CSV and the full hash list for the files recovered from the open directory and the shared leak-site storage. Alert on event 4624 or 4625 with workstation name kali, 5145 with access mask 0x3 on IPC$ pipes samr, lsarpc and srvsvc, and 4662 using replication rights on the domain object from a non-domain-controller account.</p><p>Takeaway: hunt workstation name kali in logon events, DCSync replication rights, K7RKScan.sys service loads, Defender processes vanishing across many hosts within minutes, and print jobs from servers or service accounts. A victim in negotiation should draft messages outside the Hyflock panel and paste them, because the room sends the first 140 characters while they type. IOCs and the YARA rules are in the report.</p><p>#DFIR_Radar</p><p><a href="https://ransom-isac.org/blog/hyflock-behind-the-mask/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138304680966988208">View on X</a></p>]]></content:encoded>
+      <dc:creator>Ransom-ISAC</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138304680966988208</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2138304680966988208">DFIR Radar</source>
+      <pubDate>Wed, 30 Dec 2026 16:02:19 +0000</pubDate>
+      <guid isPermaLink="false">2138304680966988208</guid>
+    </item>
     <item>
       <title>CVE-2026-152654: SonicWall SMA 1000 Flaw Exploited for Auth Bypass</title>
       <link>https://socradar.io/blog/sonicwall-sma-1000-cve-2026-152654-exploited/</link>
@@ -2028,20 +2054,6 @@ Action: if you terminate TLS with wolfSSL behind nginx and ssl_verify_client on,
       <source url="https://x.com/DFIR_Radar/status/2136342196878037208">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 06:04:06 +0000</pubDate>
       <guid isPermaLink="false">2136342196878037208</guid>
-    </item>
-    <item>
-      <title>Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware</title>
-      <link>https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html</link>
-      <description>A Russian-language 🇷🇺 operator used PentestCode, an AI pentest framework, to hijack downloads on five gaming sites and serve setup-instaler.exe. Hunt Defender exclusions and the report's four C2 domains.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136326638916743563</description>
-      <content:encoded><![CDATA[<p>A Russian-language 🇷🇺 operator used PentestCode, an AI pentest framework, to hijack downloads on five gaming sites and serve setup-instaler.exe. Hunt Defender exclusions and the report&#x27;s four C2 domains.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136326638916743563">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136326638916743563</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2136326638916743563">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 05:02:17 +0000</pubDate>
-      <guid isPermaLink="false">2136326638916743563</guid>
     </item>
   </channel>
 </rss>
