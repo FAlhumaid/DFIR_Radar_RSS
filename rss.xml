@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:02:01 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:02:22 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Re: CVE-2026-157840 "ConfusedTCP": Linux remote kernel memory corruption on default configuration from v3.6 (2012-09-30) to v7.4</title>
+      <link>https://seclists.org/oss-sec/2026/q4/1395</link>
+      <description>CVE-2026-157840 "ConfusedTCP" lets remote unauthenticated attackers corrupt Linux kernel memory (v3.6 to v7.4) via IPv4 ICMP errors aimed at IPv6 sockets. Block ICMPv4 destination-unreachable quoting 127.0.0[.]6 to 127.0.0[.]6.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138168797269786988</description>
+      <content:encoded><![CDATA[<p>CVE-2026-157840 &quot;ConfusedTCP&quot; lets remote unauthenticated attackers corrupt Linux kernel memory (v3.6 to v7.4) via IPv4 ICMP errors aimed at IPv6 sockets. Block ICMPv4 destination-unreachable quoting 127.0.0[.]6 to 127.0.0[.]6.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/oss-sec/2026/q4/1395">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138168797269786988">View on X</a></p>]]></content:encoded>
+      <dc:creator>OSS-Security Mailing List</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138168797269786988</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2138168797269786988">DFIR Radar</source>
+      <pubDate>Wed, 30 Dec 2026 07:02:22 +0000</pubDate>
+      <guid isPermaLink="false">2138168797269786988</guid>
+    </item>
     <item>
       <title>Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation</title>
       <link>https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html</link>
@@ -2032,34 +2046,6 @@ Takeaway: Hunt payment endpoints for repeated $0.01 or $1 micro-charges against 
       <source url="https://x.com/DFIR_Radar/status/2136206031898181973">DFIR Radar</source>
       <pubDate>Thu, 24 Dec 2026 21:03:02 +0000</pubDate>
       <guid isPermaLink="false">2136206031898181973</guid>
-    </item>
-    <item>
-      <title>backdoor in upstream anacron since Dec 2025</title>
-      <link>https://seclists.org/oss-sec/2026/q4/1312</link>
-      <description>A backdoor in anacron 2.3-46 through 2.3-53, in place since December 2025, hides inside an error-message string and executes a 4KB payload as root when a matching file appears in /tmp.
-
-Technical details:
-
-- The backdoor entered upstream as the fix for Debian bug 1120956, reported by the author of the commit itself (2ae4c0027845700e4ac8a9031c1804a0b318c8eb), which added support for checking hashes of anacron files. In readtab.c the new err_msgs[] table carries a base64 blob in its third entry (the "invalid hash information" message) that decodes to the SHA256 hash of the single payload the backdoor will accept.
-
-- read_tab checks whether a file named /tmp/anacron-XXXXXXX exists and is exactly 4KB. If so, env_hash_line stores a hidden job in sen_job_rec, copied into first_job_rec by check_hash_env. Changes in main.c hide that job from log output by rewiring the loops in fake_jobs() and explain_intentions() to stop at &amp;sen_job_rec.
-
-- launch_job adds setup_mail and message_id_header, which validates the tmp file against the embedded hash. On a match it constructs a mailer command from the file's contents, forks run_job and execl's it as root. Exactly one payload works, SHA256 d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d, unidentified, presumably a stager for further code.
-
-- The post ships a working trigger.py that precomputes the random 7-character suffixes across 30 seconds of srandom seed values, creates and locks/unlocks those files until anacron picks one up, and a sed one-liner swapping the embedded hash for a custom string. Tested locally, the patched binary ran "id &gt; /tmp/backdoor" and returned uid=0(root) while anacron reported "Normal exit (0 jobs run)".
-
-- Disclosed to security () debian org on December 23, 2026, after an audit of Debian packages. The report states affected versions and the introducing commit but names no fixed release.
-
-Takeaway: hunt hosts for anacron packages in 2.3-46 through 2.3-53 and for 4096-byte files matching /tmp/anacron-* in /tmp, and audit any anacron process that forks and execs a command read from a temp file. A root run reporting zero jobs while a matching /tmp file was present is the signature to look for. Install a fixed build once available, or rebuild anacron from a trusted source without the backdoor.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136190854066995650</description>
-      <content:encoded><![CDATA[<p>A backdoor in anacron 2.3-46 through 2.3-53, in place since December 2025, hides inside an error-message string and executes a 4KB payload as root when a matching file appears in /tmp.</p><p>Technical details:</p><p>- The backdoor entered upstream as the fix for Debian bug 1120956, reported by the author of the commit itself (2ae4c0027845700e4ac8a9031c1804a0b318c8eb), which added support for checking hashes of anacron files. In readtab.c the new err_msgs[] table carries a base64 blob in its third entry (the &quot;invalid hash information&quot; message) that decodes to the SHA256 hash of the single payload the backdoor will accept.</p><p>- read_tab checks whether a file named /tmp/anacron-XXXXXXX exists and is exactly 4KB. If so, env_hash_line stores a hidden job in sen_job_rec, copied into first_job_rec by check_hash_env. Changes in main.c hide that job from log output by rewiring the loops in fake_jobs() and explain_intentions() to stop at &amp;sen_job_rec.</p><p>- launch_job adds setup_mail and message_id_header, which validates the tmp file against the embedded hash. On a match it constructs a mailer command from the file&#x27;s contents, forks run_job and execl&#x27;s it as root. Exactly one payload works, SHA256 d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d, unidentified, presumably a stager for further code.</p><p>- The post ships a working trigger.py that precomputes the random 7-character suffixes across 30 seconds of srandom seed values, creates and locks/unlocks those files until anacron picks one up, and a sed one-liner swapping the embedded hash for a custom string. Tested locally, the patched binary ran &quot;id &gt; /tmp/backdoor&quot; and returned uid=0(root) while anacron reported &quot;Normal exit (0 jobs run)&quot;.</p><p>- Disclosed to security () debian org on December 23, 2026, after an audit of Debian packages. The report states affected versions and the introducing commit but names no fixed release.</p><p>Takeaway: hunt hosts for anacron packages in 2.3-46 through 2.3-53 and for 4096-byte files matching /tmp/anacron-* in /tmp, and audit any anacron process that forks and execs a command read from a temp file. A root run reporting zero jobs while a matching /tmp file was present is the signature to look for. Install a fixed build once available, or rebuild anacron from a trusted source without the backdoor.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/oss-sec/2026/q4/1312">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136190854066995650">View on X</a></p>]]></content:encoded>
-      <dc:creator>OSS-Security Mailing List</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136190854066995650</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136190854066995650">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 20:02:43 +0000</pubDate>
-      <guid isPermaLink="false">2136190854066995650</guid>
     </item>
   </channel>
 </rss>
