@@ -5,8 +5,22 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:03:09 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:02:52 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>iOS Forensic Toolkit 10.16: Perfect Acquisition and passcode unlock for iPhone 6s, 6s Plus and the original iPhone SE</title>
+      <link>https://blog.elcomsoft.com/2026/12/ios-forensic-toolkit-10-16-perfect-acquisition-and-passcode-unlock-for-iphone-6s-6s-plus-and-the-original-iphone-se/</link>
+      <description>Perfect Acquisition now images Apple A9 iPhones block by block with on-device passcode recovery. Check iOS version first: on 12.1.1+ never guess the passcode, 10 failures make recovery impossible.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138199124172517632</description>
+      <content:encoded><![CDATA[<p>Perfect Acquisition now images Apple A9 iPhones block by block with on-device passcode recovery. Check iOS version first: on 12.1.1+ never guess the passcode, 10 failures make recovery impossible.</p><p>#DFIR_Radar</p><p><a href="https://blog.elcomsoft.com/2026/12/ios-forensic-toolkit-10-16-perfect-acquisition-and-passcode-unlock-for-iphone-6s-6s-plus-and-the-original-iphone-se/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138199124172517632">View on X</a></p>]]></content:encoded>
+      <dc:creator>ElcomSoft Blog</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138199124172517632</comments>
+      <category>FORENSICS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138199124172517632">DFIR Radar</source>
+      <pubDate>Wed, 30 Dec 2026 09:02:52 +0000</pubDate>
+      <guid isPermaLink="false">2138199124172517632</guid>
+    </item>
     <item>
       <title>Linux Kernel All Supported Versions -- Device Core `waiting_for_supplier`/`state_synced`/`coredump` Sysfs Removal Self-Deadlocks Against Each Attribute's Own `device_lock()`-Taking Callback</title>
       <link>https://seclists.org/fulldisclosure/2026/Dec/89</link>
@@ -2000,36 +2014,6 @@ Action: if you terminate TLS with wolfSSL behind nginx and ssl_verify_client on,
       <source url="https://x.com/DFIR_Radar/status/2136251479035945061">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 00:03:37 +0000</pubDate>
       <guid isPermaLink="false">2136251479035945061</guid>
-    </item>
-    <item>
-      <title>Re: backdoor in upstream anacron since Dec 2025</title>
-      <link>https://seclists.org/oss-sec/2026/q4/1324</link>
-      <description>A backdoor has been in upstream anacron since Dec 2025, and once its hash check matches, anacron appends mail headers, a Message-ID line and the payload to the same trigger file, which grows to about 4300 bytes. Ubuntu 26.10 desktop and 27.04 daily desktop ship the affected 2.3-50ubuntu1 by default.
-
-Technical details:
-
-- The trigger is a file matching /tmp/anacron-* whose first 4096 bytes hash to the value the backdoor expects. On a match, anacron appends its own mail headers, a Message-ID line carrying the base64 hash, and the payload text to that same file, so the trigger file becomes the payload file. Checks that stop at 4096 bytes or expect a fixed size only describe the window before the backdoor fires.
-
-- Apiiro's Shmulik Cohen tested the amd64 binaries from Debian 2.3-53 and Ubuntu 2.3-50ubuntu1 with the hash swapped for one belonging to a harmless payload, and the file ended up at roughly 4300 bytes. If the payload prints anything, that output overwrites the start of the file, so hashing the first 4096 bytes can fail after execution too. Size and head hash both go stale the moment the backdoor runs.
-
-- For the real payload the oss-sec follow-up gives one string to hunt with: grep -laF 'Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=' /tmp/anacron-* This is the line it says to search for the real payload, not proof the file ever fired.
-
-- Exposure reaches desktops, not just servers. The Ubuntu 26.10 desktop manifest and the 27.04 daily desktop manifest both list anacron 2.3-50ubuntu1, so it is installed by default there, and Raspbian testing ships an affected 2.3-53 for armhf. Inventory needs to cover armhf and desktop endpoints, not only amd64 Debian and Ubuntu servers.
-
-- The attacker owns the file and can delete it, so a clean sweep is not an acquittal. No match on /tmp/anacron-* does not rule out that the backdoor ran, which leaves package version and build provenance as the durable evidence when the trigger file is gone.
-
-- The thread opened on oss-sec on Dec 24 and the backdoor has been in upstream anacron since December 2025, meaning affected builds flowed through distro repos for roughly a year. That install window is what to scope when deciding which hosts could have taken the package.
-
-Takeaway: Sweep /tmp for /tmp/anacron-* on Debian, Ubuntu and Raspbian hosts, run the grep above against it, and compare installed anacron versions against the affected builds across amd64 and armhf. Treat a negative result as inconclusive because the file can be deleted, and treat package version and build provenance as the durable evidence.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136236169180406220</description>
-      <content:encoded><![CDATA[<p>A backdoor has been in upstream anacron since Dec 2025, and once its hash check matches, anacron appends mail headers, a Message-ID line and the payload to the same trigger file, which grows to about 4300 bytes. Ubuntu 26.10 desktop and 27.04 daily desktop ship the affected 2.3-50ubuntu1 by default.</p><p>Technical details:</p><p>- The trigger is a file matching /tmp/anacron-* whose first 4096 bytes hash to the value the backdoor expects. On a match, anacron appends its own mail headers, a Message-ID line carrying the base64 hash, and the payload text to that same file, so the trigger file becomes the payload file. Checks that stop at 4096 bytes or expect a fixed size only describe the window before the backdoor fires.</p><p>- Apiiro&#x27;s Shmulik Cohen tested the amd64 binaries from Debian 2.3-53 and Ubuntu 2.3-50ubuntu1 with the hash swapped for one belonging to a harmless payload, and the file ended up at roughly 4300 bytes. If the payload prints anything, that output overwrites the start of the file, so hashing the first 4096 bytes can fail after execution too. Size and head hash both go stale the moment the backdoor runs.</p><p>- For the real payload the oss-sec follow-up gives one string to hunt with: grep -laF &#x27;Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=&#x27; /tmp/anacron-* This is the line it says to search for the real payload, not proof the file ever fired.</p><p>- Exposure reaches desktops, not just servers. The Ubuntu 26.10 desktop manifest and the 27.04 daily desktop manifest both list anacron 2.3-50ubuntu1, so it is installed by default there, and Raspbian testing ships an affected 2.3-53 for armhf. Inventory needs to cover armhf and desktop endpoints, not only amd64 Debian and Ubuntu servers.</p><p>- The attacker owns the file and can delete it, so a clean sweep is not an acquittal. No match on /tmp/anacron-* does not rule out that the backdoor ran, which leaves package version and build provenance as the durable evidence when the trigger file is gone.</p><p>- The thread opened on oss-sec on Dec 24 and the backdoor has been in upstream anacron since December 2025, meaning affected builds flowed through distro repos for roughly a year. That install window is what to scope when deciding which hosts could have taken the package.</p><p>Takeaway: Sweep /tmp for /tmp/anacron-* on Debian, Ubuntu and Raspbian hosts, run the grep above against it, and compare installed anacron versions against the affected builds across amd64 and armhf. Treat a negative result as inconclusive because the file can be deleted, and treat package version and build provenance as the durable evidence.</p><p>#DFIR_Radar</p><p><a href="https://seclists.org/oss-sec/2026/q4/1324">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136236169180406220">View on X</a></p>]]></content:encoded>
-      <dc:creator>OSS-Security Mailing List</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136236169180406220</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2136236169180406220">DFIR Radar</source>
-      <pubDate>Thu, 24 Dec 2026 23:02:47 +0000</pubDate>
-      <guid isPermaLink="false">2136236169180406220</guid>
     </item>
   </channel>
 </rss>
