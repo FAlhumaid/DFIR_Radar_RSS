@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:02:28 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:02:57 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ansible Galaxy Breach Exposed Admin Credentials and GitHub Tokens</title>
+      <link>https://socradar.io/blog/ansible-galaxy-breach-collections-github-tokens/</link>
+      <description>An attacker ran code on Ansible Galaxy's production servers on December 7, and the registry has been offline since December 26, with admin credentials, tokens and password hashes surfacing in public import logs.
+
+Technical details:
+
+- Lava's analysis describes a zero-day in the import worker that processes every upload: ansible-doc executed Python supplied in an uploaded documentation fragment, nothing sandboxed that code from the live credentials the worker held, and error messages landed in the public import log. Galaxy returned the stolen data itself, so the attacker needed no C2 server of their own.
+
+- Reachable secrets: production database and Redis passwords, an AWS key pair, the Django secret key, the GitHub OAuth app client secret, and API tokens for 12 Galaxy administrators. Import logs printed 62 GitHub user tokens, 31 Galaxy API tokens and four administrators' password hashes. A request for a new AWS key and extra roles was refused. Database totals behind this are 38,215 users, 20,432 linked GitHub accounts and 6,686 API tokens, which are stored records rather than confirmed theft.
+
+- Timeline: 14 versions of six collections uploaded in under 20 minutes on December 7, Lava reported to Red Hat on December 26 and Galaxy went offline, the documentation step was disabled in a deployment configuration on December 27, and the community team acknowledged the incident on December 28. Releases including Ansible 15.2.0 and community.general 14.2.0 are on hold, and Red Hat has given neither a restoration date nor a root cause.
+
+- StepSecurity reviewed 1,026 collection versions published between December 7 and 26 and found no malicious change to what users install, but it does not call this an all-clear: nine replacement archives are missing, including artis3n.tailscale 1.2.1, its evidence comes from public mirrors, and Galaxy's role records for the period were unavailable. Hunting indicators for downloads in this window include collections exfilpoc and exfilprobe through exfilprobe5, a file pwnfrag.py, and the error text pwnfrag-db9-done.
+
+- For your own footprint: if you signed in with GitHub, revoke the Ansible Galaxy app under Authorized OAuth Apps. Publishers should rotate Galaxy API tokens and review recent releases. Operators running galaxy_ng or Private Automation Hub should set run_ansible_doc = False, review imports since December 7 and rotate import worker credentials, since the same importer ships in those products.
+
+Action: List everything you fetched from Galaxy since December 7, including short-lived CI runners, internal mirrors and caches, and keep the archives and build logs. Match each archive's SHA-256 to the value recorded at approval or to a tagged release in the publisher's repository. Treat any run you cannot explain as compromised and rotate every credential that automation held.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138244443702788203</description>
+      <content:encoded><![CDATA[<p>An attacker ran code on Ansible Galaxy&#x27;s production servers on December 7, and the registry has been offline since December 26, with admin credentials, tokens and password hashes surfacing in public import logs.</p><p>Technical details:</p><p>- Lava&#x27;s analysis describes a zero-day in the import worker that processes every upload: ansible-doc executed Python supplied in an uploaded documentation fragment, nothing sandboxed that code from the live credentials the worker held, and error messages landed in the public import log. Galaxy returned the stolen data itself, so the attacker needed no C2 server of their own.</p><p>- Reachable secrets: production database and Redis passwords, an AWS key pair, the Django secret key, the GitHub OAuth app client secret, and API tokens for 12 Galaxy administrators. Import logs printed 62 GitHub user tokens, 31 Galaxy API tokens and four administrators&#x27; password hashes. A request for a new AWS key and extra roles was refused. Database totals behind this are 38,215 users, 20,432 linked GitHub accounts and 6,686 API tokens, which are stored records rather than confirmed theft.</p><p>- Timeline: 14 versions of six collections uploaded in under 20 minutes on December 7, Lava reported to Red Hat on December 26 and Galaxy went offline, the documentation step was disabled in a deployment configuration on December 27, and the community team acknowledged the incident on December 28. Releases including Ansible 15.2.0 and community.general 14.2.0 are on hold, and Red Hat has given neither a restoration date nor a root cause.</p><p>- StepSecurity reviewed 1,026 collection versions published between December 7 and 26 and found no malicious change to what users install, but it does not call this an all-clear: nine replacement archives are missing, including artis3n.tailscale 1.2.1, its evidence comes from public mirrors, and Galaxy&#x27;s role records for the period were unavailable. Hunting indicators for downloads in this window include collections exfilpoc and exfilprobe through exfilprobe5, a file pwnfrag.py, and the error text pwnfrag-db9-done.</p><p>- For your own footprint: if you signed in with GitHub, revoke the Ansible Galaxy app under Authorized OAuth Apps. Publishers should rotate Galaxy API tokens and review recent releases. Operators running galaxy_ng or Private Automation Hub should set run_ansible_doc = False, review imports since December 7 and rotate import worker credentials, since the same importer ships in those products.</p><p>Action: List everything you fetched from Galaxy since December 7, including short-lived CI runners, internal mirrors and caches, and keep the archives and build logs. Match each archive&#x27;s SHA-256 to the value recorded at approval or to a tagged release in the publisher&#x27;s repository. Treat any run you cannot explain as compromised and rotate every credential that automation held.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/ansible-galaxy-breach-collections-github-tokens/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138244443702788203">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138244443702788203</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2138244443702788203">DFIR Radar</source>
+      <pubDate>Wed, 30 Dec 2026 12:02:57 +0000</pubDate>
+      <guid isPermaLink="false">2138244443702788203</guid>
+    </item>
     <item>
       <title>HexStrike AI: From Pentest Tool to Attacker Toolkit</title>
       <link>https://socradar.io/blog/hexstrike-ai-attacker-toolkit/</link>
@@ -2014,20 +2042,6 @@ Action: if you terminate TLS with wolfSSL behind nginx and ssl_verify_client on,
       <source url="https://x.com/DFIR_Radar/status/2136296551332925850">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 03:02:43 +0000</pubDate>
       <guid isPermaLink="false">2136296551332925850</guid>
-    </item>
-    <item>
-      <title>Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)</title>
-      <link>https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/</link>
-      <description>PaperCut NG/MF face a second AI-assisted campaign, with targeted exploitation of internet-exposed servers. Block inbound internet access until the 29 December patch and hunt rogue admins.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136281419525599481</description>
-      <content:encoded><![CDATA[<p>PaperCut NG/MF face a second AI-assisted campaign, with targeted exploitation of internet-exposed servers. Block inbound internet access until the 29 December patch and hunt rogue admins.</p><p>#DFIR_Radar</p><p><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136281419525599481">View on X</a></p>]]></content:encoded>
-      <dc:creator>CERT-FR (ANSSI)</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136281419525599481</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136281419525599481">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 02:02:35 +0000</pubDate>
-      <guid isPermaLink="false">2136281419525599481</guid>
     </item>
   </channel>
 </rss>
