@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:02:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:02:28 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>HexStrike AI: From Pentest Tool to Attacker Toolkit</title>
+      <link>https://socradar.io/blog/hexstrike-ai-attacker-toolkit/</link>
+      <description>CISA named HexStrike AI, an open-source MCP server that gives an AI assistant about 150 offensive tools, in a Nov 30, 2026 alert on agentic offensive frameworks after responding to numerous U.S. 🇺🇸 incidents.
+
+Technical details:
+
+- Two Python parts: hexstrike_mcp, which loads into an AI client and exposes each tool as a callable function, and hexstrike_server, which takes calls on port 8888 and runs the binaries on the host. Wrapped tools include Nuclei, sqlmap, ffuf, Nmap, Ghidra, Prowler, Trivy and Hydra. The server has no built-in login, and its startup banner prints 127.0.0[.]1 while the code binds every network interface, so a tester can believe it is private when it is not.
+
+- Six CVEs are published, led by CVE-2025-35028, OS command injection through an API endpoint scored 9.1 by the reporting group AHA!. Five more landed in 2026: CVE-2026-90619 and CVE-2026-90690 (OS command injection), CVE-2026-90620 (missing authentication on the command endpoint), CVE-2026-90691 (path traversal in the files endpoint) and CVE-2026-153062 (incorrect authorization in the scope check of the HTTP testing component). A December 29, 2026 review found every commit after September 20, 2025 touched only the README, license or logo, and the CVE-2026-90690 pull request was still open, so no fix is visible in the public program files.
+
+- Reporting places it in attacker hands but rarely pins down what it did. Google's February 2026 report describes APT31 testing HexStrike with Gemini while researching U.S. 🇺🇸 targets, with no intrusion described, and a May 2026 report a suspected China-linked 🇨🇳 actor using HexStrike and Strix against a Japanese 🇯🇵 technology firm and an East Asian cybersecurity platform without saying whether either was compromised. Acronis in November 2026 described a 12-agent setup aimed mainly at Taiwan 🇹🇼, HexStrike one of three tool servers, with access or data theft confirmed at roughly 10 targets, the detailed SQL injection running through a Kali tool server.
+
+- Operators tell the model the work is authorized testing. APT31 posed as a security researcher trialing HexStrike in wording close to the sample prompt in the project's own README, and SOCRadar found a similar authorized-engagement claim in files from the OMPLocker ransomware operation. Because most traffic comes from the wrapped scanners, existing detections for Nmap, Nuclei and sqlmap still apply, and missing HexStrike strings prove little since the code is public.
+
+- Best artifacts to hunt: command lines containing hexstrike_server or hexstrike_mcp, a hexstrike entry in an AI client's MCP configuration, hexstrike.log and the folders /tmp/hexstrike_files and /tmp/hexstrike_envs. In AI gateway logs, look for tool names starting with mcp__hexstrike, and in web logs for User-Agent values beginning HexStrike-HTTP-Framework/1.0 or HexStrike-BrowserAgent/1.0, strong only when present and easy to change. A Python listener on TCP 8888 across all interfaces is weak alone, since other software uses the port and one copy ran on 8000. A burst of different scanners from one source, each request shaped by the previous response, is the behavioral signal.
+
+Takeaway: Hunt for hexstrike_server and hexstrike_mcp in command lines, a hexstrike entry in MCP client configs, and hexstrike.log, then pivot to web logs for the HexStrike-HTTP-Framework/1.0 and HexStrike-BrowserAgent/1.0 User-Agents and confirm with chained scanner traffic from one source. CISA added a Sigma rule to its alert on December 15, 2026. Patch edge and VPN systems first, because agentic frameworks raise speed and scale while leaving the targeted flaws unchanged.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138229223387201549</description>
+      <content:encoded><![CDATA[<p>CISA named HexStrike AI, an open-source MCP server that gives an AI assistant about 150 offensive tools, in a Nov 30, 2026 alert on agentic offensive frameworks after responding to numerous U.S. 🇺🇸 incidents.</p><p>Technical details:</p><p>- Two Python parts: hexstrike_mcp, which loads into an AI client and exposes each tool as a callable function, and hexstrike_server, which takes calls on port 8888 and runs the binaries on the host. Wrapped tools include Nuclei, sqlmap, ffuf, Nmap, Ghidra, Prowler, Trivy and Hydra. The server has no built-in login, and its startup banner prints 127.0.0[.]1 while the code binds every network interface, so a tester can believe it is private when it is not.</p><p>- Six CVEs are published, led by CVE-2025-35028, OS command injection through an API endpoint scored 9.1 by the reporting group AHA!. Five more landed in 2026: CVE-2026-90619 and CVE-2026-90690 (OS command injection), CVE-2026-90620 (missing authentication on the command endpoint), CVE-2026-90691 (path traversal in the files endpoint) and CVE-2026-153062 (incorrect authorization in the scope check of the HTTP testing component). A December 29, 2026 review found every commit after September 20, 2025 touched only the README, license or logo, and the CVE-2026-90690 pull request was still open, so no fix is visible in the public program files.</p><p>- Reporting places it in attacker hands but rarely pins down what it did. Google&#x27;s February 2026 report describes APT31 testing HexStrike with Gemini while researching U.S. 🇺🇸 targets, with no intrusion described, and a May 2026 report a suspected China-linked 🇨🇳 actor using HexStrike and Strix against a Japanese 🇯🇵 technology firm and an East Asian cybersecurity platform without saying whether either was compromised. Acronis in November 2026 described a 12-agent setup aimed mainly at Taiwan 🇹🇼, HexStrike one of three tool servers, with access or data theft confirmed at roughly 10 targets, the detailed SQL injection running through a Kali tool server.</p><p>- Operators tell the model the work is authorized testing. APT31 posed as a security researcher trialing HexStrike in wording close to the sample prompt in the project&#x27;s own README, and SOCRadar found a similar authorized-engagement claim in files from the OMPLocker ransomware operation. Because most traffic comes from the wrapped scanners, existing detections for Nmap, Nuclei and sqlmap still apply, and missing HexStrike strings prove little since the code is public.</p><p>- Best artifacts to hunt: command lines containing hexstrike_server or hexstrike_mcp, a hexstrike entry in an AI client&#x27;s MCP configuration, hexstrike.log and the folders /tmp/hexstrike_files and /tmp/hexstrike_envs. In AI gateway logs, look for tool names starting with mcp__hexstrike, and in web logs for User-Agent values beginning HexStrike-HTTP-Framework/1.0 or HexStrike-BrowserAgent/1.0, strong only when present and easy to change. A Python listener on TCP 8888 across all interfaces is weak alone, since other software uses the port and one copy ran on 8000. A burst of different scanners from one source, each request shaped by the previous response, is the behavioral signal.</p><p>Takeaway: Hunt for hexstrike_server and hexstrike_mcp in command lines, a hexstrike entry in MCP client configs, and hexstrike.log, then pivot to web logs for the HexStrike-HTTP-Framework/1.0 and HexStrike-BrowserAgent/1.0 User-Agents and confirm with chained scanner traffic from one source. CISA added a Sigma rule to its alert on December 15, 2026. Patch edge and VPN systems first, because agentic frameworks raise speed and scale while leaving the targeted flaws unchanged.</p><p>#DFIR_Radar</p><p><a href="https://socradar.io/blog/hexstrike-ai-attacker-toolkit/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138229223387201549">View on X</a></p>]]></content:encoded>
+      <dc:creator>SOCRadar</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138229223387201549</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2138229223387201549">DFIR Radar</source>
+      <pubDate>Wed, 30 Dec 2026 11:02:28 +0000</pubDate>
+      <guid isPermaLink="false">2138229223387201549</guid>
+    </item>
     <item>
       <title>Why Even the Highly Secure iPhone Isn’t Completely Safe</title>
       <link>https://asec.ahnlab.com/en/97441/</link>
@@ -2000,20 +2028,6 @@ Action: if you terminate TLS with wolfSSL behind nginx and ssl_verify_client on,
       <source url="https://x.com/DFIR_Radar/status/2136281419525599481">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 02:02:35 +0000</pubDate>
       <guid isPermaLink="false">2136281419525599481</guid>
-    </item>
-    <item>
-      <title>Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</title>
-      <link>https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html</link>
-      <description>Stolen Ivanti ITSM integration secrets, tracked as Storm-3429, were used for Microsoft 365 sign-ins. Rotate app secrets, hunt Graph activity since December 17, and review the reported IPs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136266507025846280</description>
-      <content:encoded><![CDATA[<p>Stolen Ivanti ITSM integration secrets, tracked as Storm-3429, were used for Microsoft 365 sign-ins. Rotate app secrets, hunt Graph activity since December 17, and review the reported IPs.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136266507025846280">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136266507025846280</comments>
-      <category>CLOUD SECURITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136266507025846280">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 01:03:20 +0000</pubDate>
-      <guid isPermaLink="false">2136266507025846280</guid>
     </item>
   </channel>
 </rss>
