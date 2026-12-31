@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 21:03:04 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:02:49 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>TriadStealth</title>
+      <link>https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html</link>
+      <description>TriadStealth, an unreported .NET stealer, drops three copies as brain, guardianA and guardianB that restart each other every 5 seconds and can pull ScreenConnect from 31.57.147[.]211. No public reporting was found as of 2026-12-31.
+
+Technical details:
+
+- The sample (SHA256 c693971a011bf636bec0a586dfad087bc974172021f140f82004b6d98b4dcf85) ships as winmgmt.exe with version info claiming Microsoft's "Windows Management Instrumentation" 10.0.19041.1 but is unsigned, with Newtonsoft.Json and System.Data.SQLite embedded via Costura and its debug messages left in. It relaunches itself to request admin rights and exits if the user refuses. With admin it copies itself to %PROGRAMDATA%\Microsoft\Windows\Update\svchost32.exe (brain), %PROGRAMDATA%\Microsoft\Windows\Update\taskeng.exe (guardianA) and %LOCALAPPDATA%\Temp\Update\taskhostsvc.exe (guardianB), each started with --role=, while the original runs as worker. guardianA and guardianB each check every 5 seconds and restart brain plus the other guardian. Nothing relaunches it after reboot.
+
+- Collection covers system_info (computer name, user name, hardware ID, public IP from api.ipify[.]org), keylogs with window titles, files under 256 KB from Desktop, Documents and Downloads (three at a time, skipping .exe, .dll, .mp4, .zip and .rar), cookies and passwords for Chrome, Edge and Firefox across all users, card numbers in .txt files, tokens from Slack, Discord and Telegram Desktop under %LOCALAPPDATA%\Programs and Documents, up to 50 addresses from the last day of Chrome and Edge history, BTC, ETH and LTC addresses with recovery phrases, and Windows logon sessions. Fields named clipper_addresses and click_swaps point to a clipper and link replacement this build does not implement, and it never opens the clipboard.
+
+- Several routines fail outright, which matters when you triage: Chrome and Edge passwords use AES-CBC with the 12-byte nonce as IV where .NET demands 16, Firefox passwords fail because it reads usernameValue and encryptedValue from logins.json instead of encryptedUsername and encryptedPassword, Chrome and Edge cookies are read from Default\Cookies instead of Default\Network\Cookies and decrypted with DPAPI only (pre-v80 format), the BIP39 list misses 54 official words and adds 18 bogus ones so only about 4% of 12-word and 0.2% of 24-word phrases validate, and the low-level keyboard hook sits on a thread with no message loop that sleeps about 15 seconds, losing keystrokes.
+
+- C2 is plain HTTP without TLS to 31.57.147[.]211: /c2/get_key.php for the key, /c2/api.php?action=register, /c2/api.php for data and heartbeats, /c2/get_commands.php?hwid= polled every 15 seconds, and /c2/update_command.php. JSON carries hwid (SHA256 of computer name plus the first active adapter MAC) and data, which is XOR then AES-256-CBC with keys derived from the server key or the embedded fallback 2641dc4e6a3cbfa266f6cb10eaf1a05935b92ccd0015441494ef5cf296ab6dee. Commands run cmd.exe shell and exec, a screenconnect command that kills processes named winmgmt and launches C:\Temp\winmgmt.exe from hxxp://31.57.147[.]211/winmgmt.exe, and update, which fails because Windows will not overwrite the running file.
+
+Action: Hunt for processes carrying --role=brain, --role=guardianA or --role=guardianB and the masquerading copies under Microsoft\Windows\Update and Temp\Update, then check network logs for 31.57.147[.]211 and for cmd.exe or ScreenConnect children from C:\Temp\winmgmt.exe. The malware's own debug output lands in %LOCALAPPDATA%\Temp\Update\worker.log and C:\Temp\worker_fallback.log. IOCs and a Python decryptor for the data field are in the report, so recorded sessions can be decoded.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138757791749660705</description>
+      <content:encoded><![CDATA[<p>TriadStealth, an unreported .NET stealer, drops three copies as brain, guardianA and guardianB that restart each other every 5 seconds and can pull ScreenConnect from 31.57.147[.]211. No public reporting was found as of 2026-12-31.</p><p>Technical details:</p><p>- The sample (SHA256 c693971a011bf636bec0a586dfad087bc974172021f140f82004b6d98b4dcf85) ships as winmgmt.exe with version info claiming Microsoft&#x27;s &quot;Windows Management Instrumentation&quot; 10.0.19041.1 but is unsigned, with Newtonsoft.Json and System.Data.SQLite embedded via Costura and its debug messages left in. It relaunches itself to request admin rights and exits if the user refuses. With admin it copies itself to %PROGRAMDATA%\Microsoft\Windows\Update\svchost32.exe (brain), %PROGRAMDATA%\Microsoft\Windows\Update\taskeng.exe (guardianA) and %LOCALAPPDATA%\Temp\Update\taskhostsvc.exe (guardianB), each started with --role=, while the original runs as worker. guardianA and guardianB each check every 5 seconds and restart brain plus the other guardian. Nothing relaunches it after reboot.</p><p>- Collection covers system_info (computer name, user name, hardware ID, public IP from api.ipify[.]org), keylogs with window titles, files under 256 KB from Desktop, Documents and Downloads (three at a time, skipping .exe, .dll, .mp4, .zip and .rar), cookies and passwords for Chrome, Edge and Firefox across all users, card numbers in .txt files, tokens from Slack, Discord and Telegram Desktop under %LOCALAPPDATA%\Programs and Documents, up to 50 addresses from the last day of Chrome and Edge history, BTC, ETH and LTC addresses with recovery phrases, and Windows logon sessions. Fields named clipper_addresses and click_swaps point to a clipper and link replacement this build does not implement, and it never opens the clipboard.</p><p>- Several routines fail outright, which matters when you triage: Chrome and Edge passwords use AES-CBC with the 12-byte nonce as IV where .NET demands 16, Firefox passwords fail because it reads usernameValue and encryptedValue from logins.json instead of encryptedUsername and encryptedPassword, Chrome and Edge cookies are read from Default\Cookies instead of Default\Network\Cookies and decrypted with DPAPI only (pre-v80 format), the BIP39 list misses 54 official words and adds 18 bogus ones so only about 4% of 12-word and 0.2% of 24-word phrases validate, and the low-level keyboard hook sits on a thread with no message loop that sleeps about 15 seconds, losing keystrokes.</p><p>- C2 is plain HTTP without TLS to 31.57.147[.]211: /c2/get_key.php for the key, /c2/api.php?action=register, /c2/api.php for data and heartbeats, /c2/get_commands.php?hwid= polled every 15 seconds, and /c2/update_command.php. JSON carries hwid (SHA256 of computer name plus the first active adapter MAC) and data, which is XOR then AES-256-CBC with keys derived from the server key or the embedded fallback 2641dc4e6a3cbfa266f6cb10eaf1a05935b92ccd0015441494ef5cf296ab6dee. Commands run cmd.exe shell and exec, a screenconnect command that kills processes named winmgmt and launches C:\Temp\winmgmt.exe from hxxp://31.57.147[.]211/winmgmt.exe, and update, which fails because Windows will not overwrite the running file.</p><p>Action: Hunt for processes carrying --role=brain, --role=guardianA or --role=guardianB and the masquerading copies under Microsoft\Windows\Update and Temp\Update, then check network logs for 31.57.147[.]211 and for cmd.exe or ScreenConnect children from C:\Temp\winmgmt.exe. The malware&#x27;s own debug output lands in %LOCALAPPDATA%\Temp\Update\worker.log and C:\Temp\worker_fallback.log. IOCs and a Python decryptor for the data field are in the report, so recorded sessions can be decoded.</p><p>#DFIR_Radar</p><p><a href="https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138757791749660705">View on X</a></p>]]></content:encoded>
+      <dc:creator>OALabs Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138757791749660705</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138757791749660705">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 22:02:49 +0000</pubDate>
+      <guid isPermaLink="false">2138757791749660705</guid>
+    </item>
     <item>
       <title>Big Bad Wolf’s Hidden Download</title>
       <link>https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html</link>
@@ -2106,20 +2132,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136628594713526771">DFIR Radar</source>
       <pubDate>Sat, 26 Dec 2026 01:02:09 +0000</pubDate>
       <guid isPermaLink="false">2136628594713526771</guid>
-    </item>
-    <item>
-      <title>Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</title>
-      <link>https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html</link>
-      <description>Nine news sites including khaleejtimes[.]com served Coruna and DarkSword iOS exploit kits through tampered CDN JavaScript. Check templates for weifile or /channel/ injections and update iOS.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136613637905055920</description>
-      <content:encoded><![CDATA[<p>Nine news sites including khaleejtimes[.]com served Coruna and DarkSword iOS exploit kits through tampered CDN JavaScript. Check templates for weifile or /channel/ injections and update iOS.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136613637905055920">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136613637905055920</comments>
-      <category>MALWARE ANALYSIS</category>
-      <source url="https://x.com/DFIR_Radar/status/2136613637905055920">DFIR Radar</source>
-      <pubDate>Sat, 26 Dec 2026 00:02:43 +0000</pubDate>
-      <guid isPermaLink="false">2136613637905055920</guid>
     </item>
   </channel>
 </rss>
