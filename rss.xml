@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 17:02:05 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 20:02:14 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Res1389</title>
+      <link>https://research.openanalysis.net/res1389/infostealer/worm/2026/12/31/res1389.html</link>
+      <description>Res1389, a batch-script stealer, worm and downloader set from a Russian-speaking 🇷🇺 developer, ships scripts as EXEs whose RCDATA resources are RC4 encrypted. OALabs found no public reporting on it as of 2026-12-31.
+
+Technical details:
+
+- Bat To Exe Converter stores the script, its file name and its options as RCDATA resources whose names are uppercase hashes, 40 hex digits for the file name and 32 for the script and options, all of them RC4 encrypted. The key is the uppercase hex MD5 of 8 bytes at RVA 0x1707C in the .data section, different in every file, and the report's Python snippet decrypts them with ARC4. Files appeared between 2026-10-16 and 2026-12-31. The converter itself is not malicious.
+
+- Delivery per Loader Insight Agency telemetry: GCleaner pushed three of the files, including 15ae233d56396381d623203752e48b36f4a3ac3481e275bb10d9de6e381eb189 (ddddddd.bat) from hxxp://109.238.86[.]13/service on 2026-12-31, 213cd78f84309c2ea5470f737aae55db09d36a313175e0a0298501fd8372d4d9 (connect3.bat) from hxxp://91.92.242[.]236/service on 2026-10-22, and 0a50445819a58e191e19493ce50126df63bf3b184f6790d939d931ae3467e09a (xsxs.bat) from hxxp://178.16.54[.]175/service on 2026-10-24.
+
+- The stealer hides its console, copies files into %TEMP%\res1389_collect\work, packs C:\result\res1389.zip and uploads it with curl.exe over plain HTTP using a bearer token embedded in the script, to hxxp://45.145.12[.]49:8000/upload, hxxp://85.137.252[.]173:8000/upload or hxxp://93.152.212[.]127:8000/upload. Collection covers Chrome, Edge, Brave, Opera, Vivaldi and Firefox passwords, cookies, history and extension storage, wallets, password managers, Telegram, Discord, WhatsApp, Signal, Thunderbird, Outlook, Steam and other game clients, Wi-Fi, saved RDP, .ssh and Git credentials, the .aws and .claude folders, files containing AKIA, ABSK or sk-ant, BIP39 phrases and crypto private keys, and documents up to 50 MB. It takes encrypted browser databases plus Local State but no DPAPI keys, while Firefox key4.db and logins.json are enough if no primary password is set. No persistence.
+
+- Worm persistence rotates across a Run value svchost_update, the Startup folder, a service, and scheduled tasks WindowsUpdateHelper, WaaSMedicSvc, SystemUpdate, SystemUpdate_Boot, WinSvcHealthCheck and WinUpdateSvc. It drops Documents.lnk on USB drives, pushes to the C$ share of hosts in the ARP table creating svchost_update there, and copies itself into OneDrive, Dropbox, Google Drive and Box folders. It saves cmdkey /list output to %SystemRoot%\Temp\creds.txt and arp -a plus ipconfig /all to %SystemRoot%\Temp\netmap.txt, logs to %SystemRoot%\Temp\loader.log, and drops Report.xlsm on the desktop. The downloader pulls svchost_&lt;number&gt;.exe, msdtc_&lt;number&gt;.exe and spoolsv_&lt;number&gt;.exe into %TEMP% from cdn.githubraw[.]com repos CourtOfficial/lqfmkjow, Shinedremuse/byibnflf and Unitkyostretch/swlqevzu.
+
+- Much of this family is broken. 213cd78f84309c2ea5470f737aae55db09d36a313175e0a0298501fd8372d4d9 re-runs itself with :part1, :part2 and :part3 but never reads the argument, so each copy starts three more. 9adfa051956345bebd75e923936d1dc372d12da9355bc4d2d1be242f9abaa442 loops forever before the stealer. BAT WORM 2.2 and 3.3 hit an exit /b from the USB routine before the share, WinRM and WMI code runs. The IKE worm scans for hosts answering on UDP 500 or 4500 but a !TIP% typo stops its 4,084-byte packet. Fake exploit scripts write CRAFTED_PAYLOAD_OVERFLOW_2026 and restart Hyper-V, and the scanner writes C:\Program Files\serta1389.txt.
+
+Takeaway: Hunt host-wide for %TEMP%\res1389_collect, C:\result\res1389.zip, %SystemRoot%\Temp\loader.log, creds.txt and netmap.txt, the svchost_update Run value, the scheduled tasks listed above and the GitHub-hosted downloader filenames. Any host that POSTed to the /upload C2s should be treated as a credential exposure. Full hash and IOC tables plus the RC4 decryptor are in the OALabs report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138727445977055627</description>
+      <content:encoded><![CDATA[<p>Res1389, a batch-script stealer, worm and downloader set from a Russian-speaking 🇷🇺 developer, ships scripts as EXEs whose RCDATA resources are RC4 encrypted. OALabs found no public reporting on it as of 2026-12-31.</p><p>Technical details:</p><p>- Bat To Exe Converter stores the script, its file name and its options as RCDATA resources whose names are uppercase hashes, 40 hex digits for the file name and 32 for the script and options, all of them RC4 encrypted. The key is the uppercase hex MD5 of 8 bytes at RVA 0x1707C in the .data section, different in every file, and the report&#x27;s Python snippet decrypts them with ARC4. Files appeared between 2026-10-16 and 2026-12-31. The converter itself is not malicious.</p><p>- Delivery per Loader Insight Agency telemetry: GCleaner pushed three of the files, including 15ae233d56396381d623203752e48b36f4a3ac3481e275bb10d9de6e381eb189 (ddddddd.bat) from hxxp://109.238.86[.]13/service on 2026-12-31, 213cd78f84309c2ea5470f737aae55db09d36a313175e0a0298501fd8372d4d9 (connect3.bat) from hxxp://91.92.242[.]236/service on 2026-10-22, and 0a50445819a58e191e19493ce50126df63bf3b184f6790d939d931ae3467e09a (xsxs.bat) from hxxp://178.16.54[.]175/service on 2026-10-24.</p><p>- The stealer hides its console, copies files into %TEMP%\res1389_collect\work, packs C:\result\res1389.zip and uploads it with curl.exe over plain HTTP using a bearer token embedded in the script, to hxxp://45.145.12[.]49:8000/upload, hxxp://85.137.252[.]173:8000/upload or hxxp://93.152.212[.]127:8000/upload. Collection covers Chrome, Edge, Brave, Opera, Vivaldi and Firefox passwords, cookies, history and extension storage, wallets, password managers, Telegram, Discord, WhatsApp, Signal, Thunderbird, Outlook, Steam and other game clients, Wi-Fi, saved RDP, .ssh and Git credentials, the .aws and .claude folders, files containing AKIA, ABSK or sk-ant, BIP39 phrases and crypto private keys, and documents up to 50 MB. It takes encrypted browser databases plus Local State but no DPAPI keys, while Firefox key4.db and logins.json are enough if no primary password is set. No persistence.</p><p>- Worm persistence rotates across a Run value svchost_update, the Startup folder, a service, and scheduled tasks WindowsUpdateHelper, WaaSMedicSvc, SystemUpdate, SystemUpdate_Boot, WinSvcHealthCheck and WinUpdateSvc. It drops Documents.lnk on USB drives, pushes to the C$ share of hosts in the ARP table creating svchost_update there, and copies itself into OneDrive, Dropbox, Google Drive and Box folders. It saves cmdkey /list output to %SystemRoot%\Temp\creds.txt and arp -a plus ipconfig /all to %SystemRoot%\Temp\netmap.txt, logs to %SystemRoot%\Temp\loader.log, and drops Report.xlsm on the desktop. The downloader pulls svchost_&lt;number&gt;.exe, msdtc_&lt;number&gt;.exe and spoolsv_&lt;number&gt;.exe into %TEMP% from cdn.githubraw[.]com repos CourtOfficial/lqfmkjow, Shinedremuse/byibnflf and Unitkyostretch/swlqevzu.</p><p>- Much of this family is broken. 213cd78f84309c2ea5470f737aae55db09d36a313175e0a0298501fd8372d4d9 re-runs itself with :part1, :part2 and :part3 but never reads the argument, so each copy starts three more. 9adfa051956345bebd75e923936d1dc372d12da9355bc4d2d1be242f9abaa442 loops forever before the stealer. BAT WORM 2.2 and 3.3 hit an exit /b from the USB routine before the share, WinRM and WMI code runs. The IKE worm scans for hosts answering on UDP 500 or 4500 but a !TIP% typo stops its 4,084-byte packet. Fake exploit scripts write CRAFTED_PAYLOAD_OVERFLOW_2026 and restart Hyper-V, and the scanner writes C:\Program Files\serta1389.txt.</p><p>Takeaway: Hunt host-wide for %TEMP%\res1389_collect, C:\result\res1389.zip, %SystemRoot%\Temp\loader.log, creds.txt and netmap.txt, the svchost_update Run value, the scheduled tasks listed above and the GitHub-hosted downloader filenames. Any host that POSTed to the /upload C2s should be treated as a credential exposure. Full hash and IOC tables plus the RC4 decryptor are in the OALabs report.</p><p>#DFIR_Radar</p><p><a href="https://research.openanalysis.net/res1389/infostealer/worm/2026/12/31/res1389.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138727445977055627">View on X</a></p>]]></content:encoded>
+      <dc:creator>OALabs Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138727445977055627</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138727445977055627">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 20:02:14 +0000</pubDate>
+      <guid isPermaLink="false">2138727445977055627</guid>
+    </item>
     <item>
       <title>We Watched Attackers Build d0wnp0ur, an iOS 27 Exploit Kit</title>
       <link>https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit</link>
@@ -2080,20 +2108,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136598345137197279">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 23:01:56 +0000</pubDate>
       <guid isPermaLink="false">2136598345137197279</guid>
-    </item>
-    <item>
-      <title>Make yourself small before the holidays</title>
-      <link>https://www.sophos.com/en-us/blog/make-yourself-small-before-the-holidays</link>
-      <description>CVE-2026-142748, a pre-auth classic ASP.NET flaw dubbed NemesIIS, reached CISA KEV a day after patching, some intrusions ending in ransomware. Rotate stolen ASP.NET machine keys after patching.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136583643657076738</description>
-      <content:encoded><![CDATA[<p>CVE-2026-142748, a pre-auth classic ASP.NET flaw dubbed NemesIIS, reached CISA KEV a day after patching, some intrusions ending in ransomware. Rotate stolen ASP.NET machine keys after patching.</p><p>#DFIR_Radar</p><p><a href="https://www.sophos.com/en-us/blog/make-yourself-small-before-the-holidays">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136583643657076738">View on X</a></p>]]></content:encoded>
-      <dc:creator>Sophos News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136583643657076738</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136583643657076738">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 22:03:31 +0000</pubDate>
-      <guid isPermaLink="false">2136583643657076738</guid>
     </item>
   </channel>
 </rss>
