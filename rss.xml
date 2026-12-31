@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:01:56 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:02:03 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns</title>
+      <link>https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/</link>
+      <description>Unit 42 pulled live C2 URLs in plaintext straight out of public Polygon and BSC smart contract storage using one packet capture plus a block explorer, and tied the Aeternum botnet and ErrTraffic V3 to the same operator, tracked as LenAI.
+
+Technical details:
+
+- EtherHiding moves C2 into smart contract dead-drops. The implant POSTs JSON-RPC eth_call to public RPC nodes such as rpc-mainnet.matic.quiknode[.]pro with a 4-byte function selector and no domain or IP, so conventional network IoC extraction has nothing to grab. Aeternum calls 0xb68d1809, resolved via 4byte[.]directory as getDomain(). Neither ClearFake's 0x0399321e (set(bytes)) nor 0xb249cd2d (updateDomain(string)) was in the directory, so both labels were recovered by guess-and-verify hashing.
+
+- Storage beats the getter. Solidity slots are world-readable via eth_getStorageAt no matter what visibility the code declares. Across every contract examined, slot 0 held the admin wallet and slot 1 held the C2 value, a template fingerprint that triages an unknown address in two calls. On Polygon contract 0xb6bc9e1d0b2fb96ab7c47e04cb0be477410bc1f2, slot 1 decoded to hxxps://enter-pverif-code[.]info.
+
+- Encrypted payloads still fall to XOR. ClearFake's BSC contract 0xc39eec4826baf31e61d4e1db9c897739c6327936 stores a 94-byte set(bytes) blob where entropy sits around 6 bits per byte and tells you nothing. A crib drag on "hxxps://" recovered the 12-byte key deadbeefcafebabe13374269, yielding hxxps://legsotier[.]us/zip.php and hxxps://reservedljsu1[.]my/app.exe.
+
+- Decompilation recovers the write gate. Heimdall on the runtime bytecode from eth_getCode failed to name 0xb249cd2d but recovered the require(msg.sender == admin, "You are not the admin") gate. A candidate signature hashed with solc confirmed it as updateDomain(string). All 33 transactions on the contract came from admin wallet 0xcaf2c54e400437da717cf215181b170f65187abf, matching slot 0, which turns the admin address into an attribution pivot. That wallet showed 950 records and 699 outbound transactions, including deployments of sibling contracts.
+
+- Rotations are a public audit log. One Aeternum contract logged five C2 rotations in seven days, two of them 18 minutes apart, one pointing at loopback hxxps://127.0.0[.]1:7101 as a likely kill-switch, and 176.46.158[.]52 rotated away then reused. ErrTraffic V3 shares Aeternum's string-hosting contract bytecode and operator wallet 0xcaf2c54e400437da717cf215181b170f65187abf, the link Unit 42 uses to tie both tool sets to LenAI. Smargaft polls BSC the same way via selector 0xd7ec3ad7 across 14 hard-coded public RPC endpoints and spreads through CVE-2013-5948, CVE-2020-8515 and CVE-2021-41653, hiding processes by mounting virtual file systems over /proc/[PID].
+
+Takeaway: Hunt proxy logs for JSON-RPC eth_call POSTs to public blockchain RPC endpoints, pull the selector from params[0].data, read slot 0 and slot 1 via eth_getStorageAt, and trace txlist for rotation history. Indicator tables covering Aeternum, Smargaft, ClearFake, ErrTraffic and the shared operator infrastructure are in the report.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138667001916604755</description>
+      <content:encoded><![CDATA[<p>Unit 42 pulled live C2 URLs in plaintext straight out of public Polygon and BSC smart contract storage using one packet capture plus a block explorer, and tied the Aeternum botnet and ErrTraffic V3 to the same operator, tracked as LenAI.</p><p>Technical details:</p><p>- EtherHiding moves C2 into smart contract dead-drops. The implant POSTs JSON-RPC eth_call to public RPC nodes such as rpc-mainnet.matic.quiknode[.]pro with a 4-byte function selector and no domain or IP, so conventional network IoC extraction has nothing to grab. Aeternum calls 0xb68d1809, resolved via 4byte[.]directory as getDomain(). Neither ClearFake&#x27;s 0x0399321e (set(bytes)) nor 0xb249cd2d (updateDomain(string)) was in the directory, so both labels were recovered by guess-and-verify hashing.</p><p>- Storage beats the getter. Solidity slots are world-readable via eth_getStorageAt no matter what visibility the code declares. Across every contract examined, slot 0 held the admin wallet and slot 1 held the C2 value, a template fingerprint that triages an unknown address in two calls. On Polygon contract 0xb6bc9e1d0b2fb96ab7c47e04cb0be477410bc1f2, slot 1 decoded to hxxps://enter-pverif-code[.]info.</p><p>- Encrypted payloads still fall to XOR. ClearFake&#x27;s BSC contract 0xc39eec4826baf31e61d4e1db9c897739c6327936 stores a 94-byte set(bytes) blob where entropy sits around 6 bits per byte and tells you nothing. A crib drag on &quot;hxxps://&quot; recovered the 12-byte key deadbeefcafebabe13374269, yielding hxxps://legsotier[.]us/zip.php and hxxps://reservedljsu1[.]my/app.exe.</p><p>- Decompilation recovers the write gate. Heimdall on the runtime bytecode from eth_getCode failed to name 0xb249cd2d but recovered the require(msg.sender == admin, &quot;You are not the admin&quot;) gate. A candidate signature hashed with solc confirmed it as updateDomain(string). All 33 transactions on the contract came from admin wallet 0xcaf2c54e400437da717cf215181b170f65187abf, matching slot 0, which turns the admin address into an attribution pivot. That wallet showed 950 records and 699 outbound transactions, including deployments of sibling contracts.</p><p>- Rotations are a public audit log. One Aeternum contract logged five C2 rotations in seven days, two of them 18 minutes apart, one pointing at loopback hxxps://127.0.0[.]1:7101 as a likely kill-switch, and 176.46.158[.]52 rotated away then reused. ErrTraffic V3 shares Aeternum&#x27;s string-hosting contract bytecode and operator wallet 0xcaf2c54e400437da717cf215181b170f65187abf, the link Unit 42 uses to tie both tool sets to LenAI. Smargaft polls BSC the same way via selector 0xd7ec3ad7 across 14 hard-coded public RPC endpoints and spreads through CVE-2013-5948, CVE-2020-8515 and CVE-2021-41653, hiding processes by mounting virtual file systems over /proc/[PID].</p><p>Takeaway: Hunt proxy logs for JSON-RPC eth_call POSTs to public blockchain RPC endpoints, pull the selector from params[0].data, read slot 0 and slot 1 via eth_getStorageAt, and trace txlist for rotation history. Indicator tables covering Aeternum, Smargaft, ClearFake, ErrTraffic and the shared operator infrastructure are in the report.</p><p>#DFIR_Radar</p><p><a href="https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138667001916604755">View on X</a></p>]]></content:encoded>
+      <dc:creator>Unit 42</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138667001916604755</comments>
+      <category>THREAT INTELLIGENCE</category>
+      <source url="https://x.com/DFIR_Radar/status/2138667001916604755">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 16:02:03 +0000</pubDate>
+      <guid isPermaLink="false">2138667001916604755</guid>
+    </item>
     <item>
       <title>Trellix HX and VMware vCenter Flaws Are Under Active Exploitation</title>
       <link>https://socradar.io/blog/trellix-hx-vmware-vcenter-exploited-flaws-cisa-kev/</link>
@@ -2052,20 +2080,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136568455641886789">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 21:03:10 +0000</pubDate>
       <guid isPermaLink="false">2136568455641886789</guid>
-    </item>
-    <item>
-      <title>New Frameworks, Familiar Tools: Examining Agentic Offensive Framework Infrastructure</title>
-      <link>https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure</link>
-      <description>ExtraHop found familiar offensive tools like Chisel, Nuclei and Mimikatz staged on 237 of 756 agentic-framework servers. Hunt for the same network behaviors, now on faster timelines.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136553002240561325</description>
-      <content:encoded><![CDATA[<p>ExtraHop found familiar offensive tools like Chisel, Nuclei and Mimikatz staged on 237 of 756 agentic-framework servers. Hunt for the same network behaviors, now on faster timelines.</p><p>#DFIR_Radar</p><p><a href="https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136553002240561325">View on X</a></p>]]></content:encoded>
-      <dc:creator>ExtraHop</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136553002240561325</comments>
-      <category>THREAT INTELLIGENCE</category>
-      <source url="https://x.com/DFIR_Radar/status/2136553002240561325">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 20:01:46 +0000</pubDate>
-      <guid isPermaLink="false">2136553002240561325</guid>
     </item>
   </channel>
 </rss>
