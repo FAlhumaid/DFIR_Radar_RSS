@@ -5,8 +5,34 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 20:02:14 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:03:04 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Big Bad Wolf’s Hidden Download</title>
+      <link>https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html</link>
+      <description>A hidden thread inside the Chinese 🇨🇳 Big Bad Wolf RAT sleeps 10 to 20 days after infection, then pulls LaofuMiner, whose newest build (compiled 2026-12-29) burns victim CPU searching for the private key to Bitcoin puzzle 71, about 7.1 BTC.
+
+Technical details:
+
+- The thread lives in RAT builds from 2017 to 2023 and assembles its URL in memory one character at a time, so it never appears in file strings: hxxp://www.baihes[.]com:8285/ws.exe in 2017, hxxp://www.vivoios[.]com:8283/wk.exe in 2021 and 2023. It runs only on hosts with 4 or more logical processors and aborts if the operator's C2 hostname appears inside the hidden address. The time check subtracts YYYYMMDD dates and needs a gap of 10 or 20, so month rollover breaks it: 2026-12-31 to 2027-01-01 equals 8,870 and fires the download early. It saves an .exe, runs it, and retries every 30 minutes on failure.
+
+- The new LaofuMiner installs as %SystemRoot%\SystemNVDksPlaw\NVDksPlaw.exe, service NetWellcora NVDisplayPhelle (description ending "net.msmq and msmq"), event huixingwa105 (previously huixingwa100), padded to 85 MB. The loader poses as Nvwmi64.exe from NVIDIA, carrying a copied NVIDIA Corporation certificate (serial 62E745E92165213C971F5C490AEA12A5) and an invalid signature. Payloads sit in an LTY 1.0 container with RC4 key CaoLqr999, settings base64 after 12 filler characters then RC4 with wrpsng930. TCP traffic carries a DHXKT header plus 32-bit length, RC4 key Kother598, main module re-encrypted with Skeit_530. Commands: -versio2 and -contro2 on 8686, -btc_key on 8786, -bit_dat uploads stolen wallet files.
+
+- The key search module takes a start key, a count and a target from the C2. On 2026-12-31 it received start key 60156E25755C01D619, 10,000 keys, target hash F6F5431D25BBF7B12E8ADD9AF5E3475C44A0A5B8 and address 1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU, entry 71 in the public Bitcoin puzzle, about 7.1 BTC. It derives private keys in sequence and compares the RIPEMD-160 hash of each address to the target. While Task Manager is open it stops its two child processes to hide CPU load, and it adds a firewall rule named CloseSMB blocking inbound TCP 445 to keep rival SMB worms out.
+
+- The worm looks up the host's public IP at ddns.oray[.]com/checkip, scans port 445 with up to 500 concurrent connections, and uses EternalBlue to make targets download hxxp://appbols.vivoios[.]com:8587/smb2.exe. Before scanning it searches all drives for wallet.dat and bitcoin-qt.exe, sends wallet files to C2 when the path contains "bitcoin" or "btc", and on finding either drops hxxp://contr.netmows[.]com:8286/btc_xm.exe, a Big Bad Wolf loader with group "BTC种马" that installs %SystemRoot%\SystemShelle\Netsyskes.exe, service Nethxp neoaovhlk and event Fhhzno Sckzu166. The two families install each other, and the LaofuMiner operator runs Big Bad Wolf at atrs.vivoios[.]com:2835. Both families were still active on 2026-12-31, with new downloaders on 156.225.17[.]60 and 154.222.21[.]108.
+
+Takeaway: Hunt for the CloseSMB firewall rule, services NetWellcora NVDisplayPhelle and Nethxp neoaovhlk, binaries under %SystemRoot%\SystemNVDksPlaw and %SystemRoot%\SystemShelle, and lookups to ddns.oray[.]com/checkip, then pivot to outbound 445 scanning and traffic on 8686 or 8786. The report's indicator table carries the hosts, ports and download URLs. A January 2024 Microsoft forum post shows a victim's connection to www.vivoios[.]com:8283/wk.exe blocked as Farfli.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138742756587520305</description>
+      <content:encoded><![CDATA[<p>A hidden thread inside the Chinese 🇨🇳 Big Bad Wolf RAT sleeps 10 to 20 days after infection, then pulls LaofuMiner, whose newest build (compiled 2026-12-29) burns victim CPU searching for the private key to Bitcoin puzzle 71, about 7.1 BTC.</p><p>Technical details:</p><p>- The thread lives in RAT builds from 2017 to 2023 and assembles its URL in memory one character at a time, so it never appears in file strings: hxxp://www.baihes[.]com:8285/ws.exe in 2017, hxxp://www.vivoios[.]com:8283/wk.exe in 2021 and 2023. It runs only on hosts with 4 or more logical processors and aborts if the operator&#x27;s C2 hostname appears inside the hidden address. The time check subtracts YYYYMMDD dates and needs a gap of 10 or 20, so month rollover breaks it: 2026-12-31 to 2027-01-01 equals 8,870 and fires the download early. It saves an .exe, runs it, and retries every 30 minutes on failure.</p><p>- The new LaofuMiner installs as %SystemRoot%\SystemNVDksPlaw\NVDksPlaw.exe, service NetWellcora NVDisplayPhelle (description ending &quot;net.msmq and msmq&quot;), event huixingwa105 (previously huixingwa100), padded to 85 MB. The loader poses as Nvwmi64.exe from NVIDIA, carrying a copied NVIDIA Corporation certificate (serial 62E745E92165213C971F5C490AEA12A5) and an invalid signature. Payloads sit in an LTY 1.0 container with RC4 key CaoLqr999, settings base64 after 12 filler characters then RC4 with wrpsng930. TCP traffic carries a DHXKT header plus 32-bit length, RC4 key Kother598, main module re-encrypted with Skeit_530. Commands: -versio2 and -contro2 on 8686, -btc_key on 8786, -bit_dat uploads stolen wallet files.</p><p>- The key search module takes a start key, a count and a target from the C2. On 2026-12-31 it received start key 60156E25755C01D619, 10,000 keys, target hash F6F5431D25BBF7B12E8ADD9AF5E3475C44A0A5B8 and address 1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU, entry 71 in the public Bitcoin puzzle, about 7.1 BTC. It derives private keys in sequence and compares the RIPEMD-160 hash of each address to the target. While Task Manager is open it stops its two child processes to hide CPU load, and it adds a firewall rule named CloseSMB blocking inbound TCP 445 to keep rival SMB worms out.</p><p>- The worm looks up the host&#x27;s public IP at ddns.oray[.]com/checkip, scans port 445 with up to 500 concurrent connections, and uses EternalBlue to make targets download hxxp://appbols.vivoios[.]com:8587/smb2.exe. Before scanning it searches all drives for wallet.dat and bitcoin-qt.exe, sends wallet files to C2 when the path contains &quot;bitcoin&quot; or &quot;btc&quot;, and on finding either drops hxxp://contr.netmows[.]com:8286/btc_xm.exe, a Big Bad Wolf loader with group &quot;BTC种马&quot; that installs %SystemRoot%\SystemShelle\Netsyskes.exe, service Nethxp neoaovhlk and event Fhhzno Sckzu166. The two families install each other, and the LaofuMiner operator runs Big Bad Wolf at atrs.vivoios[.]com:2835. Both families were still active on 2026-12-31, with new downloaders on 156.225.17[.]60 and 154.222.21[.]108.</p><p>Takeaway: Hunt for the CloseSMB firewall rule, services NetWellcora NVDisplayPhelle and Nethxp neoaovhlk, binaries under %SystemRoot%\SystemNVDksPlaw and %SystemRoot%\SystemShelle, and lookups to ddns.oray[.]com/checkip, then pivot to outbound 445 scanning and traffic on 8686 or 8786. The report&#x27;s indicator table carries the hosts, ports and download URLs. A January 2024 Microsoft forum post shows a victim&#x27;s connection to www.vivoios[.]com:8283/wk.exe blocked as Farfli.</p><p>#DFIR_Radar</p><p><a href="https://research.openanalysis.net/bigbadwolf/laofuminer/rat/worm/2026/12/31/big-bad-wolf-hidden-download.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138742756587520305">View on X</a></p>]]></content:encoded>
+      <dc:creator>OALabs Research</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138742756587520305</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138742756587520305">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 21:03:04 +0000</pubDate>
+      <guid isPermaLink="false">2138742756587520305</guid>
+    </item>
     <item>
       <title>Res1389</title>
       <link>https://research.openanalysis.net/res1389/infostealer/worm/2026/12/31/res1389.html</link>
@@ -2094,20 +2120,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136613637905055920">DFIR Radar</source>
       <pubDate>Sat, 26 Dec 2026 00:02:43 +0000</pubDate>
       <guid isPermaLink="false">2136613637905055920</guid>
-    </item>
-    <item>
-      <title>Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</title>
-      <link>https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</link>
-      <description>Microsoft links AI-assisted Storm-3429 to compromised Ivanti ITSM credentials, with bad IPs in South Korea 🇰🇷 and Singapore 🇸🇬. Review service principal sign-ins and rotate every shared secret.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136598345137197279</description>
-      <content:encoded><![CDATA[<p>Microsoft links AI-assisted Storm-3429 to compromised Ivanti ITSM credentials, with bad IPs in South Korea 🇰🇷 and Singapore 🇸🇬. Review service principal sign-ins and rotate every shared secret.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136598345137197279">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136598345137197279</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2136598345137197279">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 23:01:56 +0000</pubDate>
-      <guid isPermaLink="false">2136598345137197279</guid>
     </item>
   </channel>
 </rss>
