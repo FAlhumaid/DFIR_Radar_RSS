@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 16:02:03 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 17:02:05 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>We Watched Attackers Build d0wnp0ur, an iOS 27 Exploit Kit</title>
+      <link>https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit</link>
+      <description>Public exploit code for CVE-2026-132519 went up Dec 27 and landed on GitHub at 21:03. By 11:17 the next morning attackers had it on live websites in a kit that changed 449 times in three days.
+
+Technical details:
+
+- Apple shipped the iOS 27.3 fix for CVE-2026-132519 on Dec 14 and the matching WebKit change went public Dec 17. A separate public project published iOS 27.0 exploit code Dec 25, and a working exploit landed on GitHub Dec 27 at 21:03. The kit, d0wnp0ur, was first captured at 11:17 Dec 28. It is stitched from an existing DarkSword kit (about 95% of the lines in one loader match a DarkSword loader seen Dec 21, while the next closest of 75 related loaders shares just 64%), one file identical to the published Safari exploit plus a second copy with a single line changed, and a second public iOS 27 project adapted to call iOS functions and ask for file access outside Safari's sandbox.
+
+- Delivery runs through other websites. A script pulls the kit from the attackers' server, checks the iOS version and branches: 27.0 and 27.0.1 run the Safari exploit then try to read and upload files, 27.2 and 27.2.1 first only tested the exploit and from 19:49 Dec 28 also tried to read and upload files, and 27.3 and later still get some pages but the main bug is fixed. Other sites were already loading scripts from the attacker domain by Dec 23, and the research team saw the kit on Turkish-language 🇹🇷 streaming sites and a popular Arabic-language adult video site.
+
+- Report URI captured every version, tightening its polling to every two minutes at 18:42 Dec 29 and logging 449 changes through Dec 30, 40 of them in the busiest hour and all of those bug tests. For nearly 11 hours the kit dropped test pages into a hidden frame for visitors on iOS 27.0 through 27.3, each trying a different bug and reporting progress, limited to once per hour per browser. Several pages were adapted from the regression tests WebKit publishes with its security fixes. The report lists SHA256 hashes for key artifacts, from the first loader (36458464ecfa0a70e7fca948d96d21b9f88d5b8f49ce9798d53713a1957afd02) to the latest (20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448).
+
+- On a virtual iPhone running iOS 27.0.1 the kit read a harmless system file and uploaded it in 3 of 21 attempts, virtual iOS 27.2 and 27.2.1 devices gained memory access inside Safari in 1 of 6 attempts each, and a physical iPhone 17 Pro ran code inside Safari and read the file. Versions tried to read Safari cookies and browsing history, query the keychain (attempted 17:59 Dec 29, removed by 18:09), read copied text and record the screen. A modified build read Safari cookies in iVerify's lab, so the operators are close, though no device has been seen losing cookies, messages or passwords.
+
+- The research team assesses with moderate confidence the operators are Turkish-speaking 🇹🇷, citing Turkish 🇹🇷 code comments, a Turkish 🇹🇷 on-screen debug console and Turkish-language 🇹🇷 streaming sites loading the kit. The domain hosted a shop selling Gmail session cookies in October, which fits the cookie focus. Statcounter's November share for iOS 27.0 and 27.2, 35.7%, applied to one billion active iPhones puts roughly one in three devices on a targeted version, a gap automatic updates will not close quickly.
+
+Takeaway: SHA256 hashes for key kit artifacts and a detection rule that matches the exploit however it is renamed are in the report (it will not match encrypted code). List devices on iOS 27.0 through 27.2.1 in MDM and restrict them until they update, run a forensic scan before updating or erasing a possibly exposed phone, then end its active sessions because 2FA and a new password will not stop stolen cookies. Push everyone on 27 to 27.3.1 or later, and iPadOS 26.7.4 for iPads still on 26.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138682110667784335</description>
+      <content:encoded><![CDATA[<p>Public exploit code for CVE-2026-132519 went up Dec 27 and landed on GitHub at 21:03. By 11:17 the next morning attackers had it on live websites in a kit that changed 449 times in three days.</p><p>Technical details:</p><p>- Apple shipped the iOS 27.3 fix for CVE-2026-132519 on Dec 14 and the matching WebKit change went public Dec 17. A separate public project published iOS 27.0 exploit code Dec 25, and a working exploit landed on GitHub Dec 27 at 21:03. The kit, d0wnp0ur, was first captured at 11:17 Dec 28. It is stitched from an existing DarkSword kit (about 95% of the lines in one loader match a DarkSword loader seen Dec 21, while the next closest of 75 related loaders shares just 64%), one file identical to the published Safari exploit plus a second copy with a single line changed, and a second public iOS 27 project adapted to call iOS functions and ask for file access outside Safari&#x27;s sandbox.</p><p>- Delivery runs through other websites. A script pulls the kit from the attackers&#x27; server, checks the iOS version and branches: 27.0 and 27.0.1 run the Safari exploit then try to read and upload files, 27.2 and 27.2.1 first only tested the exploit and from 19:49 Dec 28 also tried to read and upload files, and 27.3 and later still get some pages but the main bug is fixed. Other sites were already loading scripts from the attacker domain by Dec 23, and the research team saw the kit on Turkish-language 🇹🇷 streaming sites and a popular Arabic-language adult video site.</p><p>- Report URI captured every version, tightening its polling to every two minutes at 18:42 Dec 29 and logging 449 changes through Dec 30, 40 of them in the busiest hour and all of those bug tests. For nearly 11 hours the kit dropped test pages into a hidden frame for visitors on iOS 27.0 through 27.3, each trying a different bug and reporting progress, limited to once per hour per browser. Several pages were adapted from the regression tests WebKit publishes with its security fixes. The report lists SHA256 hashes for key artifacts, from the first loader (36458464ecfa0a70e7fca948d96d21b9f88d5b8f49ce9798d53713a1957afd02) to the latest (20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448).</p><p>- On a virtual iPhone running iOS 27.0.1 the kit read a harmless system file and uploaded it in 3 of 21 attempts, virtual iOS 27.2 and 27.2.1 devices gained memory access inside Safari in 1 of 6 attempts each, and a physical iPhone 17 Pro ran code inside Safari and read the file. Versions tried to read Safari cookies and browsing history, query the keychain (attempted 17:59 Dec 29, removed by 18:09), read copied text and record the screen. A modified build read Safari cookies in iVerify&#x27;s lab, so the operators are close, though no device has been seen losing cookies, messages or passwords.</p><p>- The research team assesses with moderate confidence the operators are Turkish-speaking 🇹🇷, citing Turkish 🇹🇷 code comments, a Turkish 🇹🇷 on-screen debug console and Turkish-language 🇹🇷 streaming sites loading the kit. The domain hosted a shop selling Gmail session cookies in October, which fits the cookie focus. Statcounter&#x27;s November share for iOS 27.0 and 27.2, 35.7%, applied to one billion active iPhones puts roughly one in three devices on a targeted version, a gap automatic updates will not close quickly.</p><p>Takeaway: SHA256 hashes for key kit artifacts and a detection rule that matches the exploit however it is renamed are in the report (it will not match encrypted code). List devices on iOS 27.0 through 27.2.1 in MDM and restrict them until they update, run a forensic scan before updating or erasing a possibly exposed phone, then end its active sessions because 2FA and a new password will not stop stolen cookies. Push everyone on 27 to 27.3.1 or later, and iPadOS 26.7.4 for iPads still on 26.</p><p>#DFIR_Radar</p><p><a href="https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138682110667784335">View on X</a></p>]]></content:encoded>
+      <dc:creator>iVerify</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138682110667784335</comments>
+      <category>VULNERABILITY</category>
+      <source url="https://x.com/DFIR_Radar/status/2138682110667784335">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 17:02:05 +0000</pubDate>
+      <guid isPermaLink="false">2138682110667784335</guid>
+    </item>
     <item>
       <title>Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns</title>
       <link>https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/</link>
@@ -2066,20 +2094,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136583643657076738">DFIR Radar</source>
       <pubDate>Fri, 25 Dec 2026 22:03:31 +0000</pubDate>
       <guid isPermaLink="false">2136583643657076738</guid>
-    </item>
-    <item>
-      <title>Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes</title>
-      <link>https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html</link>
-      <description>Attackers breached W3C via its Nu HTML Checker, GHSA-h42g-x9f9-rgvr, CVSS 9.8, gaining command execution. Upgrade to 26.12.22 and check logs for schema values absent from the presets file.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136568455641886789</description>
-      <content:encoded><![CDATA[<p>Attackers breached W3C via its Nu HTML Checker, GHSA-h42g-x9f9-rgvr, CVSS 9.8, gaining command execution. Upgrade to 26.12.22 and check logs for schema values absent from the presets file.</p><p>#DFIR_Radar</p><p><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136568455641886789">View on X</a></p>]]></content:encoded>
-      <dc:creator>The Hacker News</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136568455641886789</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136568455641886789">DFIR Radar</source>
-      <pubDate>Fri, 25 Dec 2026 21:03:10 +0000</pubDate>
-      <guid isPermaLink="false">2136568455641886789</guid>
     </item>
   </channel>
 </rss>
