@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 22:02:49 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 23:02:02 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Attacks on MSP vendors: Limiting the reach of a breach</title>
+      <link>https://fieldeffect.com/blog/attacks-on-msp-vendors-limiting-the-reach-of-a-breach</link>
+      <description>18 of 24 MSP and vendor incidents reviewed between Oct 16 and Dec 28 landed in December, a 260% jump, including Storm-0940 credential attempts against more than 2,250 Microsoft 365 tenants. Vendor app access is where responders should look.
+
+Technical details:
+
+- Four entry points account for the published detail: stolen customer credentials held by vendors (Ivanti, first activity Dec 17 and service suspended Dec 21, where the actor searched mailboxes for password, secret and API key and retrieved Azure storage keys and cluster credentials), compromised development systems (Zomentum used a stolen GitHub token to pose as an employee on a build server, with a second wave from 88 rotating addresses), delegated admin misuse (Dicker Data on Dec 19 and 20 created accounts, assigned administrator roles and reset passwords in client tenancies, satisfying MFA with Temporary Access Passes), and flaws in self-hosted MSP software (HaloPSA, N-able N-central, and the ScreenConnect RMM+ extension that shipped with a default shared secret and was used to install remote access software on at least 288 devices across 48 organizations).
+
+- ConnectWise Cloud Backup held Directory.ReadWrite.All. Storm-0940, which Microsoft describes as China-aligned 🇨🇳, used its application credentials against more than 2,250 tenants, added credentials to applications, changed privileged roles and read secrets from Azure Key Vaults, reaching privileged access in under three hours in several cases. In about 50 tenants, ConnectWise applications then assigned themselves directory roles, mostly Exchange Administrator and one Global Administrator. Microsoft tracks the Ivanti activity separately as Storm-3429, and both used the ARTEX AI penetration testing framework.
+
+- N-central had 1,728 servers reachable from the internet when exploits for more than 30 flaws were published. A follow-on exploit was used within hours to install cryptocurrency miners on 21 servers, 19 of which had already applied the first emergency hotfix. The report cites Verizon's 2026 DBIR: vulnerability exploitation started 31% of breaches, and median time to full patch rose from 32 to 43 days against one day for the HaloPSA flaw.
+
+- DFIR artifact: vendor applications never appear in the default Entra ID user sign-in view. They are recorded under Service principal sign-ins, and they cannot complete MFA. In the Entra ID audit log, hunt Add service principal credentials, Add member to role, Add app role assignment to service principal, and Consent to application. Alert on new application secrets, administrator role assignments and Temporary Access Passes.
+
+- Response order from the report: preserve Entra ID sign-in and audit logs first because retention is limited, disable the vendor application rather than deleting it so the permissions stay available to investigators, revoke API keys at the platform that issued them because tokens already issued remain valid until expiry, and review from before the disclosure date (Oct 13 ConnectWise Cloud Backup, Nov 6 MSP Process, Dec 17 Ivanti, Dec 19 Dicker Data). In some Ivanti-affected tenants, credentials added to other applications outlived the credential that was replaced.
+
+Action: List Enterprise applications in Entra ID and partner relationships in the Microsoft 365 admin center, rank vendors by access rather than contract value, and remove permissions the vendor cannot justify. Patch HaloPSA to 2.250.115 or later on the stable channel, ScreenConnect technician clients to 26.6.5 or later, and N-central agents and probes to 2026.4.1.40 or later, then disable RMM+ and Labtech Plus and check previously exposed servers for new API keys, changed passwords and new local accounts.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138772694648688731</description>
+      <content:encoded><![CDATA[<p>18 of 24 MSP and vendor incidents reviewed between Oct 16 and Dec 28 landed in December, a 260% jump, including Storm-0940 credential attempts against more than 2,250 Microsoft 365 tenants. Vendor app access is where responders should look.</p><p>Technical details:</p><p>- Four entry points account for the published detail: stolen customer credentials held by vendors (Ivanti, first activity Dec 17 and service suspended Dec 21, where the actor searched mailboxes for password, secret and API key and retrieved Azure storage keys and cluster credentials), compromised development systems (Zomentum used a stolen GitHub token to pose as an employee on a build server, with a second wave from 88 rotating addresses), delegated admin misuse (Dicker Data on Dec 19 and 20 created accounts, assigned administrator roles and reset passwords in client tenancies, satisfying MFA with Temporary Access Passes), and flaws in self-hosted MSP software (HaloPSA, N-able N-central, and the ScreenConnect RMM+ extension that shipped with a default shared secret and was used to install remote access software on at least 288 devices across 48 organizations).</p><p>- ConnectWise Cloud Backup held Directory.ReadWrite.All. Storm-0940, which Microsoft describes as China-aligned 🇨🇳, used its application credentials against more than 2,250 tenants, added credentials to applications, changed privileged roles and read secrets from Azure Key Vaults, reaching privileged access in under three hours in several cases. In about 50 tenants, ConnectWise applications then assigned themselves directory roles, mostly Exchange Administrator and one Global Administrator. Microsoft tracks the Ivanti activity separately as Storm-3429, and both used the ARTEX AI penetration testing framework.</p><p>- N-central had 1,728 servers reachable from the internet when exploits for more than 30 flaws were published. A follow-on exploit was used within hours to install cryptocurrency miners on 21 servers, 19 of which had already applied the first emergency hotfix. The report cites Verizon&#x27;s 2026 DBIR: vulnerability exploitation started 31% of breaches, and median time to full patch rose from 32 to 43 days against one day for the HaloPSA flaw.</p><p>- DFIR artifact: vendor applications never appear in the default Entra ID user sign-in view. They are recorded under Service principal sign-ins, and they cannot complete MFA. In the Entra ID audit log, hunt Add service principal credentials, Add member to role, Add app role assignment to service principal, and Consent to application. Alert on new application secrets, administrator role assignments and Temporary Access Passes.</p><p>- Response order from the report: preserve Entra ID sign-in and audit logs first because retention is limited, disable the vendor application rather than deleting it so the permissions stay available to investigators, revoke API keys at the platform that issued them because tokens already issued remain valid until expiry, and review from before the disclosure date (Oct 13 ConnectWise Cloud Backup, Nov 6 MSP Process, Dec 17 Ivanti, Dec 19 Dicker Data). In some Ivanti-affected tenants, credentials added to other applications outlived the credential that was replaced.</p><p>Action: List Enterprise applications in Entra ID and partner relationships in the Microsoft 365 admin center, rank vendors by access rather than contract value, and remove permissions the vendor cannot justify. Patch HaloPSA to 2.250.115 or later on the stable channel, ScreenConnect technician clients to 26.6.5 or later, and N-central agents and probes to 2026.4.1.40 or later, then disable RMM+ and Labtech Plus and check previously exposed servers for new API keys, changed passwords and new local accounts.</p><p>#DFIR_Radar</p><p><a href="https://fieldeffect.com/blog/attacks-on-msp-vendors-limiting-the-reach-of-a-breach">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138772694648688731">View on X</a></p>]]></content:encoded>
+      <dc:creator>Field Effect</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138772694648688731</comments>
+      <category>INCIDENT RESPONSE</category>
+      <source url="https://x.com/DFIR_Radar/status/2138772694648688731">DFIR Radar</source>
+      <pubDate>Thu, 31 Dec 2026 23:02:02 +0000</pubDate>
+      <guid isPermaLink="false">2138772694648688731</guid>
+    </item>
     <item>
       <title>TriadStealth</title>
       <link>https://research.openanalysis.net/triadstealth/infostealer/screenconnect/2026/12/31/triadstealth.html</link>
@@ -2118,20 +2146,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136643796347564062">DFIR Radar</source>
       <pubDate>Sat, 26 Dec 2026 02:02:33 +0000</pubDate>
       <guid isPermaLink="false">2136643796347564062</guid>
-    </item>
-    <item>
-      <title>AI-driven attack forces Ivanti to shut down its cloud ITSM platform</title>
-      <link>https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/</link>
-      <description>Ivanti shut down all commercial ITSM cloud environments after Storm-3429's AI-driven attack exposed customer credentials. Check tenant apps for credentials added since December 17 and review M365 sign-in logs.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136628594713526771</description>
-      <content:encoded><![CDATA[<p>Ivanti shut down all commercial ITSM cloud environments after Storm-3429&#x27;s AI-driven attack exposed customer credentials. Check tenant apps for credentials added since December 17 and review M365 sign-in logs.</p><p>#DFIR_Radar</p><p><a href="https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136628594713526771">View on X</a></p>]]></content:encoded>
-      <dc:creator>Help Net Security</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136628594713526771</comments>
-      <category>INCIDENT RESPONSE</category>
-      <source url="https://x.com/DFIR_Radar/status/2136628594713526771">DFIR Radar</source>
-      <pubDate>Sat, 26 Dec 2026 01:02:09 +0000</pubDate>
-      <guid isPermaLink="false">2136628594713526771</guid>
     </item>
   </channel>
 </rss>
