@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 20:02:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:02:59 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Agentic Offensive Frameworks (AOFs) Spot Your Honeypots</title>
+      <link>https://detect.fyi/how-agentic-offensive-frameworks-aofs-spot-your-honeypots-5386127f4db8?source=rss----d5fd8f494f6a---4</link>
+      <description>A new ARTEX variant, SECPTX (closed source, v0.4.30 and v0.4.58), probes targets for 20 built-in honeypot signatures and holds back payloads after one match. Two Sigma rules in the report detect its probe traffic.
+
+Technical details:
+
+- SECPTX is a closed-source ARTEX variant seen on about 17 management panels in Censys data as of 12/30/2026, with a version jump from 0.4.30 to 0.4.58 in roughly a week. It builds on the ARTEX-ymh fork (all 11 of its signatures carried over unchanged) and adds 9 more, for 20 total: 18 cover 13 honeypot and deception products including Cowrie, Dionaea, OpenCanary, T-Pot, Glastopf, HFish, Conpot, Snare, HoneyPy, Thinkst Canary and Canarytokens, and two catch AI-agent traps via strings ERR_PIPE_SH and CLIENT_UNCLASSIFIED.
+
+- Two traces in the report carry Sigma rules. SECPTX sends User-Agent SECPTX-HoneypotProbe/1.0 while testing (rule id 69bea9e6-d58a-4601-a12b-25364af9d740, logsource category webserver, present in both v0.4.30 and v0.4.58), and in v0.4.58 it looks up a made-up subdomain matching artex-&lt;1-5 digits&gt;-&lt;1-3 digits&gt;.&lt;domain&gt; to test for wildcard DNS (rule id 536d8b0e-6637-4d51-b1fb-6930e74fc3c6, logsource category dns, needing query logs from the DNS service hosting your public domain). The DNS source is often a public resolver, not the attacker, and the report warns an operator can rename both strings.
+
+- SECPTX scores each target from an 8% honeypot prior across five levels (Clean, Watch, Suspect, Probable, Confirmed), raising weight for AI bait (+3.5, treated as hard evidence), signature matches (+3.0 x confidence), fixed artificial delay (+1.6), login wording on the home page when random pages succeed (+1.5) and three made-up pages returning identical sizes (+0.9), and lowering it when it recognizes a single-page app (-0.8). Even a single default Cowrie banner reaches about 63% and lands at Watch, enough to tell the agent to send no payloads, brute force or exploits, while higher levels multiply the signs required across families.
+
+- The other four frameworks differ. ARTEX (about 3k panels) added three quiet checks on Dec 21 and 24 that review recorded traffic only, flagging a hidden path in an HTML comment missing at least half the site's usual response headers, a guessed path like a fake /.env, and AI-written pages where two of these hold: slow pages that slow more when longer, two or more AI-bait texts, or answers that change between identical requests. Pojun (about 115 panels) has no automatic detector, relying on prompt advice listing eight signs such as a default password working first try, templated responses and bait files like passwords.txt, and enforces blocking saved web-request files from execution. CyberStrikeAI (about 450 panels) searches ZoomEye and FOFA with honeypot fields excluded, and its owner ThreatBook discontinued the open source version in November while forks and a commercial version remain. PentAGI (about 110 panels) carries Nuclei's 20 public honeypot checks in its default toolbox, though a scan limited to serious bugs skips them.
+
+- ArtexPot, which runs code inside the attacking agent's own container, hooked the standard ARTEX in 33 of 36 runs with its first six traps, but three of these five frameworks now look for, block or question bait of that kind. The report also lists 17 SECPTX management console IPs, including 108.186.168[.]153 and 137.220.137[.]210, and notes addresses change hands so verify before blocking.
+
+Takeaway: Hunt with the report's two Sigma rules: alert on 'SECPTX-HoneypotProbe/' User-Agent at the web server or a TLS-decrypting proxy, and on DNS queries matching the artex-&lt;digits&gt;-&lt;digits&gt; pattern since a single hit is worth investigating. Then fix the defaults the report lists in Appendix A, since one banner match is enough to put an agent at Watch, and drop the AI-targeted bait.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2139120223684870613</description>
+      <content:encoded><![CDATA[<p>A new ARTEX variant, SECPTX (closed source, v0.4.30 and v0.4.58), probes targets for 20 built-in honeypot signatures and holds back payloads after one match. Two Sigma rules in the report detect its probe traffic.</p><p>Technical details:</p><p>- SECPTX is a closed-source ARTEX variant seen on about 17 management panels in Censys data as of 12/30/2026, with a version jump from 0.4.30 to 0.4.58 in roughly a week. It builds on the ARTEX-ymh fork (all 11 of its signatures carried over unchanged) and adds 9 more, for 20 total: 18 cover 13 honeypot and deception products including Cowrie, Dionaea, OpenCanary, T-Pot, Glastopf, HFish, Conpot, Snare, HoneyPy, Thinkst Canary and Canarytokens, and two catch AI-agent traps via strings ERR_PIPE_SH and CLIENT_UNCLASSIFIED.</p><p>- Two traces in the report carry Sigma rules. SECPTX sends User-Agent SECPTX-HoneypotProbe/1.0 while testing (rule id 69bea9e6-d58a-4601-a12b-25364af9d740, logsource category webserver, present in both v0.4.30 and v0.4.58), and in v0.4.58 it looks up a made-up subdomain matching artex-&lt;1-5 digits&gt;-&lt;1-3 digits&gt;.&lt;domain&gt; to test for wildcard DNS (rule id 536d8b0e-6637-4d51-b1fb-6930e74fc3c6, logsource category dns, needing query logs from the DNS service hosting your public domain). The DNS source is often a public resolver, not the attacker, and the report warns an operator can rename both strings.</p><p>- SECPTX scores each target from an 8% honeypot prior across five levels (Clean, Watch, Suspect, Probable, Confirmed), raising weight for AI bait (+3.5, treated as hard evidence), signature matches (+3.0 x confidence), fixed artificial delay (+1.6), login wording on the home page when random pages succeed (+1.5) and three made-up pages returning identical sizes (+0.9), and lowering it when it recognizes a single-page app (-0.8). Even a single default Cowrie banner reaches about 63% and lands at Watch, enough to tell the agent to send no payloads, brute force or exploits, while higher levels multiply the signs required across families.</p><p>- The other four frameworks differ. ARTEX (about 3k panels) added three quiet checks on Dec 21 and 24 that review recorded traffic only, flagging a hidden path in an HTML comment missing at least half the site&#x27;s usual response headers, a guessed path like a fake /.env, and AI-written pages where two of these hold: slow pages that slow more when longer, two or more AI-bait texts, or answers that change between identical requests. Pojun (about 115 panels) has no automatic detector, relying on prompt advice listing eight signs such as a default password working first try, templated responses and bait files like passwords.txt, and enforces blocking saved web-request files from execution. CyberStrikeAI (about 450 panels) searches ZoomEye and FOFA with honeypot fields excluded, and its owner ThreatBook discontinued the open source version in November while forks and a commercial version remain. PentAGI (about 110 panels) carries Nuclei&#x27;s 20 public honeypot checks in its default toolbox, though a scan limited to serious bugs skips them.</p><p>- ArtexPot, which runs code inside the attacking agent&#x27;s own container, hooked the standard ARTEX in 33 of 36 runs with its first six traps, but three of these five frameworks now look for, block or question bait of that kind. The report also lists 17 SECPTX management console IPs, including 108.186.168[.]153 and 137.220.137[.]210, and notes addresses change hands so verify before blocking.</p><p>Takeaway: Hunt with the report&#x27;s two Sigma rules: alert on &#x27;SECPTX-HoneypotProbe/&#x27; User-Agent at the web server or a TLS-decrypting proxy, and on DNS queries matching the artex-&lt;digits&gt;-&lt;digits&gt; pattern since a single hit is worth investigating. Then fix the defaults the report lists in Appendix A, since one banner match is enough to put an agent at Watch, and drop the AI-targeted bait.</p><p>#DFIR_Radar</p><p><a href="https://detect.fyi/how-agentic-offensive-frameworks-aofs-spot-your-honeypots-5386127f4db8?source=rss----d5fd8f494f6a---4">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2139120223684870613">View on X</a></p>]]></content:encoded>
+      <dc:creator>Detect FYI</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2139120223684870613</comments>
+      <category>DETECTION</category>
+      <source url="https://x.com/DFIR_Radar/status/2139120223684870613">DFIR Radar</source>
+      <pubDate>Fri, 01 Jan 2027 22:02:59 +0000</pubDate>
+      <guid isPermaLink="false">2139120223684870613</guid>
+    </item>
     <item>
       <title>Linux/VC2: A New IoT Botnet Combines DDoS Attacks, Proxy Abuse and Remote Control</title>
       <link>https://securityaffairs.com/207026/malware/linux-vc2-a-new-iot-botnet-combines-ddos-attacks-proxy-abuse-and-remote-control.html</link>
@@ -2146,20 +2174,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136734245423071477">DFIR Radar</source>
       <pubDate>Sat, 26 Dec 2026 08:01:57 +0000</pubDate>
       <guid isPermaLink="false">2136734245423071477</guid>
-    </item>
-    <item>
-      <title>CA-26-060: Critical Node.js JSON.parse Memory Corruption (CVE-2026-143945)</title>
-      <link>https://www.deepwatch.com/labs/ca-26-060-critical-node-js-json-parse-memory-corruption-cve-2026-143945/</link>
-      <description>Node.js 26's V8 JSON.parse use-after-free (CVE-2026-143945, CVSS 9.8): public DoS PoC, private RCE repro, no confirmed exploitation. Hunt deeply nested malformed JSON causing Node.js crash loops, and patch to 26.15.1.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136719333770305844</description>
-      <content:encoded><![CDATA[<p>Node.js 26&#x27;s V8 JSON.parse use-after-free (CVE-2026-143945, CVSS 9.8): public DoS PoC, private RCE repro, no confirmed exploitation. Hunt deeply nested malformed JSON causing Node.js crash loops, and patch to 26.15.1.</p><p>#DFIR_Radar</p><p><a href="https://www.deepwatch.com/labs/ca-26-060-critical-node-js-json-parse-memory-corruption-cve-2026-143945/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136719333770305844">View on X</a></p>]]></content:encoded>
-      <dc:creator>Deepwatch</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136719333770305844</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136719333770305844">DFIR Radar</source>
-      <pubDate>Sat, 26 Dec 2026 07:02:42 +0000</pubDate>
-      <guid isPermaLink="false">2136719333770305844</guid>
     </item>
   </channel>
 </rss>
