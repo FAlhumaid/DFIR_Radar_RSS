@@ -5,8 +5,36 @@
     <link>https://x.com/DFIR_Radar</link>
     <description>Keeping DFIR Intelligence on your Radar. The latest DFIR research from hundreds of sources, ranked by relevance for practitioners.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:02:41 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:02:16 +0000</lastBuildDate>
     <atom:link href="https://falhumaid.github.io/DFIR_Radar_RSS/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)</title>
+      <link>https://isc.sans.edu/diary/rss/33666</link>
+      <description>A fake NVIDIA Broadcast download page delivered a zip whose installer beacons to furni-works.cc over TLS and then to hostanalytics.cc on raw TCP 3333 and 3334, and the same archive hash was found on other lookalike software sites.
+
+Technical details:
+
+- The lure site www.nvidbroadcast[.]com served nvidia_broadcast_4.05.12.zip (SHA-256 aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642, 100,692,429 bytes). Pivoting the hash in VirusTotal surfaced the same archive hosted on multiple sites impersonating legitimate software companies, and at least one of those sites was still active when the analyst downloaded and ran a copy in a lab.
+
+- The archive yields the installer versio_standart_4.12.04.exe, a 32-bit PE32 GUI executable (SHA-256 134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9, 101,236,224 bytes). The size is worth noting for detection: a 101 MB vendor-branded .exe installer is the kind of download that slips past egress reputation because it looks like ordinary software traffic.
+
+- Command and control runs in two stages. Initial check-in goes to furni-works.cc over HTTPS/TLSv1.3 on TCP 443, so it blends into normal web traffic. Follow-on traffic goes to hostanalytics.cc, resolving to 31.7.63[.]250, over TCP 3333 and 3334, and the observed traffic there is encoded or encrypted but is not SSL/TLS.
+
+- That non-TLS high-port channel is the most useful network artifact here: raw TCP on 3333 and 3334 with an opaque binary payload is easy to distinguish from approved application traffic and rarely survives a strict egress policy. In the lab capture, a separate Windows executable on the host was the process making those outbound connections, which gives a process-to-network pairing to hunt for rather than a domain blocklist alone.
+
+- Persistence was confirmed on the infected Windows host during the lab run, with the installer dropping multiple files that remain on disk alongside the original sample. The full indicator list for the site, the archive, the installer, and the C2 domains and IP is published in the diary, so the hash and infrastructure can be swept directly.
+
+Action: Hunt for any host resolving furni-works.cc or hostanalytics.cc, or holding a session to 31.7.63[.]250 on TCP 3333 or 3334 carrying non-TLS bytes, then pull the diary's indicator list and sweep for the archive and installer hashes across download logs and endpoint file inventory, since the same zip was reused on several fake vendor sites.
+
+#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2138999244866666995</description>
+      <content:encoded><![CDATA[<p>A fake NVIDIA Broadcast download page delivered a zip whose installer beacons to furni-works.cc over TLS and then to hostanalytics.cc on raw TCP 3333 and 3334, and the same archive hash was found on other lookalike software sites.</p><p>Technical details:</p><p>- The lure site www.nvidbroadcast[.]com served nvidia_broadcast_4.05.12.zip (SHA-256 aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642, 100,692,429 bytes). Pivoting the hash in VirusTotal surfaced the same archive hosted on multiple sites impersonating legitimate software companies, and at least one of those sites was still active when the analyst downloaded and ran a copy in a lab.</p><p>- The archive yields the installer versio_standart_4.12.04.exe, a 32-bit PE32 GUI executable (SHA-256 134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9, 101,236,224 bytes). The size is worth noting for detection: a 101 MB vendor-branded .exe installer is the kind of download that slips past egress reputation because it looks like ordinary software traffic.</p><p>- Command and control runs in two stages. Initial check-in goes to furni-works.cc over HTTPS/TLSv1.3 on TCP 443, so it blends into normal web traffic. Follow-on traffic goes to hostanalytics.cc, resolving to 31.7.63[.]250, over TCP 3333 and 3334, and the observed traffic there is encoded or encrypted but is not SSL/TLS.</p><p>- That non-TLS high-port channel is the most useful network artifact here: raw TCP on 3333 and 3334 with an opaque binary payload is easy to distinguish from approved application traffic and rarely survives a strict egress policy. In the lab capture, a separate Windows executable on the host was the process making those outbound connections, which gives a process-to-network pairing to hunt for rather than a domain blocklist alone.</p><p>- Persistence was confirmed on the infected Windows host during the lab run, with the installer dropping multiple files that remain on disk alongside the original sample. The full indicator list for the site, the archive, the installer, and the C2 domains and IP is published in the diary, so the hash and infrastructure can be swept directly.</p><p>Action: Hunt for any host resolving furni-works.cc or hostanalytics.cc, or holding a session to 31.7.63[.]250 on TCP 3333 or 3334 carrying non-TLS bytes, then pull the diary&#x27;s indicator list and sweep for the archive and installer hashes across download logs and endpoint file inventory, since the same zip was reused on several fake vendor sites.</p><p>#DFIR_Radar</p><p><a href="https://isc.sans.edu/diary/rss/33666">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2138999244866666995">View on X</a></p>]]></content:encoded>
+      <dc:creator>SANS ISC</dc:creator>
+      <comments>https://x.com/DFIR_Radar/status/2138999244866666995</comments>
+      <category>MALWARE ANALYSIS</category>
+      <source url="https://x.com/DFIR_Radar/status/2138999244866666995">DFIR Radar</source>
+      <pubDate>Fri, 01 Jan 2027 14:02:16 +0000</pubDate>
+      <guid isPermaLink="false">2138999244866666995</guid>
+    </item>
     <item>
       <title>ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates</title>
       <link>https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html</link>
@@ -2132,20 +2160,6 @@ Action: Hunt for a service named WmdmPmSp under svchost.exe, C_27098.NLS through
       <source url="https://x.com/DFIR_Radar/status/2136704278790058116">DFIR Radar</source>
       <pubDate>Sat, 26 Dec 2026 06:02:53 +0000</pubDate>
       <guid isPermaLink="false">2136704278790058116</guid>
-    </item>
-    <item>
-      <title>Escaping the Lean web editor's sandbox</title>
-      <link>https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/</link>
-      <description>Trail of Bits found Lean's web editor sandbox omitted --unshare-ipc, letting one session read another's System V IPC messages via /proc/sysvipc/msg. Check Bubblewrap configs for that flag.
-
-#DFIR_Radar | View on X: https://x.com/DFIR_Radar/status/2136688971732160768</description>
-      <content:encoded><![CDATA[<p>Trail of Bits found Lean&#x27;s web editor sandbox omitted --unshare-ipc, letting one session read another&#x27;s System V IPC messages via /proc/sysvipc/msg. Check Bubblewrap configs for that flag.</p><p>#DFIR_Radar</p><p><a href="https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/">Read the report</a> | <a href="https://x.com/DFIR_Radar/status/2136688971732160768">View on X</a></p>]]></content:encoded>
-      <dc:creator>Trail of Bits</dc:creator>
-      <comments>https://x.com/DFIR_Radar/status/2136688971732160768</comments>
-      <category>VULNERABILITY</category>
-      <source url="https://x.com/DFIR_Radar/status/2136688971732160768">DFIR Radar</source>
-      <pubDate>Sat, 26 Dec 2026 05:02:04 +0000</pubDate>
-      <guid isPermaLink="false">2136688971732160768</guid>
     </item>
   </channel>
 </rss>
